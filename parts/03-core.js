@@ -156,6 +156,7 @@ async function loadPersisted(){
   if(!State.duelos || !State.duelos.length){ try{ const d = localStorage.getItem('cosecha:duelos'); if(d) State.duelos = JSON.parse(d)||[]; }catch(e){} }
   if(!Array.isArray(State.duelos)) State.duelos = [];
   if(typeof loadSorter === 'function') await loadSorter();   // 🏆 rankings del sorter
+  if(typeof loadMemoria === 'function') await loadMemoria();  // 🗄 cómo quedó cada año cerrado
   // higiene: sin duplicados (pruebas viejas dejaban repetidos en la memoria)
   const dedupe = (arr)=>{
     const seen = new Set();
@@ -252,6 +253,14 @@ const META_FIELDS = [
      El extra dice "ganó a Rival" o "perdió con Rival".                     */
   { key:'cruces',        file:'cruces',          aliases:['enfrentamientos','duelos'],        label:'Cruces',           sec:'club', auto:true, log:true, ev:'ronda' },
   { key:'premios',       file:'premios',         aliases:['premio','mencion','mención'],      label:'Premios',          sec:'club', auto:true, log:true, ev:'premio' },
+  /* 🥇 el podio del Wrapped: el promedio de los dos rankings del año. Va aparte
+     de `premios` a propósito — `aniosCerrados()` da por cerrado cualquier año
+     que aparezca ahí, y entonces el Wrapped le trababa para siempre la
+     ceremonia de los cuatro premios. Un libro puede tener podio de varios años. */
+  { key:'podio',         file:'podio',           aliases:['medalla','medallas'],              label:'Podio del año',    sec:'club', auto:true, log:true, ev:'puesto' },
+  /* 🎬 el premio del que ganó el año: elegir con qué libro arranca el siguiente.
+     El `quien` es quien lo eligió; el extra, qué año abre.                     */
+  { key:'aperturas',     file:'aperturas',       aliases:['apertura','abre el año','abre el anio'], label:'Abre el año', sec:'club', auto:true, log:true, ev:'año' },
   { key:'puntajes',      file:'puntajes',        aliases:['puntaje','estrellas'],             label:'Puntajes',         sec:'club' },
   { key:'diasLectura',   file:'dias de lectura', aliases:['días de lectura'],                 label:'Leído en',         sec:'club', num:true, suffix:' días' },
   { key:'encuentros',    file:'encuentros',      aliases:[],                                  label:'Encuentros',       sec:'club', num:true },

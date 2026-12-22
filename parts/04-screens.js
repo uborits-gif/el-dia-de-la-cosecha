@@ -101,15 +101,6 @@ async function screenHome(){
       <div id="statsBox"></div>
     </section>
 
-    <section class="mt-l" id="resumenSection">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow" style="color:#E8C34A;">Lo que quedó escrito</div>
-          <h2 class="serif" style="font-weight:700;font-size:28px;margin:0;">Resumen de lecturas</h2>
-        </div>
-      </div>
-      <div id="resumenBox"></div>
-    </section>
   `, {silent:true});
 
   renderHonorShelf($('#honorShelf'), { interactive:true });
@@ -118,7 +109,6 @@ async function screenHome(){
   renderRecuerdos($('#recBox'));
   renderMazo($('#mazoBox'));
   renderSync($('#syncBox'));
-  renderResumen($('#resumenBox'));
   $('#wrapBtn').addEventListener('click', ()=>{ Sound.fx.click(); screenWrapped(); });
   try{ renderStats($('#statsBox')); }catch(e){ $('#statsBox').innerHTML = `<div class="st-hint" style="margin-top:14px;">No pude calcular las estadísticas: ${escapeHtml(e.message)}</div>`; }
 
@@ -428,7 +418,7 @@ function showPlacard(list, startIdx, opts={}){
     // Varios hechos caen el MISMO día: se desempatan por la fase del ritual,
     // que es el orden real en que pasan (Flow.STEPS): selección → rescate →
     // descarte → el juego. A Dorayaki lo rescató Uri y DESPUÉS lo descartó Maru.
-    const FASE = { cosechas:0, clausulas:0.7, elegidos:1, rescates:2, descartes:3, puestos:4, anulaciones:5, victorias:6, premios:7 };
+    const FASE = { cosechas:0, clausulas:0.7, elegidos:1, rescates:2, descartes:3, puestos:4, anulaciones:5, victorias:6, premios:7, podio:8, aperturas:9 };
     const hechos = [];
     const push = (key, icon, fn)=>evList(b,key).forEach((e,i,arr)=>{
       const r = fn(e, i, arr.length);
@@ -500,14 +490,32 @@ function showPlacard(list, startIdx, opts={}){
     push('premios', '🏅', (e)=>({
       main:`<b>${escapeHtml(evVal(e.quien)||'Mención')}</b>${e.extra?' · '+escapeHtml(e.extra):''}`,
       sub:fSub(e) }));
+    // el podio del Wrapped: medalla para los tres primeros, puesto para el resto
+    const MEDALLA = { oro:'🥇', plata:'🥈', bronce:'🥉', el:'🍅' };
+    push('podio', '📊', (e)=>({
+      icon: MEDALLA[String(e.quien||'').split(' ')[0].toLowerCase()] || '📊',
+      main:`<b>${escapeHtml(evVal(e.quien)||'Podio')}</b>${e.extra?' · '+escapeHtml(e.extra):''}`,
+      sub:fSub(e) }));
+    // el año sale del texto guardado («abre 2027»), que en los primeros se
+    // anotó más largo: lo que se muestra no tiene por qué ser lo que se guardó
+    push('aperturas', '🎬', (e)=>{
+      const y = (String(e.extra||'').match(/(20\d\d)/)||[])[1];
+      return { main:`El primer libro de <b>${escapeHtml(y || 'ese año')}</b>`,
+               sub:[fSub(e), evVal(e.quien)?`lo eligió ${escapeHtml(e.quien)}`:''].filter(Boolean).join(' · ') };
+    });
     // orden cronológico de verdad. (Antes devolvía 0 para los sin fecha, que no
     // es un comparador válido: el orden salía a la buena de Dios.)
     // Lo que no tiene fecha no se puede ubicar: va al final, y lo dice.
     const ord = h => fechaOrd(h.fecha) || Infinity;
     hechos.sort((x,y)=>(ord(x) - ord(y)) || (x.fase - y.fase));
-    hechos.forEach(h=>tItem(h.icon, h.main, h.sub));
+    /* el podio y la apertura son del cierre del año, meses después de leerlo:
+       van detrás de «Leído». Antes el Oro quedaba arriba porque tenía fecha y
+       «Leído» se dibujaba suelto, después del orden. */
+    const delCierre = h => h.fase >= FASE.premios;
+    hechos.filter(h => !delCierre(h)).forEach(h=>tItem(h.icon, h.main, h.sub));
     if(b.readDate)
       tItem('📚', 'Leído', [escapeHtml(b.readDate), b.diasLectura?`en ${b.diasLectura} días`:'', b.encuentros?`${b.encuentros} encuentros`:''].filter(Boolean).join(' · '));
+    hechos.filter(delCierre).forEach(h=>tItem(h.icon, h.main, h.sub));
     if(evCount(b,'cosechas'))
       tItem('🔁', `${evCount(b,'cosechas')} ${evCount(b,'cosechas')>1?'cosechas jugadas':'cosecha jugada'}`, '');
     // "lo trajo" — pop, del lado del club
@@ -582,6 +590,8 @@ function showPlacard(list, startIdx, opts={}){
             ${(b.inicio||b.fin)?`<div class="pl2-sec"><div class="pl2-rows">
               ${row('Empezamos', b.inicio)}${row('Terminamos', b.fin)}</div></div>`:''}
             ${tl.length?`<div class="tl">${tl.join('')}</div>`:`<div class="pl-empty">Todavía sin historia. Ya va a tener.</div>`}
+            ${evList(b,'podio').some(e=>/^el peor/i.test(String(e.quien||''))) ?
+              '<button class="btn btn-sm tom-btn" id="plTomates">🍅 Tirale tomates</button>' : ''}
             ${(esActual||esLeido) && typeof muroHTML==='function' ? muroHTML(b) : ''}
             ${b.nota?`<p class="pl-nota">${escapeHtml(b.nota)}</p>`:''}
             ${opts.source==='vault'?`<button class="pl2-del" id="plDel">🗑 Sacar de la bóveda</button>`:''}`}
@@ -620,6 +630,8 @@ function showPlacard(list, startIdx, opts={}){
       plExp.setAttribute('aria-label', scene.classList.contains('pl2-open') ? 'Cerrar la ficha' : 'Ver la ficha completa');
       placeArrows(scene);
     });
+    const plTom = $('#plTomates', scene);
+    if(plTom) plTom.addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} abrirTomates(b); });
     const plDel = $('#plDel', scene);
     if(plDel) plDel.addEventListener('click', async ()=>{
       try{ Sound.fx.click(); }catch(e){}
@@ -1039,7 +1051,8 @@ function screenVault(){
     <h1 class="title" style="font-size:clamp(34px,5vw,54px);">The Vault</h1>
     <p class="lead mt-s">Todos perdieron alguna vez. Ninguno está afuera.</p>
     ${State.vault.length?`<div class="row mt-m" style="justify-content:flex-start;">
-      <button class="load-btn" id="vaultViewBtn">☰ Ver como lista</button></div>`:''}
+      <button class="load-btn" id="vaultViewBtn">☰ Ver como lista</button>
+      <button class="load-btn" id="vaultGanasBtn">📖 ¿Cuál tenés ganas de leer?</button></div>`:''}
     <div id="vfBig"></div>
     <div id="closet"></div>
     <div class="row mt-l" style="justify-content:flex-start;">
@@ -1072,6 +1085,7 @@ function screenVault(){
     onDelete(book){ removeFromList(State.vault, book, 'la bóveda', rebuild); },
   };
   rebuild();
+  if($('#vaultGanasBtn')) $('#vaultGanasBtn').addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenGanas(); });
   if($('#vaultViewBtn')) $('#vaultViewBtn').addEventListener('click', ()=>{
     Sound.fx.click();
     vaultModo = vaultModo === 'grande' ? 'lista' : (vaultModo === 'lista' ? 'estante' : 'grande');

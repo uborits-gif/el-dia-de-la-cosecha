@@ -57,7 +57,7 @@ const Ruta = {
 };
 
 /* las direcciones viejas siguen andando: #vault, #sorter, #wrapped… */
-const RUTAS_VIEJAS = { vault:'/boveda', sorter:'/sorter', wrapped:'/wrapped',
+const RUTAS_VIEJAS = { vault:'/boveda', sorter:'/boveda', '/sorter':'/boveda', wrapped:'/wrapped',
                        historia:'/historia', boveda:'/boveda' };
 function normalizarRuta(c){
   let x = String(c || '').trim();
@@ -88,8 +88,9 @@ const RUTAS = [
   { re:/^\/boveda$/,                ver:()=>screenVault() },
   { re:/^\/historia$/,              ver:()=>screenHistoria() },
   { re:/^\/jornada\/(.+)$/,         ver:m=>screenHistoria(m[1]) },
+  { re:/^\/wrapped\/(\d{4})\/ver$/, ver:m=>{ screenWrapped(m[1]); Ruta.marcar('/wrapped/'+m[1]+'/ver'); wfAbrir(m[1]); } },
   { re:/^\/wrapped(?:\/(\d{4}))?$/, ver:m=>screenWrapped(m[1]) },
-  { re:/^\/sorter$/,                ver:()=>screenSorter() },
+  { re:/^\/ganas$/,                 ver:()=>screenGanas() },
   /* desde el teléfono no hay teclado suelto para escribir la palabra: la
      dirección es la única forma cómoda de prender el modo Halloween */
   { re:/^\/halloween$/,             ver:()=>{ hwToggle(); Ruta.ir('/'); } },

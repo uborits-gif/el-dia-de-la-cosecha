@@ -3714,7 +3714,7 @@ body.demo #app{padding-top:20px;}
 .wr-vs-lado span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-top:5px;}
 .wr-vs-mid{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);text-align:center;max-width:80px;line-height:1.3;}
 
-.wr-tira{display:flex;gap:8px;margin-top:18px;overflow-x:auto;padding-bottom:5px;}
+.wr-tira{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-bottom:5px;}
 .wr-tira-l{flex:none;opacity:0;transform:translateY(12px);animation:cmpIn .5s var(--ease-out) forwards;
   animation-delay:calc(var(--i) * 60ms);}
 .wr-tira-cov{width:62px;aspect-ratio:2/3;border-radius:6px;background:#1a2416 center/cover no-repeat;
@@ -4490,6 +4490,191 @@ body.demo #app{padding-top:20px;}
 .look-ayuda{font-size:9px;line-height:1.35;color:var(--grey);}
 
 
+
+/* ============================================================
+   🎞️ LAS PLACAS DEL WRAPPED (04l-wrapped-historia.js)
+   Color pleno, un dato por pantalla y nada de adorno: la gracia es el ritmo.
+   ============================================================ */
+.wf{--f:#0A1209;--b:#C9F839;--k:#0A1209;position:fixed;inset:0;z-index:9990;background:var(--b);color:var(--f);transition:background-color .3s;overflow:hidden;}
+.wf[data-p=lima]{--b:#C9F839;--f:#0A1209;--k:#0A1209}
+.wf[data-p=noche]{--b:#070D06;--f:#F2F5EC;--k:#C9F839}
+.wf[data-p=bosque]{--b:#12401F;--f:#F2F5EC;--k:#C9F839}
+.wf[data-p=hueso]{--b:#F2F5EC;--f:#0A1209;--k:#0A1209}
+.wf[data-p=rojo]{--b:#D9201A;--f:#FFF6EC;--k:#FFF6EC}
+.wf[data-p=cielo]{--b:#7CD4FF;--f:#06202E;--k:#06202E}
+.wf[data-p=rosa]{--b:#FFA3C7;--f:#3B0619;--k:#3B0619}
+.wf[data-p=ambar]{--b:#FFB52E;--f:#2B1600;--k:#2B1600}
+.wf[data-p=violeta]{--b:#5636E0;--f:#F5F1FF;--k:#C9F839}
+.wf button{font-family:inherit;color:inherit;cursor:pointer}
+.wf button:focus-visible,.wf li:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.wf-prog{position:absolute;top:calc(12px + env(safe-area-inset-top));left:16px;right:60px;display:flex;gap:5px;z-index:3;height:4px}
+.wf-prog i{flex:1 1 0;background:color-mix(in srgb,var(--f) 24%,transparent);border-radius:4px;overflow:hidden}
+.wf-prog b{display:block;height:100%;width:0;background:var(--f);transition:width .25s}
+.wf-x{position:absolute;top:calc(0px + env(safe-area-inset-top));right:4px;z-index:4;width:48px;height:48px;background:none;border:0;font-size:17px}
+.wf-ant,.wf-sig{position:absolute;top:50%;z-index:3;width:56px;height:56px;margin-top:-28px;background:none;border:0;font-size:44px;line-height:1;opacity:.7}
+.wf-ant{left:20px}.wf-sig{right:20px}.wf-ant:disabled,.wf-sig:disabled{opacity:.15;cursor:default}
+.wf-placa{position:absolute;inset:0;overflow-y:auto;padding:calc(52px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));display:flex;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wf-in{width:100%;max-width:540px;margin:auto;display:flex;flex-direction:column;gap:22px}
+.wf-in.denso{gap:20px}.denso .wf-n{padding-bottom:.16em}
+.wf-in>*{animation:wfSube .5s cubic-bezier(.22,.9,.26,1) both}
+.wf-in>:nth-child(2){animation-delay:.14s}.wf-in>:nth-child(3){animation-delay:.28s}.wf-in>:nth-child(4){animation-delay:.42s}
+@keyframes wfSube{from{opacity:0;transform:translateY(18px)}}
+.wf p{margin:0}
+.wf-l{font-family:"sztos-variable","Oswald",sans-serif;font-weight:800;font-size:clamp(38px,min(11.5vw,7.4vh),66px);line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+.wf-m{font-family:'Inter',sans-serif;font-weight:600;font-size:clamp(18px,5vw,24px);line-height:1.35;text-wrap:pretty}
+.wf-s{font-family:'Inter',sans-serif;font-weight:500;font-size:15px;line-height:1.4}
+.wf-n{font-family:"sztos-variable","Oswald",sans-serif;font-weight:800;font-size:clamp(92px,min(31vw,21vh),210px);line-height:.92;letter-spacing:-.02em;color:var(--k);white-space:nowrap}
+.wf-n.chica{font-size:clamp(54px,15vw,92px)}
+.wf-n.wf-borra{font-size:clamp(66px,20vw,130px)}
+.wf-borra i{font-style:normal;animation:wfBorra 3.2s calc(.7s + var(--k)*.24s) both}
+.wf-borra i:nth-child(1){--k:0}
+@keyframes wfBorra{to{opacity:.16}}
+.wf-l em,.wf-m em{font-family:'Fraunces',serif;font-style:italic;font-weight:700}
+.wf-tapa{position:relative;margin:0;aspect-ratio:2/3;background:color-mix(in srgb,var(--f) 16%,var(--b));border-radius:3px;overflow:hidden}
+.wf-tapa span{position:absolute;inset:0;padding:8px;display:grid;place-items:center;text-align:center;font:600 12px/1.25 'Inter',sans-serif}
+.wf-tapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wf-tapa.sola{width:min(48vw,27vh,230px)}.wf-tapa.sola span{font-size:16px}
+.wf-tapa.sola.grande{width:min(62vw,40vh,320px)}
+.wf-tapa.baja{opacity:.34;filter:grayscale(1)}
+.wf-tapa.marca{outline:4px solid var(--k);outline-offset:3px}
+.wf-grilla{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:10px}
+.wf-duelo{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:min(100%,52vh)}
+.wf-pares{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(100%,66vh)}
+.wf-pares>div{display:grid;gap:8px}.wf-pares>div>span{font:700 14px/1.25 'Inter',sans-serif}
+.wf-barras{display:grid;gap:18px}
+.wf-barra-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 18px/1.2 'Inter',sans-serif}
+.wf-barra-t b{font-family:"sztos-variable","Oswald",sans-serif;font-weight:800;font-size:34px;white-space:nowrap}
+.wf-barra-r{height:18px;margin-top:6px}
+.wf-barra-r i{display:block;height:100%;background:color-mix(in srgb,var(--f) 38%,var(--b));transform-origin:left;animation:wfCrece .8s .35s cubic-bezier(.22,.9,.26,1) both}
+.wf-barra.fuerte .wf-barra-r i{background:var(--k)}
+@keyframes wfCrece{from{transform:scaleX(0)}}
+.wf-vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wf-vs b{display:block;font-family:"sztos-variable","Oswald",sans-serif;font-weight:800;font-size:clamp(110px,min(38vw,30vh),210px);line-height:1.02;white-space:nowrap}
+.wf-vs.chico b{font-size:clamp(46px,13vw,68px)}
+.wf-vs span{font:700 20px 'Inter',sans-serif}
+.wf-luna{width:min(58vw,30vh);aspect-ratio:1;border-radius:50%;background:#F2F5EC}
+.wf-bots{display:flex;gap:12px;flex-wrap:wrap}
+.wf .wf-bot{flex:1 1 120px;min-height:54px;padding:12px 22px;border:2px solid var(--k);border-radius:99px;background:var(--k);color:var(--b);font:700 17px 'Inter',sans-serif}
+.wf .wf-bot.suave{background:transparent;color:var(--k)}
+#wfRank{display:grid;gap:12px;cursor:default}
+.wf-lista{list-style:none;margin:0;padding:0}
+.wf-lista li{display:grid;grid-template-columns:26px 26px 1fr auto;gap:12px;align-items:center;padding:4px 0;min-height:43px;border-bottom:1px solid color-mix(in srgb,var(--f) 18%,transparent);font:600 15px/1.2 'Inter',sans-serif;background:var(--b)}
+.wf-lista.edita li{grid-template-columns:26px 26px 1fr auto 22px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.wf-lista li.va{background:color-mix(in srgb,var(--k) 20%,var(--b));cursor:grabbing}
+.wf-lista li>b{font-family:"sztos-variable","Oswald",sans-serif;font-weight:800;font-size:21px;color:var(--k)}
+.wf-lista .wf-tapa span{display:none}
+.wf-lista em{font-style:normal;white-space:nowrap}.wf-lista u{text-decoration:none;font-size:20px}
+.wf-dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.wf-dos h3{margin:0 0 10px;font-family:"sztos-variable","Oswald",sans-serif;font-weight:800;font-size:38px;color:var(--k)}
+.wf-dos ol{margin:0;padding:0 0 0 27px;font:600 15px/1.25 'Inter',sans-serif;display:grid;gap:11px}
+#wfAfiche{display:block;height:min(72vh,calc((100vw - 48px)*16/9));width:auto;align-self:center;aspect-ratio:9/16}
+.wr-ver{display:block;margin:18px auto 0}
+.wf-elige{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(100%,62vh)}
+.wf .wf-elige button{display:grid;gap:10px;align-content:start;padding:0;background:none;border:0;text-align:left;font:700 17px/1.25 'Inter',sans-serif;transition:opacity .2s,transform .2s}
+.wf-elige[data-gano=a] button:last-child,.wf-elige[data-gano=b] button:first-child{opacity:.2}
+.wf-elige[data-gano=a] button:first-child,.wf-elige[data-gano=b] button:last-child{transform:scale(1.03)}
+@media(hover:hover){.wf-elige button:hover .wf-tapa{outline:4px solid var(--k);outline-offset:3px}}
+.wf-avance{height:6px;border-radius:6px;background:color-mix(in srgb,var(--f) 22%,transparent);overflow:hidden}
+.wf-avance i{display:block;height:100%;background:var(--k);transition:width .3s}
+.wf .wf-bot:disabled{opacity:.35;cursor:default}
+/* el ranking de cada uno y el promedio del año */
+.wf-podio{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.wf-podio li{display:grid;grid-template-columns:30px 22px 1fr;gap:12px;align-items:center;min-height:38px;border-bottom:1px solid color-mix(in srgb,var(--f) 16%,transparent);font:600 15px/1.2 'Inter',sans-serif}
+.wf-podio li>b{font-family:"sztos-variable","Oswald",sans-serif;font-weight:800;font-size:20px;color:var(--k);text-align:center}
+.wf-podio .wf-tapa span{display:none}
+.wf-podio.medallas li:nth-child(-n+3){min-height:46px;font-size:17px}
+.wf-podio.medallas li:nth-child(-n+3)>b{font-size:22px}
+/* el segundo tiempo: las tapas se apagan de a una y el remate llega después */
+.wf-tapa{transition:opacity .45s,filter .45s,outline-color .3s}
+.wf-grilla.tarda .wf-tapa.marca{animation:wfLate .5s ease-out}
+.wf-remate{opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.wf-remate.ver{opacity:1;transform:none}
+@keyframes wfLate{0%{transform:scale(1)}40%{transform:scale(1.09)}100%{transform:scale(1)}}
+/* las tapas de cada uno en la cuenta del ganador */
+.wf-mini{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:10px;max-width:min(42vw,220px)}
+.wf-mini i{display:block;width:clamp(20px,5.2vw,30px);opacity:0;transform:translateY(6px) scale(.9);transition:opacity .3s,transform .3s}
+.wf-mini i.ver{opacity:1;transform:none}
+.wf-mini .wf-tapa span{display:none}
+.rz-abre{margin:12px 0 0;font:600 14px/1.4 'Inter',sans-serif;color:var(--bone-dim)}
+.rz-ver{margin-top:12px}
+/* los tomates (04l-wrapped-historia.js) */
+.wf-tom{position:relative;display:grid;justify-items:center;gap:14px;touch-action:manipulation;user-select:none;cursor:crosshair}
+.wf-tom .tom-n{font:800 13px/1 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75;min-height:13px}
+.tom-vuela{position:absolute;margin:-16px 0 0 -16px;font-size:32px;line-height:1;pointer-events:none;z-index:3;
+  animation:tomVuela .33s cubic-bezier(.3,.1,.7,1) forwards}
+@keyframes tomVuela{
+  0%{transform:translateY(var(--dy)) rotate(0) scale(.7);opacity:0}
+  12%{opacity:1}
+  100%{transform:translateY(0) rotate(var(--g)) scale(1);opacity:1}
+}
+.tom-mancha{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;z-index:4;
+  transform:rotate(var(--r)) scale(var(--s));animation:tomSplat .22s ease-out}
+.tom-mancha::before{content:'';position:absolute;inset:16px;border-radius:48% 52% 40% 60%/55% 42% 58% 45%;
+  background:radial-gradient(circle at 38% 34%,#F0453A,#A8140F);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.tom-mancha::after{content:'';position:absolute;left:46%;top:58%;width:9px;height:22px;border-radius:0 0 60% 60%;background:linear-gradient(#B41C18,rgba(180,28,24,0));animation:tomGota .5s ease-out .1s backwards}
+@keyframes tomGota{from{height:0}to{height:22px}}
+.tom-mancha s{position:absolute;border-radius:50%;background:#C8221C;text-decoration:none}
+.tom-mancha s:nth-child(1){width:13px;height:13px;left:2px;top:16px}
+.tom-mancha s:nth-child(2){width:9px;height:9px;right:5px;top:8px}
+.tom-mancha s:nth-child(3){width:11px;height:11px;right:9px;bottom:4px}
+.tom-mancha s:nth-child(4){width:8px;height:8px;left:18px;bottom:6px}
+@keyframes tomSplat{0%{transform:rotate(var(--r)) scale(calc(var(--s)*.3))}60%{transform:rotate(var(--r)) scale(calc(var(--s)*1.15))}100%{transform:rotate(var(--r)) scale(var(--s))}}
+@media(prefers-reduced-motion:reduce){.tom-vuela{animation-duration:.01s}.tom-mancha{animation:none}}
+.tom-ov{position:fixed;inset:0;z-index:10000;display:grid;align-content:center;justify-items:center;gap:16px;padding:24px;
+  background:#F2EEE3;color:#13160F;animation:wfEntra .25s ease-out}
+.tom-ov .wf-l{font:700 26px/1.15 'Fraunces','Georgia',serif;margin:0;text-align:center}
+.tom-ov .wf-s{font:600 13px/1.4 'Inter',sans-serif;opacity:.7;margin:0}
+.tom-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;cursor:pointer;
+  background:rgba(0,0,0,.07);color:#13160F;font-size:17px}
+.tom-btn{background:#C8221C;color:#fff;border:0;margin:0 0 14px}
+/* las fotos del año, al principio: una sola a la vez, como un pase de diapositivas */
+.wf-fotos{position:relative;width:min(100%,62vh);aspect-ratio:4/5;margin:0 auto;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--f) 12%,var(--b))}
+.wf-foto{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s;display:grid}
+.wf-foto.ver{opacity:1}
+.wf-foto img{width:100%;height:100%;object-fit:cover;grid-area:1/1}
+.wf-foto figcaption{grid-area:1/1;align-self:end;padding:40px 14px 12px;font:600 13px/1.3 'Inter',sans-serif;color:#F2F5EC;
+  background:linear-gradient(transparent,rgba(0,0,0,.72))}
+/* ---- el premio del año (04l-wrapped-historia.js) ---- */
+.wf-in.ancho{max-width:min(100%,1080px)}
+#wfGana,#wfPremio{display:grid;gap:18px;cursor:default}
+.wf-cuenta>div{transition:opacity .45s,transform .45s}
+.wf-cuenta>div.pierde{opacity:.28}
+.wf-cuenta>div.gana{transform:scale(1.07)}
+.wf-cuenta>div.gana b{color:var(--k)}
+/* las tapas de la bóveda cayendo, una por una, hasta llenar la pantalla */
+.wf-lluvia{display:grid;grid-template-columns:repeat(var(--c,8),1fr);gap:7px}
+.wf-lluvia .wf-pick{padding:0;background:none;border:0;opacity:0;transform:scale(.55)}
+.wf-lluvia .wf-pick.ya{opacity:1;transform:none;animation:wfCae .36s cubic-bezier(.2,1.4,.5,1) both}
+@keyframes wfCae{from{opacity:0;transform:scale(.55) translateY(-16px)}}
+.wf-lluvia .wf-tapa span{font-size:9px;padding:4px}
+.wf-lluvia.elige .wf-pick{cursor:pointer;transition:transform .15s}
+.wf-lluvia.elige .wf-pick:active{transform:scale(.94)}
+@media(hover:hover){.wf-lluvia.elige .wf-pick:hover .wf-tapa{outline:3px solid var(--k);outline-offset:2px}}
+.wf-pie{text-align:center;font-weight:700}
+/* el cartel del premio: tapa todo, se lee y se va. Va fixed porque la placa
+   scrollea y adentro de la grilla el cartel caía en cualquier lado */
+.wf-manda,.wf-conf{position:fixed;inset:0;z-index:6;display:grid;align-content:center;justify-items:start;gap:18px;
+  padding:calc(56px + env(safe-area-inset-top)) 26px calc(30px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--b) 95%,transparent);animation:wfEntra .55s cubic-bezier(.22,.9,.26,1) both}
+.wf-manda.va{animation:wfSale .7s ease both}
+.wf-conf{justify-items:center;text-align:center}
+.wf-conf .wf-bots{width:min(100%,420px)}
+@keyframes wfEntra{from{opacity:0;transform:translateY(22px)}}
+@keyframes wfSale{to{opacity:0;transform:translateY(-22px)}}
+/* las ganas (04i-sorter.js) */
+.ga-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:34px}
+.ga-col h3{margin:0 0 12px;font:700 20px 'Inter',sans-serif;color:var(--pa)}.ga-col.b h3{color:var(--pb)}
+.ga-col ol{list-style:none;margin:0 0 18px;padding:0}.ga-col .st-note{margin:0 0 18px}
+.ga-col li{display:grid;grid-template-columns:24px auto 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-soft);cursor:pointer}
+.ga-col li b{color:var(--grey)}
+.ga-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:16px 12px;align-items:start}
+.ga-grid .so-mini{opacity:.62;filter:none}.ga-grid .so-mini.on{opacity:1}.ga-grid .so-mini.on .so-mini-cov{box-shadow:0 0 0 3px var(--amber)}
+.ga-grid .so-mini-t{font-size:12px;margin-top:7px}
+/* despegado del borde: abajo están fijos «reiniciar» y «demo» */
+.ga-pie{position:sticky;bottom:72px;z-index:5;display:grid;margin-top:24px}.ga-pie .btn{box-shadow:0 0 0 8px var(--bg)}.ga-pie .btn:disabled{opacity:1;background:var(--card-hi);color:var(--bone-dim)}
+@media(max-width:760px){.wf-ant,.wf-sig{display:none}}
+@media(max-height:760px){.wf-lista li{min-height:33px;padding:2px 0;font-size:14px;grid-template-columns:24px 19px 1fr auto}.wf-lista.edita li{grid-template-columns:24px 19px 1fr auto 22px}#wfRank{gap:8px}.wf .wf-bot{min-height:46px;padding:8px 20px}}
+@media(prefers-reduced-motion:reduce){.wf *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -5165,6 +5350,7 @@ async function loadPersisted(){
   if(!State.duelos || !State.duelos.length){ try{ const d = localStorage.getItem('cosecha:duelos'); if(d) State.duelos = JSON.parse(d)||[]; }catch(e){} }
   if(!Array.isArray(State.duelos)) State.duelos = [];
   if(typeof loadSorter === 'function') await loadSorter();   // 🏆 rankings del sorter
+  if(typeof loadMemoria === 'function') await loadMemoria();  // 🗄 cómo quedó cada año cerrado
   // higiene: sin duplicados (pruebas viejas dejaban repetidos en la memoria)
   const dedupe = (arr)=>{
     const seen = new Set();
@@ -5261,6 +5447,14 @@ const META_FIELDS = [
      El extra dice "ganó a Rival" o "perdió con Rival".                     */
   { key:'cruces',        file:'cruces',          aliases:['enfrentamientos','duelos'],        label:'Cruces',           sec:'club', auto:true, log:true, ev:'ronda' },
   { key:'premios',       file:'premios',         aliases:['premio','mencion','mención'],      label:'Premios',          sec:'club', auto:true, log:true, ev:'premio' },
+  /* 🥇 el podio del Wrapped: el promedio de los dos rankings del año. Va aparte
+     de `premios` a propósito — `aniosCerrados()` da por cerrado cualquier año
+     que aparezca ahí, y entonces el Wrapped le trababa para siempre la
+     ceremonia de los cuatro premios. Un libro puede tener podio de varios años. */
+  { key:'podio',         file:'podio',           aliases:['medalla','medallas'],              label:'Podio del año',    sec:'club', auto:true, log:true, ev:'puesto' },
+  /* 🎬 el premio del que ganó el año: elegir con qué libro arranca el siguiente.
+     El `quien` es quien lo eligió; el extra, qué año abre.                     */
+  { key:'aperturas',     file:'aperturas',       aliases:['apertura','abre el año','abre el anio'], label:'Abre el año', sec:'club', auto:true, log:true, ev:'año' },
   { key:'puntajes',      file:'puntajes',        aliases:['puntaje','estrellas'],             label:'Puntajes',         sec:'club' },
   { key:'diasLectura',   file:'dias de lectura', aliases:['días de lectura'],                 label:'Leído en',         sec:'club', num:true, suffix:' días' },
   { key:'encuentros',    file:'encuentros',      aliases:[],                                  label:'Encuentros',       sec:'club', num:true },
@@ -6473,15 +6667,6 @@ async function screenHome(){
       <div id="statsBox"></div>
     </section>
 
-    <section class="mt-l" id="resumenSection">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow" style="color:#E8C34A;">Lo que quedó escrito</div>
-          <h2 class="serif" style="font-weight:700;font-size:28px;margin:0;">Resumen de lecturas</h2>
-        </div>
-      </div>
-      <div id="resumenBox"></div>
-    </section>
   `, {silent:true});
 
   renderHonorShelf($('#honorShelf'), { interactive:true });
@@ -6490,7 +6675,6 @@ async function screenHome(){
   renderRecuerdos($('#recBox'));
   renderMazo($('#mazoBox'));
   renderSync($('#syncBox'));
-  renderResumen($('#resumenBox'));
   $('#wrapBtn').addEventListener('click', ()=>{ Sound.fx.click(); screenWrapped(); });
   try{ renderStats($('#statsBox')); }catch(e){ $('#statsBox').innerHTML = `<div class="st-hint" style="margin-top:14px;">No pude calcular las estadísticas: ${escapeHtml(e.message)}</div>`; }
 
@@ -6800,7 +6984,7 @@ function showPlacard(list, startIdx, opts={}){
     // Varios hechos caen el MISMO día: se desempatan por la fase del ritual,
     // que es el orden real en que pasan (Flow.STEPS): selección → rescate →
     // descarte → el juego. A Dorayaki lo rescató Uri y DESPUÉS lo descartó Maru.
-    const FASE = { cosechas:0, clausulas:0.7, elegidos:1, rescates:2, descartes:3, puestos:4, anulaciones:5, victorias:6, premios:7 };
+    const FASE = { cosechas:0, clausulas:0.7, elegidos:1, rescates:2, descartes:3, puestos:4, anulaciones:5, victorias:6, premios:7, podio:8, aperturas:9 };
     const hechos = [];
     const push = (key, icon, fn)=>evList(b,key).forEach((e,i,arr)=>{
       const r = fn(e, i, arr.length);
@@ -6872,14 +7056,32 @@ function showPlacard(list, startIdx, opts={}){
     push('premios', '🏅', (e)=>({
       main:`<b>${escapeHtml(evVal(e.quien)||'Mención')}</b>${e.extra?' · '+escapeHtml(e.extra):''}`,
       sub:fSub(e) }));
+    // el podio del Wrapped: medalla para los tres primeros, puesto para el resto
+    const MEDALLA = { oro:'🥇', plata:'🥈', bronce:'🥉', el:'🍅' };
+    push('podio', '📊', (e)=>({
+      icon: MEDALLA[String(e.quien||'').split(' ')[0].toLowerCase()] || '📊',
+      main:`<b>${escapeHtml(evVal(e.quien)||'Podio')}</b>${e.extra?' · '+escapeHtml(e.extra):''}`,
+      sub:fSub(e) }));
+    // el año sale del texto guardado («abre 2027»), que en los primeros se
+    // anotó más largo: lo que se muestra no tiene por qué ser lo que se guardó
+    push('aperturas', '🎬', (e)=>{
+      const y = (String(e.extra||'').match(/(20\d\d)/)||[])[1];
+      return { main:`El primer libro de <b>${escapeHtml(y || 'ese año')}</b>`,
+               sub:[fSub(e), evVal(e.quien)?`lo eligió ${escapeHtml(e.quien)}`:''].filter(Boolean).join(' · ') };
+    });
     // orden cronológico de verdad. (Antes devolvía 0 para los sin fecha, que no
     // es un comparador válido: el orden salía a la buena de Dios.)
     // Lo que no tiene fecha no se puede ubicar: va al final, y lo dice.
     const ord = h => fechaOrd(h.fecha) || Infinity;
     hechos.sort((x,y)=>(ord(x) - ord(y)) || (x.fase - y.fase));
-    hechos.forEach(h=>tItem(h.icon, h.main, h.sub));
+    /* el podio y la apertura son del cierre del año, meses después de leerlo:
+       van detrás de «Leído». Antes el Oro quedaba arriba porque tenía fecha y
+       «Leído» se dibujaba suelto, después del orden. */
+    const delCierre = h => h.fase >= FASE.premios;
+    hechos.filter(h => !delCierre(h)).forEach(h=>tItem(h.icon, h.main, h.sub));
     if(b.readDate)
       tItem('📚', 'Leído', [escapeHtml(b.readDate), b.diasLectura?`en ${b.diasLectura} días`:'', b.encuentros?`${b.encuentros} encuentros`:''].filter(Boolean).join(' · '));
+    hechos.filter(delCierre).forEach(h=>tItem(h.icon, h.main, h.sub));
     if(evCount(b,'cosechas'))
       tItem('🔁', `${evCount(b,'cosechas')} ${evCount(b,'cosechas')>1?'cosechas jugadas':'cosecha jugada'}`, '');
     // "lo trajo" — pop, del lado del club
@@ -6954,6 +7156,8 @@ function showPlacard(list, startIdx, opts={}){
             ${(b.inicio||b.fin)?`<div class="pl2-sec"><div class="pl2-rows">
               ${row('Empezamos', b.inicio)}${row('Terminamos', b.fin)}</div></div>`:''}
             ${tl.length?`<div class="tl">${tl.join('')}</div>`:`<div class="pl-empty">Todavía sin historia. Ya va a tener.</div>`}
+            ${evList(b,'podio').some(e=>/^el peor/i.test(String(e.quien||''))) ?
+              '<button class="btn btn-sm tom-btn" id="plTomates">🍅 Tirale tomates</button>' : ''}
             ${(esActual||esLeido) && typeof muroHTML==='function' ? muroHTML(b) : ''}
             ${b.nota?`<p class="pl-nota">${escapeHtml(b.nota)}</p>`:''}
             ${opts.source==='vault'?`<button class="pl2-del" id="plDel">🗑 Sacar de la bóveda</button>`:''}`}
@@ -6992,6 +7196,8 @@ function showPlacard(list, startIdx, opts={}){
       plExp.setAttribute('aria-label', scene.classList.contains('pl2-open') ? 'Cerrar la ficha' : 'Ver la ficha completa');
       placeArrows(scene);
     });
+    const plTom = $('#plTomates', scene);
+    if(plTom) plTom.addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} abrirTomates(b); });
     const plDel = $('#plDel', scene);
     if(plDel) plDel.addEventListener('click', async ()=>{
       try{ Sound.fx.click(); }catch(e){}
@@ -7411,7 +7617,8 @@ function screenVault(){
     <h1 class="title" style="font-size:clamp(34px,5vw,54px);">The Vault</h1>
     <p class="lead mt-s">Todos perdieron alguna vez. Ninguno está afuera.</p>
     ${State.vault.length?`<div class="row mt-m" style="justify-content:flex-start;">
-      <button class="load-btn" id="vaultViewBtn">☰ Ver como lista</button></div>`:''}
+      <button class="load-btn" id="vaultViewBtn">☰ Ver como lista</button>
+      <button class="load-btn" id="vaultGanasBtn">📖 ¿Cuál tenés ganas de leer?</button></div>`:''}
     <div id="vfBig"></div>
     <div id="closet"></div>
     <div class="row mt-l" style="justify-content:flex-start;">
@@ -7444,6 +7651,7 @@ function screenVault(){
     onDelete(book){ removeFromList(State.vault, book, 'la bóveda', rebuild); },
   };
   rebuild();
+  if($('#vaultGanasBtn')) $('#vaultGanasBtn').addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenGanas(); });
   if($('#vaultViewBtn')) $('#vaultViewBtn').addEventListener('click', ()=>{
     Sound.fx.click();
     vaultModo = vaultModo === 'grande' ? 'lista' : (vaultModo === 'lista' ? 'estante' : 'grande');
@@ -8839,250 +9047,52 @@ function renderMazo(box){
     box.appendChild(fila);
   });
 }
-
 /* ============================================================
-   🏆 RESUMEN DE LECTURAS — el wrapped + los premios del año
-   Un evento largo de fin de año: primero los números del año,
-   pantalla por pantalla; después LOS PREMIOS, votados ahí mismo.
-   Los ganadores quedan en la metadata de cada libro (`premios`),
-   así que el resumen se reconstruye solo desde los datos:
-   un año está "cerrado" si algún libro tiene premio de ese año.
+   🗄 LA MEMORIA DEL AÑO — cómo estaba el club cuando se cerró
+
+   Hasta diciembre de 2026 esto era otra cosa: una ceremonia de cuatro premios
+   votados a mano ("Libro del Año", "El Descubrimiento", "La Decepción", "El Más
+   Discutido") que había que correr a propósito para cerrar el año. La reemplazó
+   el Wrapped (04l-wrapped-historia.js), que cuenta el año entero, arma el
+   ranking de los dos y reparte el premio. El año ya no se cierra apretando un
+   botón: se cierra solo, cuando el Wrapped llega al final.
+
+   Lo que queda acá es la memoria: una foto congelada de cómo estaba el club en
+   ese año. Sirve para dos cosas — que el Wrapped viejo siga diciendo lo mismo
+   dentro de tres años, y que el del año que viene pueda comparar.
+
+   Vive en `State.memoria` ({ '2026': {…} }), viaja por la nube con el resto del
+   club y la escribe el Wrapped. Un año con memoria es un año cerrado.
    ============================================================ */
 
-const PREMIOS_DEF = [
-  { icon:'🏆', nombre:'Libro del Año',      modo:'secreto', frase:'El favorito. Cada uno vota en secreto.' },
-  { icon:'💎', nombre:'El Descubrimiento',  modo:'juntos',  frase:'La joya que nadie vio venir.' },
-  { icon:'💔', nombre:'La Decepción',       modo:'juntos',  frase:'Prometía. No cumplió.' },
-  { icon:'🔥', nombre:'El Más Discutido',   modo:'juntos',  frase:'El que casi los separa.' },
-];
-
-/* libros leídos de un año (por fecha de victoria o de lectura) */
-function librosDelAnio(anio){
-  return State.read.filter(b=>
-    String(fechaVictoria(b)).includes(anio) || String(b.readDate||'').includes(anio));
+/* ---------- el cajón ---------- */
+const MEMORIA_KEY = 'cosecha:memoria';
+function memoriaTodos(){
+  if(!State.memoria || typeof State.memoria !== 'object') State.memoria = {};
+  return State.memoria;
 }
-/* años ya cerrados: los que dejaron premios en la metadata */
-function aniosCerrados(){
-  const ys = new Set();
-  State.read.forEach(b=>evList(b,'premios').forEach(e=>{
-    const m = String(e.quien||'').match(/(20\d\d)/);
-    if(m) ys.add(m[1]);
-  }));
-  return [...ys].sort();
+const memoriaDe = y => memoriaTodos()[String(y)] || null;
+async function persistMemoria(){
+  const raw = JSON.stringify(memoriaTodos());
+  if(HAS_STORAGE){ try{ await window.storage.set(MEMORIA_KEY, raw); }catch(e){} }
+  try{ localStorage.setItem(MEMORIA_KEY, raw); }catch(e){}
+  if(typeof onLocalChange === 'function') onLocalChange();   // ☁️ el año cerrado también viaja
+}
+async function loadMemoria(){
+  let raw = null;
+  if(HAS_STORAGE){ try{ const r = await window.storage.get(MEMORIA_KEY); if(r && r.value) raw = r.value; }catch(e){} }
+  if(!raw){ try{ raw = localStorage.getItem(MEMORIA_KEY); }catch(e){} }
+  try{ State.memoria = raw ? (JSON.parse(raw) || {}) : {}; }catch(e){ State.memoria = {}; }
 }
 
-/* ---------- EL EVENTO ---------- */
-async function screenResumenEvento(){
-  const anio = String(new Date().getFullYear());
-  const libros = librosDelAnio(anio);
-  if(libros.length < 2){ toast(`Todavía no hay año que cerrar: se leyeron ${libros.length} en ${anio}`); return; }
-  if(aniosCerrados().includes(anio)){ toast(`El ${anio} ya está cerrado — el resumen vive abajo de las estadísticas`); return; }
-  Flow.hide();
-  Sound.ac(); Sound.startMusic('lobby');
+/* un año está cerrado cuando el Wrapped dejó su memoria, y sólo entonces.
+   Los `premios` viejos de la metadata ya no cuentan: eran de la ceremonia que
+   se eliminó y daban por cerrado un año que nadie cerró. */
+const aniosCerrados = () => Object.keys(memoriaTodos()).sort();
 
-  /* una pantalla del wrapped: cifra gigante + bajada; toca para seguir */
-  const paso = (eyebrow, htmlGrande, bajada, ambiente)=>new Promise(res=>{
-    App.ambient(ambiente || 'rgba(232,195,74,.07)', 'rgba(20,40,24,.5)');
-    show(`
-      <div class="center rz-paso" style="min-height:92vh;justify-content:center;cursor:pointer;" id="rzPaso">
-        <div class="eyebrow" style="color:#E8C34A;--i:0;">${eyebrow}</div>
-        <div class="rz-big" style="--i:1;">${htmlGrande}</div>
-        ${bajada?`<p class="lead mt-m" style="--i:2;margin-left:auto;margin-right:auto;max-width:520px;">${bajada}</p>`:''}
-        <div class="rz-sigue">tocá para seguir</div>
-      </div>`);
-    Sound.fx.reveal();
-    const go = ()=>{ Sound.fx.click(); document.removeEventListener('keydown', onK); res(); };
-    const onK = e=>{ if(e.key==='Enter'||e.key===' ') go(); };
-    $('#rzPaso').addEventListener('click', go, { once:true });
-    document.addEventListener('keydown', onK);
-  });
-
-  /* ---- ACTO I: los números del año ---- */
-  const pags = libros.reduce((s,b)=>s+(parseInt(b.paginas,10)||0), 0);
-  const noches = new Set(State.read.concat(State.vault)
-    .flatMap(b=>evList(b,'cosechas').map(e=>e.fecha))
-    .filter(f=>f.includes(anio))).size;
-  const golA = libros.filter(b=>creditoDe(b).toLowerCase()===State.players.a.toLowerCase()).length;
-  const golB = libros.filter(b=>creditoDe(b).toLowerCase()===State.players.b.toLowerCase()).length;
-  const tropes = {};
-  libros.forEach(b=>String(b.tropes||'').split(',').map(t=>t.trim()).filter(Boolean)
-    .forEach(t=>tropes[t]=(tropes[t]||0)+1));
-  const topTropes = Object.entries(tropes).sort((x,y)=>y[1]-x[1]).slice(0,3);
-  const conDias = libros.filter(b=>parseInt(b.diasLectura,10));
-  const rapido = conDias.slice().sort((x,y)=>x.diasLectura-y.diasLectura)[0];
-  const lento  = conDias.slice().sort((x,y)=>y.diasLectura-x.diasLectura)[0];
-  const conStars = libros.filter(b=>ratingAvg(b)!=null);
-  const brillo = conStars.slice().sort((x,y)=>ratingAvg(y)-ratingAvg(x))[0];
-  const num = v => String(Math.round(v*10)/10).replace('.', ',');
-
-  await paso(`Resumen de lecturas`, `<span class="rz-anio">${anio}</span>`,
-    'El año del club, contado por sus libros.');
-  await paso('Lo que leyeron', `${libros.length}<small>libros</small>`,
-    pags ? `${pags.toLocaleString('es-AR')} páginas entre los dos.` : '');
-  if(noches) await paso('Las noches', `${noches}<small>cosechas</small>`,
-    'Cada una con su ganador y sus caídos.');
-  await paso('El marcador del año', `<span style="color:var(--pa)">${golA}</span> — <span style="color:var(--pb)">${golB}</span>`,
-    `${escapeHtml(State.players.a)} contra ${escapeHtml(State.players.b)}. ${golA===golB?'Empate: nadie manda.':`Manda ${escapeHtml(golA>golB?State.players.a:State.players.b)}.`}`);
-  if(topTropes.length) await paso('El ADN del año',
-    topTropes.map(([t])=>`<span class="rz-chip">${escapeHtml(t)}</span>`).join(''),
-    'Los tropes que más los llamaron.');
-  if(rapido) await paso('El vértigo', `${rapido.diasLectura}<small>días</small>`,
-    `«${escapeHtml(rapido.titulo)}» — el más rápido del año.`);
-  if(lento && lento!==rapido) await paso('La agonía', `${lento.diasLectura}<small>días</small>`,
-    `«${escapeHtml(lento.titulo)}» se tomó su tiempo.`);
-  if(brillo) await paso('Las estrellas', `★ ${num(ratingAvg(brillo))}`,
-    `«${escapeHtml(brillo.titulo)}» — el mejor puntuado.`);
-  await paso('Y ahora…', `<span class="rz-anio" style="font-size:.55em">LOS PREMIOS</span>`,
-    'Los deciden ustedes. Quedan grabados para siempre.', 'rgba(232,195,74,.12)');
-
-  /* ---- ACTO II: los premios ---- */
-  Sound.stopMusic();
-  const yaPremiados = new Set();
-  for(const P of PREMIOS_DEF){
-    let ganador = null;
-    if(P.modo === 'secreto'){
-      const votos = {};
-      for(const who of ['a','b']){
-        await new Promise(res=>screenPassTo(who, res));
-        votos[who] = await elegirPremio(P, libros, anio, State.players[who]);
-      }
-      if(votos.a.id === votos.b.id){
-        ganador = votos.a;
-        await avisoPremio(`Los dos votaron lo mismo`, `«${escapeHtml(ganador.titulo)}»`, true);
-      } else {
-        ganador = await desempatePremio(P, votos);
-      }
-    } else {
-      ganador = await elegirPremio(P, libros.filter(b=>!yaPremiados.has(b.id)), anio, null, true);
-    }
-    if(ganador){
-      yaPremiados.add(ganador.id);
-      evPush(ganador, 'premios', { quien:`${P.nombre} ${anio}` });
-      await persist();                       // cada premio se guarda al toque
-      await avisoPremio(`${P.icon} ${P.nombre} ${anio}`, `«${escapeHtml(ganador.titulo)}»`);
-    }
-  }
-
-  /* ---- cierre ---- */
-  const ldA = State.read.find(b=>evList(b,'premios').some(e=>String(e.quien).includes(`Libro del Año ${anio}`)));
-  if(ldA){ ensureColor(ldA).then(c=>launchConfetti(c)); }
-  Sound.fx.fanfare();
-  setTimeout(()=>Sound.playCelebration(), 500);
-  show(`
-    <div class="center win-screen" style="min-height:92vh;justify-content:center;">
-      <div class="eyebrow" style="color:#E8C34A;animation:winPop .6s var(--ease-pop);">El año quedó escrito</div>
-      <div id="rzFinBook" style="animation:winRise 1s var(--ease-pop);"></div>
-      <h1 class="serif" style="font-weight:900;font-size:clamp(28px,5.5vw,56px);margin:24px 0 6px;animation:winPop .8s .2s both var(--ease-pop);">
-        ${ldA?escapeHtml(ldA.titulo):anio}</h1>
-      <p class="lead" style="animation:winPop .8s .35s both var(--ease-pop);">Libro del Año ${anio}. El resumen vive abajo de las estadísticas.</p>
-      <button class="btn btn-amber mt-l" id="rzHome" style="animation:winPop .8s .5s both var(--ease-pop);">Volver al club</button>
-    </div>`, {silent:true});
-  if(ldA) $('#rzFinBook').appendChild(bookEl(ldA, { size:bs(230) }));
-  $('#rzHome').addEventListener('click', ()=>{ Sound.stopCelebration(); Sound.fx.click(); screenHome(); });
-}
-
-/* la pantalla de elegir un premio (con "no hubo" para los opcionales) */
-function elegirPremio(P, libros, anio, quien, opcional=false){
-  return new Promise(res=>{
-    App.ambient('rgba(232,195,74,.09)', 'rgba(20,40,24,.5)');
-    show(`
-      <div class="center" style="min-height:88vh;justify-content:center;">
-        <div class="eyebrow" style="color:#E8C34A;">${P.icon} ${P.nombre} ${anio}${quien?` · vota ${escapeHtml(quien)}`:''}</div>
-        <h2 class="serif" style="font-weight:900;font-size:clamp(24px,4vw,40px);margin:0 0 4px;">${P.frase}</h2>
-        <div class="ap-grid stagger mt-l" id="przGrid"></div>
-        ${opcional?`<div class="row mt-l"><button class="btn btn-ghost" id="przNo">Este año no hubo</button></div>`:''}
-      </div>`);
-    libros.forEach((b,i)=>{
-      const it = document.createElement('div');
-      it.className = 'ap-item';
-      it.style.setProperty('--i', i);
-      it.appendChild(bookEl(b, { size:bs(120), still:true }));
-      it.insertAdjacentHTML('beforeend', `<div class="ap-t">${escapeHtml(short(b.titulo,22))}</div>`);
-      it.addEventListener('click', ()=>{
-        Sound.fx.chosen();
-        it.classList.add('on');
-        const r = it.getBoundingClientRect();
-        sparkleAt(r.left+r.width/2, r.top+r.height/2, 7);
-        setTimeout(()=>res(b), 800);
-      });
-      $('#przGrid').appendChild(it);
-    });
-    if(opcional) $('#przNo').addEventListener('click', ()=>{ Sound.fx.click(); res(null); });
-  });
-}
-
-function desempatePremio(P, votos){
-  return new Promise(res=>{
-    show(`
-      <div class="center" style="min-height:88vh;justify-content:center;">
-        <div class="eyebrow" style="color:var(--danger);">${P.icon} No coinciden</div>
-        <h2 class="serif" style="font-weight:900;font-size:clamp(24px,4vw,40px);margin:0 0 6px;">Defiéndanlos. Y elijan uno.</h2>
-        <div class="row mt-l" id="dzRow" style="gap:clamp(24px,6vw,70px);justify-content:center;"></div>
-      </div>`);
-    [['a',votos.a],['b',votos.b]].forEach(([who,b])=>{
-      const h = document.createElement('div');
-      h.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;';
-      h.innerHTML = `<div class="vs-duel-owner" style="color:var(--p${who})">el voto de ${escapeHtml(State.players[who])}</div>`;
-      h.appendChild(bookEl(b, { size:bs(150), still:true }));
-      h.insertAdjacentHTML('beforeend', `<div class="ap-t">${escapeHtml(short(b.titulo,24))}</div>
-        <button class="btn btn-amber btn-sm">Este</button>`);
-      h.querySelector('button').addEventListener('click', ()=>{ Sound.fx.chosen(); res(b); });
-      $('#dzRow').appendChild(h);
-    });
-  });
-}
-
-function avisoPremio(eyebrow, grande, suave=false){
-  return new Promise(res=>{
-    Sound.fx[suave?'reveal':'finalBell']();
-    const ov = overlay(`<div class="ov-pop center">
-        <div class="eyebrow" style="color:#E8C34A;">${eyebrow}</div>
-        <h2 class="serif" style="font-weight:900;font-size:clamp(26px,4.5vw,44px);margin:10px 0 0;">${grande}</h2>
-        <button class="btn btn-amber mt-l" data-enter id="apOk">Sigue</button>
-      </div>`);
-    $('#apOk', ov).addEventListener('click', ()=>{ Sound.fx.click(); closeOverlay(ov); res(); });
-  });
-}
-
-/* ---------- LA SECCIÓN del home: un bloque por año cerrado ---------- */
-function renderResumen(box){
-  if(!box) return;
-  const anios = aniosCerrados();
-  const sec = box.closest('section');
-  if(!anios.length){ if(sec) sec.style.display = 'none'; return; }
-  if(sec) sec.style.display = '';
-  box.innerHTML = '';
-  anios.forEach(anio=>{
-    const libros = librosDelAnio(anio);
-    const pags = libros.reduce((s,b)=>s+(parseInt(b.paginas,10)||0), 0);
-    const premiados = [];
-    State.read.forEach(b=>evList(b,'premios').forEach(e=>{
-      if(String(e.quien).includes(anio)) premiados.push({ b, premio: e.quien.replace(' '+anio,'') });
-    }));
-    const def = n => PREMIOS_DEF.find(p=>p.nombre===n) || { icon:'🏅' };
-    const bloque = document.createElement('div');
-    bloque.className = 'rz-bloque';
-    bloque.innerHTML = `
-      <div class="rz-head"><span class="rz-y">${anio}</span>
-        <span class="rz-meta">${libros.length} libros${pags?` · ${pags.toLocaleString('es-AR')} páginas`:''}</span></div>
-      <div class="rz-podio"></div>`;
-    const podio = bloque.querySelector('.rz-podio');
-    premiados.forEach(({b, premio}, i)=>{
-      const card = document.createElement('div');
-      card.className = 'rz-premio' + (premio==='Libro del Año' ? ' oro' : '');
-      card.style.setProperty('--i', i);
-      card.innerHTML = `<div class="rz-cov" ${b.portada?`style="background-image:url('${b.portada.replace(/'/g,'%27')}')"`:''}></div>
-        <div class="rz-p-nom">${def(premio).icon} ${escapeHtml(premio)}</div>
-        <div class="rz-p-lib">${escapeHtml(short(b.titulo,26))}</div>`;
-      card.addEventListener('click', ()=>{
-        const i2 = State.read.indexOf(b);
-        showPlacard(State.read, i2<0?0:i2, { source:'honor' });
-      });
-      podio.appendChild(card);
-    });
-    box.appendChild(bloque);
-  });
-}
+/* El bloque que pintaba esto en el home se eliminó el 22 dic 2026: un año
+   cerrado se mira en su tablero (#/wrapped/<año>) y en el Wrapped. Acá quedó
+   sólo la memoria, que es el dato. */
 
 /* ============================================================
    ☁️ SINCRONIZACIÓN AUTOMÁTICA — Firebase Firestore
@@ -9251,6 +9261,7 @@ async function aplicarRemoto(d){
     }
     if(Array.isArray(club.duelos)) State.duelos = club.duelos;
     if(club.sorter && typeof club.sorter === 'object') State.sorter = club.sorter;
+    if(club.memoria && typeof club.memoria === 'object') State.memoria = club.memoria;
     await persist();
     if(typeof persistCartas === 'function') await persistCartas();
   }catch(e){}
@@ -9266,6 +9277,14 @@ async function aplicarRemoto(d){
                     || (typeof ae.closest==='function' && ae.closest('.ov-back,.overlay')));
     if(!ocupado && firmaDelClub() !== firmaAntes){ try{ screenHome(); }catch(e){} }
   }
+  // El wrapped tampoco puede quedarse con lo primero que vio: entrando directo
+  // por el link se dibujaba antes de que bajara el club y mostraba 4 libros y
+  // 0 cosechas para siempre.
+  else if(/^#\/wrapped/.test(location.hash) && App.wrAnio && firmaDelClub() !== firmaAntes){
+    const h = location.hash;
+    try{ screenWrapped(App.wrAnio); if(/\/ver$/.test(h)) Ruta.marcar(h.slice(1)); }catch(e){}
+  }
+  try{ wfRefrescar(); }catch(e){}
 }
 
 /* ---------- subir el club ---------- */
@@ -9277,6 +9296,7 @@ function syncPayload(){
     mazo: { mano: Cartas.mano, historial: Cartas.historial, reparo: Cartas.reparo || 0 },
     duelos: State.duelos || [],
     sorter: State.sorter || {},
+    memoria: State.memoria || {},
   };
   const at = Math.min(Sync.localAt || Date.now(), Date.now());   // 🛡 nunca escribir timestamps del futuro
   Sync.localAt = at; try{ localStorage.setItem('cosecha:localAt', String(at)); }catch(e){}
@@ -10951,13 +10971,17 @@ function colorTipMontar(){
 }
 document.addEventListener('DOMContentLoaded', colorTipMontar);
 /* ============================================================
-   🏆 EL SORTER — el ordenador de libros del cierre de año.
-   No es un quiz de preguntas guardadas: es un merge sort donde
-   cada comparación la hace una persona. Uri y Maru lo hacen por
-   separado y de ahí salen los rankings del wrapped.
+   🏆 EL MOTOR DE ELEGIR DE A DOS
+   No es un quiz de preguntas guardadas: es un merge sort donde cada
+   comparación la hace una persona. Tuvo pantalla propia («El Sorter») y se
+   fue: ordenar el club entero eran 200 duelos y no lo terminaba nadie. Ahora
+   el motor trabaja en dos lugares, con pocos libros cada vez:
+     · el Wrapped (04l), para el ranking del año, sólo con el estante de honor
+     · la bóveda («Las ganas», acá abajo), con los que uno marcó que leería
 
-   El motor (SorterMotor) es puro: no toca el DOM ni el State.
-   Se le pasa una lista de ids y responde duelos.
+   El motor (sorterCrear, sorterDuelo, sorterResponder) es puro: no toca el
+   DOM ni el State. Se le pasa una lista de ids y responde duelos.
+   Los rankings viejos siguen guardados en State.sorter[año].a/.b: nada se borra.
    ============================================================ */
 
 /* ---------- el motor ---------- */
@@ -11078,27 +11102,7 @@ function sorterRanking(st){
   return out;
 }
 
-/* ============================================================
-   DE QUÉ LIBROS SE HACE — la lista es configurable.
-   ============================================================ */
-const SORTER_FUENTES = [
-  { id:'anio',  nombre:'Los del año',       sub:'todo lo que leyeron y jugaron este año',
-    libros:()=>{ const y = new Date().getFullYear();
-      return _sorterTodos().filter(b => String(sorterAnioDe(b)) === String(y)); } },
-  { id:'leidos', nombre:'El estante de honor', sub:'sólo los que terminaron',
-    libros:()=>(State.read||[]).slice() },
-  { id:'club',  nombre:'El club entero',     sub:'estante + bóveda, todo lo que pasó por la mesa',
-    libros:()=>_sorterTodos() },
-  { id:'mano',  nombre:'Elegidos a mano',    sub:'vos armás la lista',
-    libros:()=>_sorterTodos(), manual:true },
-];
 const _sorterTodos = () => [...(State.read||[]), ...(State.vault||[])];
-
-function sorterAnioDe(b){
-  const f = (typeof winDate === 'function' ? winDate(b) : '') || b.readDate || '';
-  const m = String(f).match(/(\d{4})/);
-  return m ? +m[1] : null;
-}
 const sorterLibroPorId = id => _sorterTodos().find(b => String(b.id) === String(id)) || null;
 
 /* ============================================================
@@ -11131,33 +11135,6 @@ function sorterResultados(){
   if(!State.sorter || typeof State.sorter !== 'object') State.sorter = {};
   return State.sorter;
 }
-function sorterResultado(who, anio){
-  const y = String(anio || new Date().getFullYear());
-  const r = sorterResultados()[y];
-  return (r && r[who]) || null;
-}
-async function sorterGuardarResultado(who, st, meta={}){
-  const y = String(meta.anio || new Date().getFullYear());
-  const R = sorterResultados();
-  if(!R[y]) R[y] = {};
-  const rank = sorterRanking(st);
-  // se guarda una foto de los libros: si mañana borran uno, el ranking sigue teniendo sentido
-  const libros = {};
-  st.items.forEach(id => {
-    const b = sorterLibroPorId(id);
-    if(b) libros[id] = { titulo:b.titulo||'', portada:b.portada||'', autor:b.autor||'' };
-  });
-  R[y][who] = {
-    who, anio:y, fecha:Date.now(),
-    fuente: meta.fuente || 'club',
-    n: st.n, duelos: st.duelos, empates: st.empates, sinop: st.sinop,
-    ranking: rank.map(p => ({ puesto:p.puesto, ids:p.ids })),
-    libros,
-  };
-  await persistSorter();
-  sorterBorrarCurso(who);
-  return R[y][who];
-}
 async function persistSorter(){
   const raw = JSON.stringify(sorterResultados());
   if(HAS_STORAGE){ try{ await window.storage.set('cosecha:sorter', raw); }catch(e){} }
@@ -11172,364 +11149,131 @@ async function loadSorter(){
 }
 
 /* ============================================================
-   LAS PANTALLAS
+   📖 LAS GANAS — de la bóveda, ¿cuál leerías primero?
+   Primero se marcan los que uno leería y después se pregunta sólo entre esos.
+   Con los 49 de la bóveda serían más de 200 preguntas; con diez, unas 25.
+   El resultado entra al club en State.sorter.ganas y lo ven los dos.
    ============================================================ */
-const Sorter = { st:null, who:'a', fuente:'club', anio:new Date().getFullYear(), manual:null };
+const Ganas = { st:null, who:null, marcados:null };
+const ganasDe = w => {
+  const r = ((State.sorter||{}).ganas||{})[w]; if(!r) return null;
+  const enBoveda = new Set((State.vault||[]).map(b=>String(b.id)));
+  // el que ya salió de la bóveda se leyó: deja de ser una gana
+  return r.orden.filter(id => enBoveda.has(String(id))).map(sorterLibroPorId).filter(Boolean);
+};
 
-function screenSorter(){
-  if(typeof Ruta === 'object') Ruta.marcar('/sorter');
-  Flow.hide();
-  App.ambient('rgba(232,195,74,.06)', 'rgba(26,22,14,.55)');
-  const anio = Sorter.anio;
-  const ficha = (w)=>{
-    const nom = State.players[w];
-    const hecho = sorterResultado(w, anio);
-    const curso = sorterLeerCurso(w);
-    const pr = curso ? sorterProgreso(curso) : null;
-    return `<button class="so-quien ${w}" data-w="${w}">
-      <div class="so-quien-av">${escapeHtml((nom||'?')[0].toUpperCase())}</div>
-      <div class="so-quien-txt">
-        <div class="so-quien-n">${escapeHtml(nom)}</div>
-        <div class="so-quien-s">${hecho
-          ? `✓ terminó · ${hecho.n} libros en ${hecho.duelos} duelos`
-          : curso ? `⏸ a medio hacer · ${pr.pct}%`
-          : 'todavía no lo hizo'}</div>
-      </div>
-      ${curso && !hecho ? `<div class="so-quien-bar"><i style="width:${pr.pct}%"></i></div>` : ''}
-      <div class="so-quien-go">${hecho ? 'ver ranking' : curso ? 'seguir' : 'empezar'} →</div>
-    </button>`;
-  };
+function screenGanas(){
+  if(typeof Ruta === 'object') Ruta.marcar('/ganas');
+  App.keys = {}; Flow.hide();
+  App.ambient('rgba(var(--rgb-amber),.05)', 'rgba(12,30,16,.55)');
+  const A = ganasDe('a'), B = ganasDe('b');
+  const comunes = A && B ? A.filter(b => B.includes(b)).sort((x,z) => (A.indexOf(x)+B.indexOf(x)) - (A.indexOf(z)+B.indexOf(z))) : [];
+  const col = (w, L) => { const curso = sorterLeerCurso('ganas:'+w); return `<div class="ga-col ${w}">
+    <h3>${escapeHtml(State.players[w])}</h3>
+    ${L && L.length ? `<ol>${L.map((b,i)=>`<li data-id="${escapeHtml(String(b.id))}"><b>${i+1}</b><div class="so-rk-cov" ${cov(b)}></div><span>${escapeHtml(b.titulo)}</span></li>`).join('')}</ol>` : '<p class="st-note">Todavía no eligió.</p>'}
+    <button class="btn ${L?'btn-ghost':'btn-amber'}" data-w="${w}">${curso ? 'Seguir' : L ? 'Hacerlo de nuevo' : `Soy ${escapeHtml(State.players[w])}`}</button></div>`; };
   show(`
-    <div class="eyebrow" style="color:var(--amber);">Cierre del año</div>
-    <h1 class="title" style="font-size:clamp(32px,5vw,52px);">El Sorter</h1>
-    <p class="lead mt-s">No hay preguntas ni puntajes. Sólo dos libros por vez, hasta que quede
-      el orden real —el tuyo, el que no sabías que tenías.</p>
-    <p class="st-note" style="margin-top:8px;">Cada uno lo hace por su cuenta. Después el wrapped los cruza.</p>
-    <div class="so-quienes mt-l">${ficha('a')}${ficha('b')}</div>
-    <div class="row mt-l" style="justify-content:flex-start;">
-      <button class="btn btn-ghost" id="backBtn">← Volver</button>
-      ${sorterResultado('a',anio) && sorterResultado('b',anio)
-        ? '<button class="btn btn-amber" id="soCruce">Ver el cruce de los dos</button>' : ''}
-    </div>
+    <div class="eyebrow">La bóveda</div>
+    <h1 class="title" style="font-size:clamp(32px,5vw,52px);">¿Cuál tenés más ganas de leer?</h1>
+    <p class="lead mt-s">Marcás los que leerías y después elegís de a dos.</p>
+    ${comunes.length ? `<div class="st-band gold mt-m">El que más quieren los dos: <b>${escapeHtml(comunes[0].titulo)}</b></div>`
+      : A && B ? '<div class="st-band mt-m">No coincidieron en ninguno.</div>' : ''}
+    <div class="ga-cols mt-l">${col('a',A)}${col('b',B)}</div>
+    <div class="row mt-l" style="justify-content:flex-start;"><button class="btn btn-ghost" id="backBtn">← La bóveda</button></div>
   `);
-  $('#backBtn').addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenHome(); });
-  const cr = $('#soCruce'); if(cr) cr.addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} sorterCruce(); });
-  $$('.so-quien').forEach(el => el.addEventListener('click', ()=>{
+  $('#backBtn').addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenVault(); });
+  $$('.ga-col [data-w]').forEach(el => el.addEventListener('click', ()=>{
     try{ Sound.fx.click(); }catch(e){}
-    const w = el.dataset.w;
-    const hecho = sorterResultado(w, anio);
-    if(hecho) return sorterPantallaRanking(w, hecho);
-    const curso = sorterLeerCurso(w);
-    if(curso){ Sorter.who = w; Sorter.st = curso; return sorterPantallaDuelo(); }
-    sorterPantallaArmar(w);
+    Ganas.who = el.dataset.w;
+    const curso = sorterLeerCurso('ganas:'+Ganas.who);
+    if(curso && curso.items.every(id => (State.vault||[]).some(b => String(b.id) === String(id)))){ Ganas.st = curso; return ganasDuelo(); }
+    ganasMarcar();
+  }));
+  $$('.ga-col li').forEach(el => el.addEventListener('click', ()=>{
+    const i = State.vault.findIndex(b => String(b.id) === el.dataset.id);
+    if(i >= 0) showPlacard(State.vault, i, { source:'vault' });
   }));
 }
 
-/* ---------- elegir de qué libros se hace ---------- */
-function sorterPantallaArmar(who){
-  Sorter.who = who;
-  Sorter.manual = null;
-  const nom = State.players[who];
-  const opts = SORTER_FUENTES.map(f => {
-    const n = f.libros().length;
-    return `<button class="so-fuente" data-f="${f.id}" ${n<2 && !f.manual ? 'disabled' : ''}>
-      <div class="so-fuente-n">${escapeHtml(f.nombre)}</div>
-      <div class="so-fuente-s">${escapeHtml(f.sub)}</div>
-      <div class="so-fuente-c">${n} libro${n===1?'':'s'}</div>
-    </button>`;
-  }).join('');
+function ganasMarcar(){
+  const sel = Ganas.marcados = new Set((ganasDe(Ganas.who)||[]).map(b=>String(b.id)));
+  const libros = State.vault || [];
   show(`
-    <div class="eyebrow" style="color:var(--p${who});">${escapeHtml(nom)}</div>
-    <h1 class="title" style="font-size:clamp(28px,4.4vw,44px);">¿Qué vas a ordenar?</h1>
-    <p class="lead mt-s">Cuantos más libros, más duelos. Con 40 son unos 200 —se puede cortar y seguir después.</p>
-    <div class="so-fuentes mt-l">${opts}</div>
-    <div id="soManual"></div>
-    <div class="row mt-l" style="justify-content:flex-start;">
-      <button class="btn btn-ghost" id="backBtn">← Volver</button>
-      <button class="btn btn-amber" id="soGo" disabled>Empezar</button>
-    </div>
+    <button class="btn btn-ghost btn-sm" id="backBtn" style="margin-bottom:22px;">← Volver</button>
+    <div class="eyebrow" style="color:var(--p${Ganas.who});">${escapeHtml(State.players[Ganas.who])}</div>
+    <h1 class="title" style="font-size:clamp(28px,4.4vw,44px);">¿Cuáles leerías?</h1>
+    <p class="lead mt-s">Marcá todos los que quieras. Con diez son unas 25 preguntas.</p>
+    <div class="ga-grid mt-m">${libros.map(b=>`
+      <button class="so-mini ${sel.has(String(b.id))?'on':''}" aria-pressed="${sel.has(String(b.id))}" data-id="${escapeHtml(String(b.id))}">
+        <div class="so-mini-cov" ${cov(b)}></div><div class="so-mini-t">${escapeHtml(short(b.titulo,30))}</div></button>`).join('')}</div>
+    <div class="ga-pie"><button class="btn btn-amber" id="gaGo"></button></div>
   `);
-  let elegida = null;
-  const pintarManual = ()=>{
-    const cont = $('#soManual');
-    if(!elegida || !elegida.manual){ cont.innerHTML = ''; return; }
-    const todos = _sorterTodos();
-    if(!Sorter.manual) Sorter.manual = new Set(todos.map(b=>String(b.id)));
-    cont.innerHTML = `<div class="so-manual">
-      <div class="so-manual-h">
-        <span><b id="soManN">${Sorter.manual.size}</b> elegidos</span>
-        <button class="so-manual-t" id="soManTodos">todos</button>
-        <button class="so-manual-t" id="soManNada">ninguno</button>
-      </div>
-      <div class="so-manual-grid">${todos.map(b=>`
-        <button class="so-mini ${Sorter.manual.has(String(b.id))?'on':''}" data-id="${escapeHtml(String(b.id))}">
-          <div class="so-mini-cov" ${cov(b)}></div>
-          <div class="so-mini-t">${escapeHtml(short(b.titulo,22))}</div>
-        </button>`).join('')}</div></div>`;
-    const refrescar = ()=>{
-      $('#soManN').textContent = Sorter.manual.size;
-      $('#soGo').disabled = Sorter.manual.size < 2;
-    };
-    $$('.so-mini', cont).forEach(el => el.addEventListener('click', ()=>{
-      const id = el.dataset.id;
-      if(Sorter.manual.has(id)) Sorter.manual.delete(id); else Sorter.manual.add(id);
-      el.classList.toggle('on');
-      refrescar();
-    }));
-    $('#soManTodos').addEventListener('click', ()=>{ Sorter.manual = new Set(todos.map(b=>String(b.id)));
-      $$('.so-mini', cont).forEach(el=>el.classList.add('on')); refrescar(); });
-    $('#soManNada').addEventListener('click', ()=>{ Sorter.manual = new Set();
-      $$('.so-mini', cont).forEach(el=>el.classList.remove('on')); refrescar(); });
-    refrescar();
-  };
-  $$('.so-fuente').forEach(el => el.addEventListener('click', ()=>{
-    if(el.disabled) return;
-    try{ Sound.fx.click(); }catch(e){}
-    $$('.so-fuente').forEach(x=>x.classList.remove('on'));
-    el.classList.add('on');
-    elegida = SORTER_FUENTES.find(f=>f.id===el.dataset.f);
-    Sorter.fuente = elegida.id;
-    $('#soGo').disabled = false;
-    pintarManual();
+  const go = $('#gaGo');
+  const pinta = ()=>{ go.disabled = sel.size < 2; go.textContent = sel.size < 2 ? 'Marcá al menos dos' : `Empezar con ${sel.size}`; };
+  pinta();
+  $$('.so-mini').forEach(el => el.addEventListener('click', ()=>{
+    const id = el.dataset.id; sel.has(id) ? sel.delete(id) : sel.add(id);
+    el.classList.toggle('on', sel.has(id)); el.setAttribute('aria-pressed', sel.has(id)); pinta();
   }));
-  $('#backBtn').addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenSorter(); });
-  $('#soGo').addEventListener('click', ()=>{
-    if(!elegida) return;
-    let libros = elegida.libros();
-    if(elegida.manual) libros = libros.filter(b => Sorter.manual.has(String(b.id)));
-    if(libros.length < 2) return toast('Hacen falta al menos dos libros.');
+  $('#backBtn').addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenGanas(); });
+  go.addEventListener('click', ()=>{
     try{ Sound.fx.chosen(); }catch(e){}
-    Sorter.st = sorterCrear(libros.map(b=>String(b.id)));
-    sorterGuardarCurso(who, Sorter.st);
-    sorterPantallaDuelo();
+    Ganas.st = sorterCrear([...sel]); sorterGuardarCurso('ganas:'+Ganas.who, Ganas.st); ganasDuelo();
   });
 }
 
-/* ---------- el duelo ---------- */
-function sorterPantallaDuelo(){
-  const st = Sorter.st, who = Sorter.who;
-  if(!st) return screenSorter();
-  if(st.fin) return sorterTerminar();
-  const d = sorterDuelo(st);
-  if(!d) return sorterTerminar();
-  const A = sorterLibroPorId(d.a), B = sorterLibroPorId(d.b);
+function ganasDuelo(){
+  const st = Ganas.st, w = Ganas.who, d = sorterDuelo(st);
+  if(!d) return ganasTerminar();
+  const lado = (id, k) => { const b = sorterLibroPorId(id); return `<button class="so-lado ${k}" data-r="${k}">
+      <div class="so-cov" ${cov(b)}></div>
+      <div class="so-info"><div class="so-t">${escapeHtml(b ? b.titulo : '—')}</div>${b && b.autor ? `<div class="so-a">${escapeHtml(b.autor)}</div>` : ''}</div>
+      <div class="so-elegir">Este</div></button>`; };
   const pr = sorterProgreso(st);
-  const nom = State.players[who];
-
-  const lado = (b, k, grupo)=>{
-    const c = (b && b._color && b._color.css) || 'linear-gradient(160deg,#2a3322,#171c12)';
-    return `<button class="so-lado ${k}" data-r="${k}">
-      <div class="so-cov" style="${b && b.portada ? `background-image:url('${b.portada.replace(/'/g,'%27')}')` : `background:${c}`}"></div>
-      <div class="so-info">
-        <div class="so-t">${escapeHtml(b ? b.titulo : '—')}</div>
-        ${b && b.autor ? `<div class="so-a">${escapeHtml(b.autor)}</div>` : ''}
-        ${grupo.length>1 ? `<div class="so-lote">+${grupo.length-1} empatado${grupo.length>2?'s':''} con este</div>` : ''}
-      </div>
-      <div class="so-elegir">Este</div>
-    </button>`;
-  };
-
   show(`
-    <div class="so-top">
-      <div class="so-top-l"><span class="so-quien-mini ${who}">${escapeHtml((nom||'?')[0].toUpperCase())}</span>
-        ${escapeHtml(nom)} · duelo ${st.duelos+1} de ~${pr.estimado}</div>
-      <div class="so-top-r">${pr.pct}%</div>
-    </div>
-    <div class="so-bar"><i id="soBar" style="width:${pr.pct}%"></i></div>
-    <h2 class="so-preg">¿Cuál te gustó más?</h2>
-    <div class="so-ring" id="soRing">
-      ${lado(A,'a',d.grupoA)}
-      <div class="so-vs">vs</div>
-      ${lado(B,'b',d.grupoB)}
-    </div>
-    <div class="so-acciones">
-      <button class="so-alt" data-r="empate">💚 Me gustan los dos</button>
-      <button class="so-alt" data-r="nada">🤷 Sin opinión</button>
-    </div>
-    <div class="so-pie">
-      <button class="btn btn-ghost btn-sm" id="soUndo" ${sorterPuedeDeshacer(st)?'':'disabled'}>↶ Deshacer</button>
-      <button class="btn btn-ghost btn-sm" id="soPausa">Guardar y salir</button>
-    </div>
+    <div class="so-top"><div class="so-top-l">${escapeHtml(State.players[w])}</div><div class="so-top-r">${pr.pct}%</div></div>
+    <div class="so-bar"><i style="width:${pr.pct}%"></i></div>
+    <h2 class="so-preg">¿Cuál tenés más ganas de leer?</h2>
+    <div class="so-ring" id="soRing">${lado(d.a,'a')}<div class="so-vs">o</div>${lado(d.b,'b')}</div>
+    <div class="so-acciones"><button class="so-alt" data-r="empate">Los dos igual</button></div>
+    <div class="so-pie"><button class="btn btn-ghost btn-sm" id="soUndo" ${sorterPuedeDeshacer(st)?'':'disabled'}>↶ Deshacer</button>
+      <button class="btn btn-ghost btn-sm" id="soPausa">Guardar y salir</button></div>
   `);
-
   // una respuesta por duelo: mientras corre la animación no se acepta otra
-  // (si no, dos flechas seguidas contestan el duelo siguiente a ciegas)
   let cerrado = false;
-  const responder = (r)=>{
-    if(cerrado) return;
-    cerrado = true;
-    try{ Sound.fx.hojear(); Sound.fx[r==='nada'?'click':'chosen'](); }catch(e){}
-    const ring = $('#soRing');
-    if(ring) ring.classList.add(r==='a'?'gana-a':r==='b'?'gana-b':'empatan');
-    setTimeout(()=>{
-      sorterResponder(st, r);
-      sorterGuardarCurso(who, st);
-      sorterPantallaDuelo();
-    }, 230);
-  };
-  const deshacer = ()=>{
-    if(cerrado || !sorterDeshacer(st)) return;
-    cerrado = true;
-    try{ Sound.fx.volverAtras(); }catch(e){}
-    sorterGuardarCurso(who, st);
-    sorterPantallaDuelo();
-  };
-  $$('.so-lado').forEach(el => el.addEventListener('click', ()=>responder(el.dataset.r)));
-  $$('.so-alt').forEach(el => el.addEventListener('click', ()=>responder(el.dataset.r)));
-  $('#soUndo').addEventListener('click', deshacer);
-  $('#soPausa').addEventListener('click', ()=>{
-    if(cerrado) return;
-    cerrado = true;
-    sorterGuardarCurso(who, st);
-    try{ Sound.fx.click(); }catch(e){}
-    toast('Guardado. Podés seguir cuando quieras.');
-    screenSorter();
-  });
-  const tecla = fn => (e)=>{ if(e && e.preventDefault) e.preventDefault(); fn(); };
-  App.keys = {
-    ArrowLeft:  tecla(()=>responder('a')),
-    ArrowRight: tecla(()=>responder('b')),
-    ArrowUp:    tecla(()=>responder('empate')),
-    ArrowDown:  tecla(()=>responder('nada')),
-    Backspace:  tecla(deshacer),
-  };
+  const sigue = fn => ()=>{ if(cerrado) return; cerrado = true; fn(); };
+  const responde = r => sigue(()=>{
+    try{ Sound.fx.chosen(); }catch(e){}
+    $('#soRing').classList.add(r==='a'?'gana-a':r==='b'?'gana-b':'empatan');
+    setTimeout(()=>{ sorterResponder(st, r); sorterGuardarCurso('ganas:'+w, st); ganasDuelo(); }, 230);
+  })();
+  const deshace = ()=>{ if(!cerrado && sorterDeshacer(st)){ cerrado = true; sorterGuardarCurso('ganas:'+w, st); ganasDuelo(); } };
+  $$('[data-r]').forEach(el => el.addEventListener('click', ()=>responde(el.dataset.r)));
+  $('#soUndo').addEventListener('click', deshace);
+  $('#soPausa').addEventListener('click', sigue(()=>screenGanas()));
+  const tecla = fn => e => { if(e && e.preventDefault) e.preventDefault(); fn(); };
+  App.keys = { ArrowLeft:tecla(()=>responde('a')), ArrowRight:tecla(()=>responde('b')), Backspace:tecla(deshace) };
 }
 
-async function sorterTerminar(){
-  const st = Sorter.st, who = Sorter.who;
-  App.keys = {};
-  const res = await sorterGuardarResultado(who, st, { fuente:Sorter.fuente, anio:Sorter.anio });
+async function ganasTerminar(){
+  const R = sorterResultados(); if(!R.ganas) R.ganas = {};
+  R.ganas[Ganas.who] = { orden: sorterRanking(Ganas.st).flatMap(p => p.ids), fecha: Date.now() };
+  sorterBorrarCurso('ganas:'+Ganas.who);
+  await persistSorter();
   try{ Sound.fx.fanfare(); }catch(e){}
-  sorterPantallaRanking(who, res, true);
-}
-
-/* ---------- el ranking ---------- */
-function sorterPantallaRanking(who, res, recien=false){
-  App.keys = {};
-  Flow.hide();
-  App.ambient('rgba(232,195,74,.07)', 'rgba(26,22,14,.55)');
-  const nom = State.players[who];
-  const libro = id => res.libros[id] || (sorterLibroPorId(id) || { titulo:'—' });
-  const medalla = p => p===1 ? '🥇' : p===2 ? '🥈' : p===3 ? '🥉' : '';
-
-  const fila = (p, idx)=>{
-    const multi = p.ids.length > 1;
-    return `<div class="so-rk-fila ${p.puesto<=3?'podio':''} ${multi?'multi':''}" style="--i:${idx}">
-      <div class="so-rk-n">${medalla(p.puesto) || p.puesto}</div>
-      <div class="so-rk-libros">
-        ${p.ids.map(id=>{ const b = libro(id);
-          return `<div class="so-rk-libro" data-id="${escapeHtml(String(id))}">
-            <div class="so-rk-cov" style="${b.portada?`background-image:url('${String(b.portada).replace(/'/g,'%27')}')`:''}"></div>
-            <div class="so-rk-txt">
-              <div class="so-rk-t">${escapeHtml(b.titulo||'—')}</div>
-              ${b.autor?`<div class="so-rk-a">${escapeHtml(b.autor)}</div>`:''}
-            </div></div>`; }).join('')}
-        ${multi?`<div class="so-rk-emp">empatados en el puesto ${p.puesto}</div>`:''}
-      </div>
-    </div>`;
-  };
-  const empatados = res.ranking.filter(p=>p.ids.length>1).length;
-
-  show(`
-    ${recien?'<div class="eyebrow" style="color:var(--amber);">Listo</div>':`<div class="eyebrow" style="color:var(--p${who});">${escapeHtml(nom)}</div>`}
-    <h1 class="title" style="font-size:clamp(28px,4.6vw,46px);">${recien?`El orden de ${escapeHtml(nom)}`:'Su ranking del año'}</h1>
-    <p class="lead mt-s">${res.n} libros · ${res.duelos} duelos · ${res.empates} empate${res.empates===1?'':'s'} · ${res.sinop} sin opinión</p>
-    <div class="so-rk mt-l">${res.ranking.map(fila).join('')}</div>
-    ${empatados?`<p class="st-note" style="margin-top:14px;">${empatados} puesto${empatados===1?'':'s'} quedaron compartidos: ahí no pudo elegir.</p>`:''}
-    <div class="row mt-l" style="justify-content:flex-start;">
-      <button class="btn btn-ghost" id="backBtn">← Volver</button>
-      <button class="btn btn-ghost" id="soRehacer">Hacerlo de nuevo</button>
-    </div>
-  `);
-  $('#backBtn').addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenSorter(); });
-  $('#soRehacer').addEventListener('click', ()=>{
-    const ov = overlay(`
-      <div class="ov-pop center" style="max-width:420px;">
-        <div class="eyebrow" style="color:var(--amber);">Volver a empezar</div>
-        <h2 class="serif" style="font-size:23px;font-weight:700;margin:4px 0 0;">¿Borrar este ranking?</h2>
-        <p class="lead" style="font-size:13.5px;margin-top:10px;">El de ${escapeHtml(nom)} se pierde y arranca de cero.</p>
-        <div class="row mt-m">
-          <button class="btn btn-ghost" data-esc id="ovNo">Dejarlo</button>
-          <button class="btn btn-amber" data-enter id="ovSi">Borrar y empezar</button>
-        </div>
-      </div>`);
-    ov.querySelector('#ovNo').addEventListener('click', ()=>closeOverlay(ov));
-    ov.querySelector('#ovSi').addEventListener('click', async ()=>{
-      const y = String(Sorter.anio);
-      const R = sorterResultados();
-      if(R[y]) delete R[y][who];
-      await persistSorter();
-      closeOverlay(ov);
-      sorterPantallaArmar(who);
-    });
-  });
-  $$('.so-rk-libro').forEach(el => el.addEventListener('click', ()=>{
-    const list = _sorterTodos();
-    const i = list.findIndex(x => String(x.id) === el.dataset.id);
-    if(i>=0){ try{ Sound.fx.click(); }catch(e){} showPlacard(list, i, { source:'vault' }); }
-  }));
-}
-
-/* ---------- el cruce: los dos rankings, lado a lado ---------- */
-function sorterCruceDatos(anio){
-  const A = sorterResultado('a', anio), B = sorterResultado('b', anio);
-  if(!A || !B) return null;
-  const pos = (r)=>{ const m = new Map(); r.ranking.forEach(p => p.ids.forEach(id => m.set(String(id), p.puesto))); return m; };
-  const pa = pos(A), pb = pos(B);
-  const comunes = [...pa.keys()].filter(id => pb.has(id));
-  const filas = comunes.map(id => {
-    const b = A.libros[id] || B.libros[id] || sorterLibroPorId(id) || { titulo:'—' };
-    return { id, b, a:pa.get(id), b_:pb.get(id), dif:Math.abs(pa.get(id) - pb.get(id)) };
-  });
-  const acuerdo = filas.slice().sort((x,y)=> x.dif - y.dif || (x.a+x.b_) - (y.a+y.b_));
-  const pelea   = filas.slice().sort((x,y)=> y.dif - x.dif);
-  const topA = A.ranking[0] ? A.ranking[0].ids.map(id => (A.libros[id]||{}).titulo || '—') : [];
-  const topB = B.ranking[0] ? B.ranking[0].ids.map(id => (B.libros[id]||{}).titulo || '—') : [];
-  const medio = filas.length ? filas.reduce((s,f)=>s+f.dif,0) / filas.length : 0;
-  return { A, B, filas, acuerdo, pelea, topA, topB, medio, comunes:comunes.length };
-}
-
-function sorterCruce(){
-  const D = sorterCruceDatos(Sorter.anio);
-  if(!D) return screenSorter();
-  const nomA = State.players.a, nomB = State.players.b;
-  const fila = (f, i)=>`<div class="so-cr-fila" style="--i:${i}">
-    <div class="so-cr-cov" style="${f.b.portada?`background-image:url('${String(f.b.portada).replace(/'/g,'%27')}')`:''}"></div>
-    <div class="so-cr-t">${escapeHtml(short(f.b.titulo,34))}</div>
-    <div class="so-cr-p a">#${f.a}</div>
-    <div class="so-cr-linea"><i style="--d:${Math.min(100, f.dif/Math.max(1,D.A.n)*100)}%"></i></div>
-    <div class="so-cr-p b">#${f.b_}</div>
-  </div>`;
-  show(`
-    <div class="eyebrow" style="color:var(--amber);">Cierre del año</div>
-    <h1 class="title" style="font-size:clamp(28px,4.6vw,46px);">Los dos rankings</h1>
-    <p class="lead mt-s">${D.comunes} libros que los dos ordenaron. La distancia promedio entre
-      ${escapeHtml(nomA)} y ${escapeHtml(nomB)} es de <b>${(Math.round(D.medio*10)/10).toString().replace('.',',')}</b> puestos.</p>
-    <div class="so-cr-cabezas mt-m">
-      <div class="so-cr-cabeza a"><span>El #1 de ${escapeHtml(nomA)}</span><b>${escapeHtml(D.topA.join(' · ')||'—')}</b></div>
-      <div class="so-cr-cabeza b"><span>El #1 de ${escapeHtml(nomB)}</span><b>${escapeHtml(D.topB.join(' · ')||'—')}</b></div>
-    </div>
-    <div class="st-rlab" style="margin:28px 0 12px;">En lo que están de acuerdo</div>
-    <div class="so-cr">${D.acuerdo.slice(0,5).map(fila).join('')}</div>
-    <div class="st-rlab" style="margin:28px 0 12px;">En lo que no se ponen de acuerdo</div>
-    <div class="so-cr">${D.pelea.slice(0,5).map(fila).join('')}</div>
-    <div class="row mt-l" style="justify-content:flex-start;">
-      <button class="btn btn-ghost" id="backBtn">← Volver</button>
-    </div>
-  `);
-  $('#backBtn').addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenSorter(); });
+  screenGanas();
 }
 /* ============================================================
    🎁 EL WRAPPED — el año del club, en una sola pantalla.
    Todo sale de la bitácora, así que cualquier año se puede mirar
-   cuando quieras. CERRAR el año es la ceremonia de los premios que
-   ya existe (screenResumenEvento): un año está cerrado cuando dejó
-   premios en la metadata. Recién con DOS años cerrados aparece la
+   cuando quieras. El año no se cierra a mano: lo cierra el Wrapped
+   (04l-wrapped-historia.js) al llegar al final, y lo que queda es la
+   memoria del año (04d-resumen.js). Recién con DOS años cerrados aparece la
    comparación de uno contra otro.
    ============================================================ */
 
 const ANIO_ACTUAL = () => new Date().getFullYear();
-/* aniosCerrados() vive en 04d-resumen.js: los años que dejaron premios */
+/* aniosCerrados() vive en 04d-resumen.js: los años que dejaron memoria */
 const anioEstaCerrado = y => (typeof aniosCerrados === 'function') && aniosCerrados().includes(String(y));
 
 /* ---------- la foto de un año, sacada de la bitácora ---------- */
@@ -11541,7 +11285,10 @@ function anioResumen(y){
 
   const jornadas = (typeof construirHistoria === 'function' ? construirHistoria() : [])
     .filter(j => enAnio(j.fecha));
-  const leidos = (State.read||[]).filter(b => enAnio(winDate(b)) || String(b.readDate||'').includes(Y));
+  /* el año de un libro leído es el de su lectura. winDate cae en la fecha de
+     cosecha cuando no hubo victoria, así que el que abre el año que viene se
+     colaba en el año anterior, donde había jugado y perdido. */
+  const leidos = (State.read||[]).filter(b => b.readDate ? String(b.readDate).includes(Y) : enAnio(winDate(b)));
 
   // cada libro que pisó la mesa ese año, aunque haya perdido
   const jugaronIds = new Set();
@@ -11565,13 +11312,6 @@ function anioResumen(y){
   all.forEach(b => (typeof evList==='function' ? evList(b,'clausulas') : [])
     .forEach(e => { if(enAnio(e.fecha)) supers.add(e.fecha); }));
 
-  // los premios de ese año, si ya se cerró
-  const premios = [];
-  (State.read||[]).forEach(b => (typeof evList==='function' ? evList(b,'premios') : []).forEach(e=>{
-    if(String(e.quien||'').includes(Y))
-      premios.push({ premio: String(e.quien).replace(' '+Y,''), titulo:b.titulo, portada:b.portada||'', id:b.id });
-  }));
-
   const colores = tally(jugaron.map(b => colorDeLibro(b)).filter(Boolean));
   const casas   = tally(jugaron.map(b => (colorDeLibro(b)||'').split('-')[0]).filter(Boolean));
   const tropes  = tally(jugaron.flatMap(b => tropesOf(b)));
@@ -11580,7 +11320,7 @@ function anioResumen(y){
   return {
     anio: Y, A, B,
     leidos: leidos.length, jugaron: jugaron.length, cosechas, vasallajes,
-    supers: supers.size, paginas, porQuien, premios,
+    supers: supers.size, paginas, porQuien,
     nota: conNota.length ? conNota.reduce((s,b)=>s+ratingAvg(b),0)/conNota.length : null,
     mejor: orden[0] ? { titulo:orden[0].titulo, portada:orden[0].portada||'', nota:ratingAvg(orden[0]) } : null,
     peor:  orden.length>1 ? { titulo:orden[orden.length-1].titulo, portada:orden[orden.length-1].portada||'',
@@ -11591,7 +11331,10 @@ function anioResumen(y){
     casaTop: casas[0] ? casas[0][0] : '',
     tropes: tropes.slice(0,6),
     lugarTop: lugares[0] ? lugares[0][0] : '',
-    portadas: leidos.slice(0,8).map(b=>({ titulo:b.titulo, portada:b.portada||'' })),
+    // todos los del año, en el orden en que se ganaron: la tira es el año entero,
+    // no una muestra. Estaban cortados en ocho y faltaba la mitad.
+    portadas: leidos.slice().sort((x,z)=>fechaOrd(winDate(x))-fechaOrd(winDate(z)))
+      .map(b=>({ titulo:b.titulo, portada:b.portada||'', id:b.id })),
   };
 }
 
@@ -11602,8 +11345,10 @@ function aniosConVida(){
     const p = parseFecha(winDate(b)); if(p) s.add(String(p.y));
     const m = String(b.readDate||'').match(/(20\d\d)/); if(m) s.add(m[1]);
   });
-  Object.keys(State.sorter||{}).forEach(y=>s.add(String(y)));
+  Object.keys(State.sorter||{}).filter(y=>/^\d{4}$/.test(y)).forEach(y=>s.add(y));   // ahí también viven «las ganas»
   s.add(String(ANIO_ACTUAL()));
+  // con el año cerrado, el que viene ya existe aunque todavía no haya pasado nada
+  if(anioEstaCerrado(ANIO_ACTUAL())) s.add(String(ANIO_ACTUAL() + 1));
   return [...s].sort().reverse();
 }
 
@@ -11617,6 +11362,7 @@ function screenWrapped(y){
   const cerrado = anioEstaCerrado(Y);
   const cerrados = (typeof aniosCerrados === 'function') ? aniosCerrados() : [];
   const anios = aniosConVida();
+  App.wrAnio = Y;
   App.keys = {};
   Flow.hide();
   App.ambient('rgba(232,195,74,.07)', 'rgba(28,20,10,.55)');
@@ -11628,10 +11374,11 @@ function screenWrapped(y){
   const est = n => n==null ? '—' : (Math.round(n*10)/10).toString().replace('.',',');
   const bg = url => url ? `background-image:url('${String(url).replace(/'/g,'%27')}')` : '';
 
-  /* --- el sorter del año --- */
-  const rA = sorterResultado('a', Y), rB = sorterResultado('b', Y);
-  const cruce = (typeof sorterCruceDatos === 'function') ? sorterCruceDatos(Y) : null;
-  const top1 = r => r && r.ranking[0] ? r.ranking[0].ids.map(id=>(r.libros[id]||{}).titulo||'—').join(' · ') : null;
+  /* --- el ranking del año: se arma en el Wrapped y acá sólo se muestra, y
+     recién cuando mandaron los dos. Antes sería contarle a uno lo del otro --- */
+  const F = ((State.sorter||{})[Y]||{}).final || {};
+  const top3 = w => ((F[w]||{}).orden||[]).map(sorterLibroPorId).filter(Boolean).slice(0,3);
+  const hayRank = F.a && F.b;
 
   /* --- año contra año: sólo cuando hay dos cerrados --- */
   const comparativa = (()=>{
@@ -11676,6 +11423,7 @@ function screenWrapped(y){
       ${cerrado ? '<div class="wr-sello">✦ año cerrado</div>' : '<div class="wr-vivo">en curso</div>'}
       ${anios.length>1?`<div class="wr-anios">${anios.map(a=>`
         <button class="wr-anio-b${a===Y?' on':''}" data-y="${a}">${a}${anioEstaCerrado(a)?' ✦':''}</button>`).join('')}</div>`:''}
+      ${wfTieneAnio(Y) ? '<button class="btn btn-amber wr-ver" id="wrVer">▶ Ver el Wrapped</button>' : ''}
     </div>
 
     ${D.jugaron || D.leidos ? `
@@ -11701,16 +11449,6 @@ function screenWrapped(y){
           <div class="wr-tira-cov" style="${bg(g.portada)}"></div>
         </div>`).join('')}</div>`:''}
     </section>
-
-    ${D.premios.length?`<section class="st-sec wr-sec">
-      <h3 class="st-h"><em>🏆</em> Los premios de ${escapeHtml(Y)}</h3>
-      <div class="wr-prem">${D.premios.map((p,i)=>`
-        <div class="wr-prem-x ${/Año/i.test(p.premio)?'oro':''}" style="--i:${i}" data-id="${escapeHtml(String(p.id))}">
-          <div class="wr-prem-cov" style="${bg(p.portada)}"></div>
-          <div class="wr-prem-n">${escapeHtml(p.premio)}</div>
-          <div class="wr-prem-t">${escapeHtml(short(p.titulo,26))}</div>
-        </div>`).join('')}</div>
-    </section>`:''}
 
     ${D.mejor?`<section class="st-sec wr-sec">
       <h3 class="st-h"><em>★</em> El veredicto</h3>
@@ -11750,27 +11488,13 @@ function screenWrapped(y){
     </section>`:''}
     ` : `<div class="st-hint" style="margin-top:24px;">Todavía no pasó nada en ${escapeHtml(Y)}. Cuando jueguen la primera cosecha del año, esto se llena solo.</div>`}
 
-    <section class="st-sec wr-sec">
+    ${hayRank ? `<section class="st-sec wr-sec">
       <h3 class="st-h"><em>🎯</em> El ranking del año</h3>
-      ${rA || rB ? `
-        <div class="wr-rank">
-          ${['a','b'].map(w=>{ const r = w==='a'?rA:rB;
-            return `<div class="wr-rank-c ${w}">
-              <div class="wr-rank-h">${escapeHtml(State.players[w])}</div>
-              ${r?`<div class="wr-rank-1">🥇 ${escapeHtml(top1(r)||'—')}</div>
-                   <div class="wr-rank-s">${r.n} libros · ${r.duelos} duelos · ${r.empates} empates</div>`
-                 :`<div class="wr-rank-v">Todavía no lo hizo.</div>`}
-            </div>`; }).join('')}
-        </div>
-        ${cruce?`<div class="st-band gold" style="margin-top:12px;">
-          📏 La distancia promedio entre los dos rankings es de <b>${est(cruce.medio)}</b> puestos${
-            cruce.pelea[0]?` · lo que más los separa: «${escapeHtml(short(cruce.pelea[0].b.titulo,28))}»`:''}.</div>`:''}
-        <div style="text-align:center;margin-top:16px;">
-          <button class="load-btn" id="wrSorter">🎯 ${rA&&rB?'Ver los rankings completos':'Seguir con el Sorter'} →</button>
-        </div>`
-      : `<div class="st-note" style="margin:-8px 0 14px;">Dos libros por vez, hasta que quede el orden real. Cada uno lo hace por su cuenta.</div>
-        <div style="text-align:center;"><button class="load-btn" id="wrSorter">🎯 Hacer el Sorter →</button></div>`}
-    </section>
+      <div class="wr-rank">${['a','b'].map(w=>`<div class="wr-rank-c ${w}">
+        <div class="wr-rank-h">${escapeHtml(State.players[w])}</div>
+        ${top3(w).map((b,i)=>`<div class="wr-rank-1">${['🥇','🥈','🥉'][i]} ${escapeHtml(b.titulo)}</div>`).join('')}
+      </div>`).join('')}</div>
+    </section>` : ''}
 
     ${comparativa || (cerrados.length===1 && cerrado ? `
       <div class="st-note" style="text-align:center;margin-top:22px;">
@@ -11778,14 +11502,11 @@ function screenWrapped(y){
 
     <div class="row mt-l" style="justify-content:flex-start;">
       <button class="btn btn-ghost" id="backBtn">← Volver</button>
-      ${!cerrado && D.leidos >= 2 && String(Y) === String(ANIO_ACTUAL())
-        ? '<button class="btn btn-amber" id="wrCerrar">✦ Cerrar el año y dar los premios</button>' : ''}
     </div>
   `);
 
   $('#backBtn').addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenHome(); });
-  const ws = $('#wrSorter'); if(ws) ws.addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenSorter(); });
-  const wc = $('#wrCerrar'); if(wc) wc.addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenResumenEvento(); });
+  const wv = $('#wrVer'); if(wv) wv.addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} wfAbrir(Y); });
   $$('.wr-anio-b').forEach(el=>el.addEventListener('click', ()=>{
     if(el.dataset.y === Y) return;
     try{ Sound.fx.click(); }catch(e){} screenWrapped(el.dataset.y);
@@ -12095,6 +11816,1034 @@ function notaNueva(b, quien){
       listo = true; closeOverlay(ov); resolve(null);
     });
   });
+}
+/* ============================================================
+   🎞️ LAS PLACAS DEL WRAPPED — el año contado de a una cosa por vez
+
+   El tablero (04j-anio.js) muestra todo junto y sirve para consultar. Esto es
+   lo otro: una placa por dato, a pantalla completa, para mirarlo de a dos.
+
+   ── Qué se calcula y qué está escrito ──
+   Los números del club salen de la metadata cada vez que se abre: si puntúan
+   un libro más, las placas se corrigen solas. Lo que NO puede salir de la
+   metadata —qué hay dibujado en cada tapa, qué dicen los textos por dentro—
+   está anotado a mano en WF_NOTAS, por año. Un año sin notas no tiene placas.
+
+   ── El ranking ──
+   Sale de contestar «¿cuál te gustó más?» de a dos libros, sólo con los del
+   estante de honor que ya tienen puntaje: son unas 30 preguntas. Las estrellas
+   quedan al costado para comparar, no ordenan nada (salvo desempatar). Después
+   se puede corregir a mano, y mover un libro NO le cambia las estrellas.
+   Lo que se va contestando queda en el teléfono; al mandarlo se guarda en
+   State.sorter[año].final, que ya viaja por la nube con el resto del club:
+   por eso le llega al otro teléfono sin tocar nada del sync.
+
+   ⚠️ El overlay cuelga del <body>, nunca de #app: el look le pone un `filter`
+   a sus contenedores y eso convierte los hijos fixed en absolutos.
+   ============================================================ */
+
+const WF_NOTAS = {
+  '2026': {
+    // tapas en las que el rojo es el color más fuerte (medido por píxeles)
+    rojas: ['Dark Matter','Carrie','Distancia de rescate','El final se escribe solo','1984','Best Offer Wins',
+            'Good material','Soy un gato','El perfume','Las esferas invisibles','Frankenstein'],
+    animales: ['Pedro Páramo','Bajo este sol tremendo','Distancia de rescate','Martyr','Yesteryear',
+               'La segunda venida de Hilda Bustamante','Soy un gato','Criaturas luminosas','El buen mal',
+               'No silbes de noche','Las indignas','Dorayaki'],
+    aves: ['Distancia de rescate','Dorayaki'],
+    ojos: ['1984','172 horas en la luna','Los ojos son la mejor parte'],
+    olvido: ['Confesión','Las gratitudes','Proyecto Hail Mary','We Were Liars'],
+    primera: ['Yo que nunca supe de los hombres','Confesión','Proyecto Hail Mary','Las gratitudes','La vegetariana',
+              'Dark Matter','We Were Liars','Pedro Páramo','Vamos a morir todos'],
+    // contado sobre el texto de los doce libros, con sus variantes
+    amor: 364, muerte: 1157,
+  },
+};
+
+const WF = { el:null, i:0, y:'2026', placas:[], quien:null, orden:null, st:null, listo:false, editando:false,
+             entrega:null, pr:null, anim:null, yoAntes:null };
+
+/* ---------- las cuentas ---------- */
+const wfTodos = () => [...(State.read||[]), ...(State.vault||[])];
+const wfLibro = t => wfTodos().find(b => rutaSlug(b.titulo) === rutaSlug(t)) || null;
+const wfLibros = ts => ts.map(wfLibro).filter(Boolean);
+const wfMil = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+const wfEst = n => (Math.round(n*10)/10).toString().replace('.', ',');
+const wfProm = l => { const v = l.map(ratingAvg).filter(x=>x!=null); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; };
+const wfNum = n => ['Cero','Uno','Dos','Tres','Cuatro','Cinco','Seis','Siete','Ocho','Nueve','Diez','Once','Doce',
+                    'Trece','Catorce','Quince'][n] || String(n);
+/* a qué año pertenece un libro: el de su victoria, o el de su lectura. Sin
+   esto, abrir el Wrapped de 2026 en marzo de 2027 lo llenaba de libros nuevos
+   y le cambiaba el ranking a un año ya cerrado. Lo que no tiene ninguna fecha
+   no se le puede negar a ningún año: entra en todos. */
+const wfAnioDe = b => {
+  // el que abre un año es de ese año, aunque haya jugado cosechas antes
+  const ab = evList(b,"aperturas").map(e=>String(e.extra||"").match(/(20\d\d)/)).find(Boolean);
+  if(ab) return ab[1];
+  const p = parseFecha(winDate(b)); if(p) return String(p.y);
+  const m = String(b.readDate||'').match(/(20\d\d)/); if(m) return m[1];
+  const c = evList(b,'cosechas').map(e => parseFecha(e.fecha)).filter(Boolean)[0];
+  return c ? String(c.y) : '';
+};
+const wfDelAnio = b => { const a = wfAnioDe(b); return !a || a === WF.y; };
+/* los libros del año: todos los que se terminaron, tengan nota o no. Filtrar
+   por nota dejaba afuera al último (que todavía no se puntuó) y con eso le daba
+   el año a quien no lo ganó: 5 a 4 cuando en realidad iban 5 a 5. */
+const wfPuntuados = () => (State.read||[]).filter(wfDelAnio);
+const wfClave = nombre => ['a','b'].find(w => String(State.players[w]||'').toLowerCase() === nombre) || null;
+const wfTrajo = (b, w) => String(b.traidoPor||'').toLowerCase() === String(State.players[w]||'').toLowerCase();
+const wfDia = f => { const p = parseFecha(f); return p ? Date.UTC(p.y, p.m, p.d) : null; };
+
+/* ---------- los rankings ---------- */
+function wfFinales(){
+  const R = sorterResultados();
+  if(!R[WF.y]) R[WF.y] = {};
+  if(!R[WF.y].final) R[WF.y].final = {};
+  return R[WF.y].final;
+}
+const wfMandados = () => { const F = ((State.sorter||{})[WF.y]||{}).final || {}; return ['a','b'].filter(w => F[w]); };
+const wfEstanLosDos = () => wfMandados().length === 2;
+/* si después de mandar puntuaron otro libro, entra al final: el orden que
+   alguien eligió a mano no se vuelve a barajar */
+function wfOrdenDe(w){
+  const libros = wfPuntuados();
+  const F = (((State.sorter||{})[WF.y]||{}).final || {})[w];
+  if(F && Array.isArray(F.orden)){
+    const vistos = F.orden.map(id => libros.find(b => String(b.id) === String(id))).filter(Boolean);
+    return [...vistos, ...libros.filter(b => !vistos.includes(b))];
+  }
+  const nota = b => { const v = ratingOf(b, State.players[w]); return v == null ? -1 : v; };
+  return libros.slice().sort((x,z) => nota(z) - nota(x));
+}
+/* el ranking del año: el promedio de los dos. Se suman los puestos y gana el
+   que sumó menos; si empatan, desempatan las estrellas. No es un tercer
+   ranking que alguien hizo: es lo que dicen los dos juntos. */
+function wfPromedio(){
+  if(!wfEstanLosDos()) return [];
+  const A = wfOrdenDe('a'), B = wfOrdenDe('b'), suma = b => A.indexOf(b) + B.indexOf(b);
+  return wfPuntuados().slice().sort((x,z) => suma(x) - suma(z) || (ratingAvg(z)||0) - (ratingAvg(x)||0));
+}
+const wfLibroDelAnio = () => wfPromedio()[0] || null;
+
+/* ---------- el ganador del año ----------
+   No es quién puntuó mejor: es de quién se leyeron más libros. Si empatan en
+   cantidad, gana el que eligió mejor —el promedio de estrellas de lo suyo—,
+   que es la única forma de desempatar sin tirar una moneda. */
+/* El que gana el año es el que va ganando el marcador, y el marcador es el del
+   club (06e-stats.js): goles —libros suyos que se leyeron— más asistencias —el
+   que lo rescató de la bóveda y después ganó—. No invento una cuenta aparte:
+   si el Wrapped dijera otra cosa que el tablero, habría dos verdades. */
+function wfGanador(){
+  const rd = wfPuntuados();
+  const mio = (b, w) => String(b || '').toLowerCase() === String(State.players[w] || '').toLowerCase();
+  const dato = w => {
+    const goles = rd.filter(b => wfTrajo(b, w));
+    const asis = rd.filter(b => !wfTrajo(b, w) && mio(typeof ultimoRescate === 'function' ? ultimoRescate(b) : '', w));
+    const v = goles.map(ratingAvg).filter(x => x != null);
+    return { w, nombre: State.players[w] || (w === 'a' ? 'A' : 'B'),
+             goles: goles.length, asis: asis.length, n: goles.length + asis.length,
+             libros: [...goles, ...asis], prom: v.length ? v.reduce((a,b)=>a+b,0)/v.length : 0 };
+  };
+  const uno = dato('a'), dos = dato('b');
+  const gana = uno.n !== dos.n ? (uno.n > dos.n ? uno : dos) : (uno.prom >= dos.prom ? uno : dos);
+  return { uno, dos, gana, pierde: gana === uno ? dos : uno, empate: uno.n === dos.n };
+}
+
+/* ---------- lo que queda escrito en los libros ----------
+   Dos bitácoras nuevas (ver META_FIELDS): `podio`, el puesto del año, y
+   `aperturas`, el libro con el que arranca el año siguiente.
+   ⚠️ Los objetos de libro se pisan enteros cuando baja la nube: hay que volver
+   a buscarlos por id justo antes de escribirles, o el cambio se escribe en una
+   copia huérfana y no viaja a ningún lado. */
+const wfLimpia = t => String(t || '').replace(/[·|]/g, '-').trim();
+const wfVivo = b => (b && typeof sorterLibroPorId === 'function' && sorterLibroPorId(b.id)) || b || null;
+const WF_MEDALLAS = ['Oro', 'Plata', 'Bronce'];
+const WF_PROX = () => String(+WF.y + 1);
+
+const wfHayPodio = () => wfTodos().some(b => evList(b,'podio').some(e => String(e.quien||'').includes(WF.y)));
+async function wfGuardarPodio(){
+  const orden = wfPromedio();
+  if(orden.length < 3 || wfHayPodio()) return false;
+  const hoy = fechaHoy(), n = orden.length;
+  orden.forEach((b, i) => {
+    const libro = wfVivo(b); if(!libro) return;
+    // el último también tiene título, y no es un consuelo
+    const titulo = i === n-1 ? 'El peor' : (WF_MEDALLAS[i] || 'Puesto');
+    evPush(libro, 'podio', { fecha:hoy, quien:`${titulo} ${WF.y}`, extra:`${i+1}º de ${n}` });
+  });
+  await persist();
+  return true;
+}
+/* el libro que ya quedó elegido para abrir el año que viene, si hay */
+function wfApertura(){
+  const marca = 'abre ' + WF_PROX();
+  return wfTodos().find(b => evList(b,'aperturas').some(e => String(e.extra||'').includes(marca))) || null;
+}
+/* Elegirlo no es sólo anotarlo: el libro sube al cuadro de honor como el que
+   van a leer, igual que cuando gana una cosecha. Si se quedaba en la bóveda,
+   el premio no se notaba en ningún lado. Lo fecha en el año que abre, no en
+   el que se cierra, para que cuente en el Wrapped que viene. */
+async function wfGuardarApertura(b, nombre){
+  const libro = wfVivo(b); if(!libro || wfApertura()) return;
+  evPush(libro, 'aperturas', { fecha:fechaHoy(), quien:wfLimpia(nombre), extra:`abre ${WF_PROX()}` });
+  const entry = cleanBook(libro);
+  entry.readDate = `ene ${WF_PROX()}`;        // el mes en que arranca; el día lo ponen ellos
+  delete entry.inicio;                        // todavía no lo empezaron
+  State.vault = (State.vault || []).filter(v => String(v.id) !== String(libro.id));
+  State.read  = (State.read  || []).filter(r => String(r.id) !== String(libro.id));
+  State.read.push(entry);
+  await persist();
+}
+async function wfMandar(){
+  const w = WF.quien;
+  wfFinales()[w] = { orden: WF.orden.map(b => b.id), fecha: Date.now() };
+  WF.editando = false;
+  wfBorrador(w, null);
+  await persistSorter();
+}
+/* lo que va contestando cada uno, guardado en el teléfono: si se corta la luz
+   en la pregunta 25 no se arranca de cero. {st} mientras responde, {orden} al
+   terminar. Si cambió la lista de libros, lo viejo ya no sirve. */
+const wfClaveB = w => `cosecha:wf:${WF.y}:${State.players[w]}`;
+function wfBorrador(w, d){
+  try{ d ? localStorage.setItem(wfClaveB(w), JSON.stringify(d)) : localStorage.removeItem(wfClaveB(w)); }catch(e){}
+}
+function wfLeerBorrador(w){
+  try{
+    const d = JSON.parse(localStorage.getItem(wfClaveB(w)) || 'null'); if(!d) return null;
+    const firma = l => l.map(String).sort().join(), hoy = firma(wfPuntuados().map(b=>b.id));
+    if(d.orden) return firma(d.orden) === hoy ? d : null;
+    if(!d.st || firma(d.st.items) !== hoy) return null;
+    d.st.undo = []; return d;
+  }catch(e){ return null; }
+}
+
+/* ---------- las piezas ---------- */
+const wfTapa = (b, cls='', attr='') => b ? `<figure class="wf-tapa ${cls}"${attr}><span>${escapeHtml(b.titulo)}</span>${
+  b.portada ? `<img src="${escapeHtml(b.portada)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</figure>` : '';
+/* el remate es la frase que cierra la placa y llega tarde, con el apagón */
+const wfRemate = t => `<p class="wf-m wf-remate">${t}</p>`;
+/* el ancho sale del alto disponible: la grilla nunca ocupa más de la mitad de la
+   pantalla, tenga una fila o cuatro */
+/* Una grilla con marca se mira en dos tiempos: primero se ven todas las tapas
+   encendidas —el dato grande—, y recién después se apaga el resto y quedan las
+   que importan. Por eso la clase viaja en data-m y no se aplica al pintar: la
+   pone wfRevelar() unos segundos más tarde, junto con el remate. */
+const wfGrilla = (l, cols, marca=null) => `<div class="wf-grilla${marca?' tarda':''}" style="--c:${cols};width:min(100%,${Math.round(46*cols/(1.5*Math.ceil(l.length/cols)))}vh)">${
+  l.map(b => marca ? wfTapa(b, '', ` data-m="${marca(b)||''}"`) : wfTapa(b)).join('')}</div>`;
+const wfBarras = (filas, max) => `<div class="wf-barras">${filas.map(([t,v,txt,cls])=>`
+  <div class="wf-barra ${cls||''}"><div class="wf-barra-t"><span>${escapeHtml(t)}</span><b>${txt}</b></div>
+  <div class="wf-barra-r"><i style="width:${Math.max(3, v/max*100)}%"></i></div></div>`).join('')}</div>`;
+const wfE = n => `★&nbsp;${wfEst(n)}`;
+/* la lista de un ranking. Con medallas sólo el promedio: los rankings sueltos
+   son opiniones, el premio lo reparte el promedio. */
+const wfPodioHTML = (lista, medallas = false) => `<ol class="wf-podio${medallas ? ' medallas' : ''}">${
+  lista.map((b, i) => `<li><b>${medallas && i < 3 ? ['🥇','🥈','🥉'][i] : (i+1)}</b>${wfTapa(b)}<span>${escapeHtml(b.titulo)}</span></li>`).join('')}</ol>`;
+
+/* ---------- el segundo tiempo de una placa ----------
+   Primero se ve todo el montón —doce portadas con animales, veinte libros de
+   más de 400 páginas—, y cuando el ojo ya lo recorrió entero se apaga lo que
+   no cuenta y queda el dato chico: dos tienen aves, leyeron uno. Contar algo
+   es eso: mostrar el conjunto y después recortarlo. */
+function wfRevelar(){
+  const caja = WF.el && WF.el.querySelector('.wf-in'); if(!caja) return;
+  const grilla = caja.querySelector('.wf-grilla.tarda'), remate = caja.querySelector('.wf-remate');
+  if(!grilla && !remate) return;
+  const testigo = WF.anim = {};
+  // cuanto más grande el montón, más tarda el ojo en recorrerlo
+  const n = grilla ? grilla.children.length : 0;
+  wfPaso(testigo, Math.min(3400, 1900 + n*70), ()=>{
+    if(grilla){
+      [...grilla.children].forEach((t, i) => wfPaso(testigo, i*45, ()=>{
+        const m = t.dataset.m; if(m) t.classList.add(m);
+      }));
+      try{ Sound.fx.whoosh ? Sound.fx.whoosh() : Sound.fx.reveal(); }catch(e){}
+    }
+    if(remate) wfPaso(testigo, Math.min(700, n*45 + 180), ()=>{
+      remate.classList.add('ver');
+      try{ Sound.fx.reveal(); }catch(e){}
+      wfAjustar();
+    });
+  });
+}
+
+/* ---------- los tomates ----------
+   El último del ranking se lo ganó. Un tomate sale de abajo, llega a donde
+   tocaron y revienta; la mancha queda. No se guarda en ningún lado: es para
+   descargarse, no para el registro. */
+function wfSplat(){
+  try{
+    Sound.noise({ dur:0.16, vol:0.3, lp:2600, hp:120, sweepTo:300 });
+    Sound.tone({ freq:160, dur:0.12, type:'sine', vol:0.14, glideTo:60 });
+  }catch(e){}
+}
+function tomatazo(caja, x, y){
+  if(!caja) return;
+  const r = caja.getBoundingClientRect();
+  const px = x - r.left, py = y - r.top;
+  const t = document.createElement('i');
+  t.className = 'tom-vuela'; t.textContent = '🍅';
+  t.style.cssText = `left:${px}px;top:${py}px;--dy:${Math.round(r.height - py + 90)}px;--g:${(Math.random()*60-30).toFixed(0)}deg`;
+  caja.appendChild(t);
+  setTimeout(()=>{
+    t.remove();
+    const m = document.createElement('u');
+    m.className = 'tom-mancha';
+    m.style.cssText = `left:${px}px;top:${py}px;--r:${Math.round(Math.random()*360)}deg;--s:${(0.8 + Math.random()*0.7).toFixed(2)}`;
+    m.innerHTML = '<s></s><s></s><s></s><s></s>';
+    caja.appendChild(m);
+    wfSplat();
+    const c = caja.querySelector('.tom-n');
+    if(c) c.textContent = `${caja.querySelectorAll('.tom-mancha').length} tomatazos`;
+  }, 330);
+}
+/* el mismo juguete, pero desde la ficha: el peor del año se lo gana todo el
+   año, no sólo el rato que dura el Wrapped. Cuelga de body, como todo overlay:
+   el look le pone filter a #app y eso rompe position:fixed. */
+function abrirTomates(b){
+  if(!b || document.querySelector('.tom-ov')) return;
+  const ov = document.createElement('div');
+  ov.className = 'tom-ov';
+  ov.innerHTML = `<button class="tom-x" aria-label="Cerrar">✕</button>
+    <div class="wf-tom" id="tomCaja"><p class="wf-l"><em>${escapeHtml(b.titulo)}</em></p>${wfTapa(b,'sola')}<b class="tom-n"></b></div>
+    <p class="wf-s">Tirale todos los que quieras.</p>`;
+  document.body.appendChild(ov);
+  const caja = ov.querySelector('#tomCaja');
+  caja.addEventListener('pointerdown', e => tomatazo(caja, e.clientX, e.clientY));
+  const cerrar = ()=>{ ov.remove(); removeEventListener('keydown', tecla); };
+  const tecla = e => { if(e.key === 'Escape') cerrar(); };
+  ov.querySelector('.tom-x').addEventListener('click', cerrar);
+  addEventListener('keydown', tecla);
+}
+/* el libro al que le toca: el último del podio del año que sea */
+const libroDelTomate = () => [...(State.read||[])].find(b =>
+  evList(b,'podio').some(e => /^el peor/i.test(String(e.quien||'')))) || null;
+
+function wfPintarTomates(){
+  const caja = document.querySelector('#wfTomates'); if(!caja) return;
+  caja.insertAdjacentHTML('beforeend', '<b class="tom-n"></b>');
+  const tirar = e => { const p = e.touches ? e.touches[0] : e; tomatazo(caja, p.clientX, p.clientY); };
+  caja.addEventListener('pointerdown', tirar);
+}
+
+/* ---------- la memoria del año ----------
+   Lo que queda escrito cuando el Wrapped llega al final: cómo estaba el club
+   ese año. Ya no hay ceremonia de cierre aparte —el Wrapped ES el cierre—, y
+   esta foto es con lo que el año que viene va a poder compararse.
+   Vive en State.memoria y viaja por la nube (ver 04d-resumen.js). */
+function wfMemoriaArmar(){
+  const all = wfTodos(), rd = wfPuntuados(), G = wfGanador(), ap = wfApertura();
+  const H = (typeof construirHistoria === 'function') ? construirHistoria() : [];
+  const tr = (typeof tally === 'function') ? tally(all.flatMap(tropesOf))[0] : null;
+  const ficha = (b, i) => ({ titulo:b.titulo, autor:b.autor||'', portada:b.portada||'',
+                             puesto:i+1, nota:ratingAvg(b) });
+  return {
+    cerrado: fechaHoy(),
+    jugadores: { a:State.players.a, b:State.players.b },
+    libros: all.length, leidos: rd.length, boveda: (State.vault||[]).length,
+    paginas: rd.reduce((s,b) => s + (numOf(b.paginas)||0), 0),
+    cosechas: H.filter(j => j.tipo !== 'vasallaje' && j.libros.length > 1).length,
+    vasallajes: H.filter(j => j.tipo === 'vasallaje').length,
+    nota: wfProm(rd),
+    trope: tr ? tr[0] : '',
+    fotos: (State.fotos||[]).length,
+    trajo: ['a','b'].map(w => ({ quien:State.players[w], libros:rd.filter(b => wfTrajo(b,w)).length,
+                                 nota:wfProm(rd.filter(b => wfTrajo(b,w))) })),
+    ganador: G.gana.nombre,
+    podio: wfPromedio().map(ficha),
+    rankings: ['a','b'].map(w => ({ quien:State.players[w], orden:wfOrdenDe(w).map(b => b.titulo) })),
+    abre: ap ? { titulo:ap.titulo, quien:evQuien(ap,'aperturas') || G.gana.nombre } : null,
+  };
+}
+async function wfGuardarMemoria(){
+  if(!wfEstanLosDos() || typeof persistMemoria !== 'function') return false;
+  const M = memoriaTodos(), antes = M[WF.y] ? JSON.stringify(M[WF.y]) : '';
+  // la fecha de cierre es la del primer cierre, no la de la última vez que lo miraron
+  const nueva = wfMemoriaArmar();
+  if(M[WF.y] && M[WF.y].cerrado) nueva.cerrado = M[WF.y].cerrado;
+  if(JSON.stringify(nueva) === antes) return false;   // nada cambió: no se sube de gusto
+  M[WF.y] = nueva;
+  await persistMemoria();
+  return true;
+}
+
+/* ---------- la apertura: redoble de premiación ----------
+   Sintetizado como todo lo demás: timbal, metales y platillo. */
+function wfGala(){
+  try{
+    for(let i = 0; i < 16; i++)                                   // el redoble
+      Sound.tone({ freq:56 + Math.random()*10, dur:0.1, type:'sine', vol:0.04 + i*0.006, delay:i*0.065 });
+    const acorde = (fs, t, dur, vol) => fs.forEach(f => Sound.tone({ freq:f, dur, type:'sawtooth', vol, delay:t, wet:.5 }));
+    acorde([261.63, 329.63, 392.00], 1.05, 0.45, 0.045);          // los metales
+    acorde([349.23, 440.00, 523.25, 698.46], 1.5, 1.1, 0.05);
+    Sound.noise({ dur:1.8, vol:0.05, lp:13000, hp:5200, delay:1.5, wet:.7 });   // el platillo
+  }catch(e){}
+}
+
+/* ---------- las fotos del año ----------
+   Van al principio y a propósito: antes de cualquier número, las caras. */
+function wfPintarFotos(){
+  const c = document.querySelector('#wfFotos'); if(!c) return;
+  const fotos = wfFotosDelAnio();
+  c.innerHTML = `<p class="wf-m">Así fue el año.</p>
+    <div class="wf-fotos">${fotos.map((f, i) => `<figure class="wf-foto${i ? '' : ' ver'}">
+      <img src="${escapeHtml(f.src)}" alt="">
+      <figcaption>${escapeHtml([f.fecha, f.lugar, f.libro].filter(Boolean).join(' · '))}</figcaption>
+    </figure>`).join('')}</div>`;
+  const els = [...c.querySelectorAll('.wf-foto')], testigo = WF.anim = {};
+  els.forEach((el, i) => i && wfPaso(testigo, i*1800, ()=>{
+    els.forEach(x => x.classList.remove('ver'));
+    el.classList.add('ver');
+    try{ Sound.fx.pasarPagina(); }catch(e){}
+  }));
+}
+/* hasta doce: con las treinta la tanda se hace eterna y deja de emocionar */
+function wfFotosDelAnio(){
+  const todas = (State.fotos || [])
+    .filter(f => !f.fecha || String(f.fecha).includes(WF.y))
+    .sort((x, z) => (fechaOrd(x.fecha)||0) - (fechaOrd(z.fecha)||0));
+  const paso = Math.max(1, Math.ceil(todas.length / 12));
+  return todas.filter((_, i) => i % paso === 0).slice(0, 12);
+}
+
+/* ============================================================
+   EL GUION
+   Cada placa: { s: sección, p: paleta, h: contenido }.
+   ============================================================ */
+function wfGuion(){
+  const N = WF_NOTAS[WF.y], all = wfTodos(), rd = wfPuntuados();
+  const con = t => all.filter(b => tropesOf(b).includes(t));
+  const ev = (b,k) => evList(b,k);
+  const criterio = c => rd.filter(b => ev(b,'elegidos').some(e => e.quien === c));
+  const enLeidos = b => (State.read||[]).includes(b);
+  const u = wfClave('uri'), m = wfClave('maru');
+  const nU = State.players[u]||'Uri', nM = State.players[m]||'Maru';
+  const de = (w, l=all) => l.filter(b => wfTrajo(b, w));
+  const P = [];
+  const add = (s, p, h, x={}) => P.push({ s, p, h, ...x });
+  const largo = t => `<p class="wf-l">${t}</p>`, medio = t => `<p class="wf-m">${t}</p>`, chico = t => `<p class="wf-s">${t}</p>`;
+  const cifra = t => `<p class="wf-n">${t}</p>`;
+
+  /* --- arranque --- */
+  add(0,'lima', cifra(WF.y) + largo('Un club.<br>Dos personas.') + chico('Tocá para seguir'));
+  if(wfFotosDelAnio().length) add(0,'noche', '<div id="wfFotos"></div>', {tipo:'fotos', denso:1});
+  add(0,'hueso', medio('Todo empezó el 27 de febrero.') + wfTapa(wfLibro('Yo que nunca supe de los hombres'),'sola'));
+  add(0,'noche', cifra(all.length) + largo('libros pasaron por la mesa.'));
+  add(0,'cielo', medio('Terminaron') + cifra(rd.length) + largo(`${wfMil(rd.reduce((s,b)=>s+(numOf(b.paginas)||0),0))} páginas.`));
+
+  /* --- cómo eligen --- */
+  add(1,'rosa', largo('¿Se puede juzgar un libro por la portada?') +
+    '<div class="wf-bots"><button class="wf-bot" data-sigue>Sí</button><button class="wf-bot" data-sigue>No</button></div>');
+  const cr = [['La portada','portada'],['El título','titulo'],['La sinopsis','sinopsis']].map(([t,c]) => [t, wfProm(criterio(c))]).filter(x=>x[1]!=null);
+  add(1,'rosa', largo('Ustedes sí.') + medio('Lo que les gustó cada libro, según lo que vieron al elegirlo:') +
+    wfBarras(cr.map(([t,v],i)=>[t, v, wfE(v), i?'':'fuerte']), 5));
+  const rojas = wfLibros(N.rojas), anim = wfLibros(N.animales), ojos = wfLibros(N.ojos);
+  const aves = anim.filter(b => N.aves.includes(b.titulo));
+  add(1,'rojo', medio('El color del año:') + cifra('rojo') + wfGrilla(rojas, 4) + wfRemate(`El más fuerte en ${rojas.length} portadas.`), {denso:1});
+  add(1,'ambar', largo(`${anim.length} portadas tienen animales.`) + wfGrilla(anim, 4, b => aves.includes(b)?'marca':'baja') +
+    wfRemate(`${aves.length === 1 ? 'Solo una, un ave' : `Solo ${wfNum(aves.length).toLowerCase()}, aves`}.`), {denso:1});
+  add(1,'noche', largo(`${wfNum(ojos.length)} portadas son un ojo gigante.`) + wfGrilla(ojos, 3));
+  const osc = con('Oscuro').length;
+  add(1,'noche', medio('El trope del año:') + cifra('oscuro') + largo(`${osc} de ${all.length} libros.`));
+  const esc = con('Escalofriante');
+  add(1,'bosque', medio('El que menos les gusta:') + largo('Escalofriante.') + cifra(wfE(wfProm(esc))) + medio(`Igual trajeron ${esc.length}.`));
+  const rom = con('Romance');
+  if(!rom.some(enLeidos)) add(1,'rosa', largo(`Llevaron ${wfNum(rom.length).toLowerCase()} romances a la mesa.`) +
+    wfGrilla(rom, 4, ()=>'baja') + wfRemate('No leyeron ninguno.'), {denso:1});
+  const gordos = all.filter(b => (numOf(b.paginas)||0) >= 400), gl = gordos.filter(enLeidos);
+  if(gl.length === 1) add(1,'hueso', largo(`${gordos.length} libros de más de 400 páginas.`) +
+    wfGrilla(gordos, 5, b => enLeidos(b)?'marca':'baja') + wfRemate('Leyeron uno.'), {denso:1});
+  const arg = all.filter(b => /argentina/i.test(b.pais||'')), al = arg.filter(enLeidos);
+  if(al.length === 1) add(1,'cielo', largo(`${arg.length} libros argentinos.`) +
+    wfGrilla(arg, 4, b => enLeidos(b)?'marca':'baja') + wfRemate(`Leyeron uno. Le pusieron ${wfE(ratingAvg(al[0]))}.`), {denso:1});
+
+  /* --- la bóveda --- */
+  const res = all.reduce((s,b) => s + ev(b,'rescates').length, 0);
+  const resL = rd.filter(b => ev(b,'rescates').length);
+  if(resL.length === 1) add(2,'ambar', largo(`Rescataron libros ${res} veces.`) + wfTapa(resL[0],'sola') +
+    largo(`Leyeron uno.<br>Le pusieron ${wfE(ratingAvg(resL[0]))}.`));
+  const camp = (State.read||[]).filter(b => ev(b,'victorias').some(e => /vasallaje/i.test(e.quien)));
+  const nadie = camp.filter(b => !ev(b,'elegidos').length);
+  add(2,'noche', largo(`${wfNum(camp.length)} campeones de vasallaje.`) + wfGrilla(camp, 3, b => nadie.includes(b)?'marca':'baja') +
+    wfRemate(`A ${wfNum(nadie.length).toLowerCase()} no los había elegido nadie en su cosecha.`), {denso:1});
+  /* la que más veces fue a la mesa sin ganar nunca: sale de las bitácoras, así
+     que el año que viene va a ser otra sin tocar una línea */
+  const porfiado = all.filter(b => !ev(b,'victorias').length && ev(b,'cosechas').length >= 3)
+    .sort((x,z) => ev(z,'cosechas').length - ev(x,'cosechas').length)[0];
+  if(porfiado){
+    const n = ev(porfiado,'cosechas').length;   // todas, con fecha o sin ella: la ficha las cuenta igual
+    add(2,'violeta', wfTapa(porfiado,'sola') + medio(`<em>${escapeHtml(porfiado.titulo)}</em> fue a`) + cifra(wfNum(n).toLowerCase()) +
+      largo('cosechas.') + wfRemate('No ganó ninguna.' + (porfiado.traidoPor ? ` Y ${escapeHtml(porfiado.traidoPor)} la sigue llevando.` : '')));
+  }
+  const pp = wfLibro('Pedro Páramo');
+  if(pp){ const d0 = wfDia((ev(pp,'cosechas')[0]||{}).fecha), d1 = wfDia((ev(pp,'victorias')[0]||{}).fecha);
+    if(d0 && d1) add(2,'hueso', wfTapa(pp,'sola') + medio('esperó') + cifra(Math.round((d1-d0)/864e5)) + largo('días para ganar.')); }
+  const co = wfLibro('Condenada'), va = wfLibro('Vamos a morir todos');
+  const fin = co ? ev(co,'puestos').filter(e => /^final$/i.test(e.extra)).length : 0;
+  if(co) add(2,'rojo', wfTapa(co,'sola') + largo(`Llegó a ${wfNum(fin).toLowerCase()} finales.`) + largo(`Perdió las ${wfNum(fin).toLowerCase()}.`));
+  if(co && va){
+    add(2,'noche', medio('Octubre') + `<div class="wf-duelo">${wfTapa(co,'marca')}${wfTapa(va,'baja')}</div>` + largo('<em>Condenada</em> eliminó a <em>Vamos a morir todos</em>.'));
+    add(2,'lima', medio('Diciembre. La final.') + `<div class="wf-duelo">${wfTapa(co,'baja')}${wfTapa(va,'marca')}</div>` + largo('Ganó <em>Vamos a morir todos</em>.'));
+  }
+
+  /* --- lo que leyeron --- */
+  const rap = rd.filter(b => numOf(b.diasLectura)).sort((x,z) => numOf(x.diasLectura)-numOf(z.diasLectura))[0];
+  if(rap) add(3,'ambar', medio('El más rápido:') + wfTapa(rap,'sola') + cifra(numOf(rap.diasLectura)) + largo('días.'));
+  const tarde = rd.filter(b => wfDia(winDate(b)) >= wfDia('29 ago 2026'));   // ojo: fechaOrd cuenta los meses desde 0
+  if(tarde.length && tarde.every(b => ratingAvg(b) <= 3)) add(3,'bosque', largo('Desde fines de agosto, ningún libro pasó de ★&nbsp;3.') + wfGrilla(tarde, 4));
+  add(3,'violeta', medio('Tema del año:') + `<p class="wf-n wf-borra">${[...'olvidarse'].map((c,i)=>`<i style="--k:${i}">${c}</i>`).join('')}</p>`);
+  const olv = wfLibros(N.olvido), resto = rd.filter(b => !olv.includes(b));
+  add(3,'violeta', largo(`${wfNum(olv.length)} libros donde alguien pierde la memoria.`) + wfGrilla(olv, 2), {denso:1});
+  add(3,'violeta', largo('Y son los que más les gustaron.') + wfBarras([['Con olvido', wfProm(olv), wfE(wfProm(olv)),'fuerte'],['El resto', wfProm(resto), wfE(wfProm(resto))]], 5));
+  const pri = rd.filter(b => N.primera.includes(b.titulo)), ter = rd.filter(b => !pri.includes(b));
+  add(3,'cielo', largo('Les gusta que les hablen en primera persona.') + wfBarras([['Primera persona', wfProm(pri), wfE(wfProm(pri)),'fuerte'],['Tercera persona', wfProm(ter), wfE(wfProm(ter))]], 5));
+  add(3,'noche', medio('Los libros que leyeron dicen “amor”') + `<p class="wf-n chica">${wfMil(N.amor)}</p>` + medio('veces. Y “muerte”,') + cifra(wfMil(N.muerte)));
+  add(3,'noche', '<div class="wf-luna"></div>' + largo('Un libro pasa en la luna.') + medio('<em>Pedro Páramo</em> la nombra casi igual de seguido.'));
+
+  /* --- los dos --- */
+  if(u && m){
+    const dU = de(u), dM = de(m), t = (l,x) => l.filter(b => tropesOf(b).includes(x)).length;
+    add(4,'hueso', largo(`${escapeHtml(nU)} trae emotivos.`) + medio(`${t(dU,'Emotivo')} de ${dU.length} libros.`) +
+                   largo(`${escapeHtml(nM)} trae oscuros.`) + medio(`${t(dM,'Oscuro')} de ${dM.length} libros.`));
+    add(4,'rojo', largo('Libros con acción.') + `<div class="wf-vs"><div><b>${t(dU,'Lleno de acción')}</b><span>${escapeHtml(nU)}</span></div><div><b>${t(dM,'Lleno de acción')}</b><span>${escapeHtml(nM)}</span></div></div>`);
+    const comunes = [...new Set(dU.map(b => b.autor))].filter(a => a && dM.some(b => b.autor === a));
+    if(comunes.length) add(4,'bosque', largo(`${wfNum(comunes.length)} autores que trajeron los dos.`) +
+      `<div class="wf-pares">${comunes.map(a => `<div>${wfTapa(dU.find(b=>b.autor===a))}${wfTapa(dM.find(b=>b.autor===a))}<span>${escapeHtml(a)}</span></div>`).join('')}</div>`, {denso:1});
+    add(4,'ambar', largo('Vasallajes ganados.') + `<div class="wf-vs"><div><b>${de(m,camp).length}</b><span>${escapeHtml(nM)}</span></div><div><b>${de(u,camp).length}</b><span>${escapeHtml(nU)}</span></div></div>`);
+    const dif = b => Math.abs(ratingOf(b,nU) - ratingOf(b,nM));
+    const gr = rd.filter(b => ratingOf(b,nU)!=null && ratingOf(b,nM)!=null).sort((x,z) => dif(z)-dif(x))[0];
+    if(gr) add(4,'cielo', medio('Lo que más los separó:') + wfTapa(gr,'sola') +
+      `<div class="wf-vs chico"><div><b>${wfE(ratingOf(gr,nU))}</b><span>${escapeHtml(nU)}</span></div><div><b>${wfE(ratingOf(gr,nM))}</b><span>${escapeHtml(nM)}</span></div></div>`);
+    const suyo = l => { const v = l.map(b => ratingOf(b,nU)).filter(x=>x!=null); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; };
+    const s1 = suyo(de(u,rd)), s2 = suyo(de(m,rd));
+    if(s1!=null && s2!=null && s2 > s1) add(4,'lima', largo(`${escapeHtml(nU)}, tus libros no son tus favoritos.`) +
+      wfBarras([['Los tuyos', s1, wfE(s1)],[`Los de ${nM}`, s2, wfE(s2),'fuerte']], 5));
+  }
+
+  /* --- el ranking --- */
+  add(5,'noche', largo(`${wfNum(rd.length)} libros.`) + largo('Solo uno puede ser el primero.'));
+  add(5,'violeta', '<div id="wfRank"></div>', {tipo:'rank', denso:1});
+  add(5,'lima', largo('Los dos rankings están adentro.'), {tipo:'enviado'});
+  if(wfEstanLosDos()){
+    /* primero el de cada uno y recién después el promedio: ver el propio al
+       lado del del otro antes de que se mezclen es la mitad de la gracia */
+    ['a','b'].forEach(w => add(5, w === 'a' ? 'cielo' : 'rosa',
+      medio(`El ranking de ${escapeHtml(State.players[w])}`) + wfPodioHTML(wfOrdenDe(w)), {denso:1}));
+    add(5,'lima', medio(`El promedio de los dos.<br>El ranking del club ${WF.y}.`) +
+      wfPodioHTML(wfPromedio(), true), {tipo:'promedio', denso:1});
+  }
+  const la = wfLibroDelAnio();
+  if(la){
+    const f0 = (ev(la,'cosechas')[0]||{}).fecha;
+    const solo = ev(la,'cosechas').length > 1 && !ev(la,'elegidos').some(e => e.fecha === f0);
+    add(5,'lima', medio(`🥇 Oro ${WF.y}. El libro del año.`) + wfTapa(la,'sola grande') + `<p class="wf-l"><em>${escapeHtml(la.titulo)}</em></p>` + (solo ? medio('La primera noche no lo eligió nadie.') : ''));
+    const peor = wfPromedio()[wfPromedio().length-1];
+    if(peor && peor !== la) add(5,'hueso', medio(`🍅 El peor de ${WF.y}.`) +
+      `<div id="wfTomates" class="wf-tom"><p class="wf-l"><em>${escapeHtml(peor.titulo)}</em></p>${wfTapa(peor,'sola')}</div>` +
+      chico('Tocalo. Tirale todos los que quieras.'), {tipo:'tomates', quieto:1});
+  } else add(5,'lima', largo('El libro del año.') + medio('Se abre cuando lleguen los dos rankings.'));
+
+  /* --- el premio del año --- */
+  if(wfEstanLosDos()){
+    const G = wfGanador(), ap = wfApertura();
+    add(6,'noche', largo('Falta una cosa.') + medio('¿De quién se leyeron más libros este año?') +
+      largo(`¿De ${escapeHtml(G.uno.nombre)}<br>o de ${escapeHtml(G.dos.nombre)}?`) + chico('Tocá para saberlo'));
+    add(6,'ambar', '<div id="wfGana"></div>', {tipo:'gana', denso:1});
+    add(6,'violeta', '<div id="wfPremio"></div>', {tipo:'premio', denso:1, ancho:1, quieto:1});
+    if(ap) add(6,'lima', medio(`El primer libro de ${WF_PROX()}:`) + wfTapa(ap,'sola grande') +
+      `<p class="wf-l"><em>${escapeHtml(ap.titulo)}</em></p>` +
+      medio(`Lo eligió <b>${escapeHtml(evQuien(ap,'aperturas') || G.gana.nombre)}</b>.`));
+  }
+
+  /* --- cierre --- */
+  add(7,'noche', '<canvas id="wfAfiche" width="1080" height="1920" role="img" aria-label="Afiche del año para compartir"></canvas><div class="wf-bots"><button class="wf-bot" id="wfCompartir">Compartir</button></div>', {tipo:'afiche', denso:1});
+  add(7,'lima', largo('Nos vemos en la próxima cosecha.') + '<div class="wf-bots"><button class="wf-bot" id="wfFin">Cerrar</button></div>');
+  return P;
+}
+
+/* ============================================================
+   EL REPRODUCTOR
+   ============================================================ */
+const wfTieneAnio = y => !!WF_NOTAS[String(y)];
+function wfAbrir(y){
+  if(WF.el) return;
+  WF.y = String(y || '2026'); if(!WF_NOTAS[WF.y]) return;
+  // siempre se pregunta quién sos, aunque el teléfono ya lo sepa: el Wrapped se
+  // mira de a dos y el mismo teléfono pasa de mano
+  Object.assign(WF, { i:0, quien:null, orden:null, st:null, listo:false, editando:false, tocado:false,
+                      entrega:null, pr:null, anim:null });
+  // el teléfono pasa de mano durante el Wrapped, pero el muro no tiene por qué
+  // enterarse: al cerrar vuelve a ser de quien era
+  WF.yoAntes = (typeof yoValido === 'function') ? yoValido() : null;
+  const el = document.createElement('div');
+  el.className = 'wf'; el.setAttribute('role','dialog'); el.setAttribute('aria-label', 'Wrapped ' + WF.y);
+  el.innerHTML = `<div class="wf-prog"></div>
+    <button class="wf-x" aria-label="Cerrar">✕</button><div class="wf-placa" aria-live="polite"></div>
+    <button class="wf-ant" aria-label="Placa anterior">‹</button><button class="wf-sig" aria-label="Placa siguiente">›</button>`;
+  document.body.appendChild(el); WF.el = el;
+  document.documentElement.style.overflow = 'hidden';
+  el.querySelector('.wf-x').addEventListener('click', wfCerrar);
+  el.querySelector('.wf-ant').addEventListener('click', ()=>wfIr(-1));
+  el.querySelector('.wf-sig').addEventListener('click', ()=>wfIr(1));
+  el.querySelector('.wf-placa').addEventListener('click', e=>{
+    // las placas `quieto` no pasan al tocarlas: adentro está el premio y un
+    // toque al aire se llevaba por delante toda la ceremonia
+    if(e.target.closest('button,#wfRank,#wfPremio') || (WF.placas[WF.i]||{}).quieto) return;
+    wfIr(e.clientX < innerWidth*.3 ? -1 : 1);
+  });
+  addEventListener('keydown', wfTecla, true);
+  addEventListener('hashchange', wfHash);
+  wfGala();
+  wfRefrescar();
+}
+function wfCerrar(){
+  if(!WF.el) return;
+  WF.el.remove(); WF.el = null;
+  document.documentElement.style.overflow = '';
+  removeEventListener('keydown', wfTecla, true);
+  removeEventListener('hashchange', wfHash);
+  WF.anim = null;
+  if(typeof yoSoy === 'function') yoSoy(WF.yoAntes || null);
+  if(/\/ver$/.test(location.hash)) screenWrapped(WF.y);
+}
+/* el botón «atrás» del teléfono es la forma natural de salir: sin esto cambiaba
+   la pantalla de abajo y las placas quedaban tapando todo */
+function wfHash(){ if(!/\/ver$/.test(location.hash)) wfCerrar(); }
+function wfTecla(e){
+  if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); wfCerrar(); return; }
+  if(e.target.closest && e.target.closest('.wf-lista')) return;
+  const duelo = WF.el.querySelector('.wf-elige');
+  if(duelo && /^Arrow(Left|Right)$/.test(e.key)){ e.preventDefault(); e.stopPropagation(); wfResponder(e.key==='ArrowLeft'?'a':'b'); return; }
+  if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); e.stopPropagation(); wfIr(e.key==='ArrowRight'?1:-1); }
+}
+function wfIr(d){
+  const n = WF.i + d;
+  if(n < 0 || n >= WF.placas.length || WF.editando) return;
+  // la placa de «enviado» no se alcanza sin haber mandado: sería mentira
+  const sin = WF.placas[n].tipo === 'enviado' && !(WF.quien && wfMandados().includes(WF.quien));
+  WF.i = sin ? n + d : n;
+  wfPintar();
+}
+/* se llama al abrir y cada vez que baja algo de la nube. Con el ranking a medio
+   editar no se toca nada: la nube no te puede barajar lo que estás ordenando */
+function wfRefrescar(){
+  if(!WF.el || WF.editando || (WF.st && !WF.st.fin)) return;
+  if(wfTodos().length < 20){
+    WF.el.dataset.p = 'lima'; WF.el.querySelector('.wf-placa').innerHTML = '<div class="wf-in"><p class="wf-l">Bajando el club…</p></div>'; return;
+  }
+  WF.placas = wfGuion();
+  WF.i = Math.min(WF.i, WF.placas.length-1);
+  wfPintar();
+}
+function wfPintar(){
+  const p = WF.placas[WF.i], el = WF.el; if(!p || !el) return;
+  WF.anim = null;                                   // lo que estaba animando ya no manda
+  el.dataset.p = p.p;
+  const caja = el.querySelector('.wf-placa');
+  caja.scrollTop = 0;
+  caja.innerHTML = `<div class="wf-in${p.denso?' denso':''}${p.ancho?' ancho':''}">${p.h}</div>`;
+  // una barra por sección, y las secciones cambian según lo que haya pasado:
+  // mientras falte un ranking, el premio todavía no existe
+  const secs = [...new Set(WF.placas.map(x=>x.s))];
+  const prog = el.querySelector('.wf-prog');
+  if(prog.children.length !== secs.length) prog.innerHTML = '<i><b></b></i>'.repeat(secs.length);
+  prog.querySelectorAll('i').forEach((s,k)=>{
+    const idx = WF.placas.map((x,i)=>x.s===secs[k]?i:-1).filter(i=>i>=0);
+    const v = WF.i > idx[idx.length-1] ? 1 : WF.i < idx[0] ? 0 : (WF.i-idx[0]+1)/idx.length;
+    s.style.flexGrow = idx.length; s.firstChild.style.width = v*100 + '%';
+  });
+  el.querySelector('.wf-ant').disabled = WF.i === 0;
+  el.querySelector('.wf-sig').disabled = WF.i === WF.placas.length-1;
+  caja.querySelectorAll('[data-sigue]').forEach(b => b.addEventListener('click', ()=>wfIr(1)));
+  const f = caja.querySelector('#wfFin'); if(f) f.addEventListener('click', wfCerrar);
+  wfAjustar(); if(document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(wfAjustar);
+  wfRevelar();
+  if(p.tipo === 'fotos') wfPintarFotos();
+  if(p.tipo === 'tomates') wfPintarTomates();
+  if(p.tipo === 'rank') wfPintarRank();
+  if(p.tipo === 'afiche') wfAfiche();
+  // el podio se escribe al verlo, no al calcularlo: hasta que no lo miran los
+  // dos juntos no es el ranking del año, es una cuenta
+  if(p.tipo === 'promedio') wfGuardarPodio().then(wfGuardarMemoria);
+  if(p.tipo === 'gana') wfPintarGana();
+  if(p.tipo === 'premio') wfPintarPremio();
+}
+
+/* las cifras no parten renglón: si no entran a lo ancho, se achican */
+function wfAjustar(){
+  if(!WF.el) return;
+  WF.el.querySelectorAll('.wf-n,.wf-vs b').forEach(n=>{
+    n.style.fontSize = '';
+    const r = n.scrollWidth / Math.max(1, n.clientWidth);
+    if(r > 1) n.style.fontSize = Math.floor(parseFloat(getComputedStyle(n).fontSize) / r * .98) + 'px';
+  });
+}
+
+/* ---------- la placa del ranking ----------
+   Cuatro momentos: quién sos → sé honesto → las preguntas → tu lista. */
+function wfPintarRank(){
+  const c = document.querySelector('#wfRank'); if(!c) return;
+  const w = WF.quien;
+  /* el que terminó no sigue solo: el teléfono cambia de mano acá y el Wrapped
+     no avanza hasta que están los dos rankings */
+  if(WF.entrega){
+    const otro = WF.entrega, n = escapeHtml(State.players[otro] || '');
+    c.innerHTML = `<p class="wf-l">Listo, ${escapeHtml(State.players[w] || '')}.</p>
+      <p class="wf-m">Ahora le toca a <b>${n}</b>.<br>Pasale el teléfono: esto se mira de a dos.</p>
+      <div class="wf-bots"><button class="wf-bot" id="wfPaso">Soy ${n}</button></div>`;
+    c.querySelector('#wfPaso').addEventListener('click', ()=>{
+      try{ Sound.fx.click(); }catch(e){}
+      WF.entrega = null; wfSoy(otro, true);
+    });
+    return;
+  }
+  if(!w){
+    const n = k => escapeHtml(State.players[k]);
+    c.innerHTML = `<p class="wf-l">¿Sos ${n('a')} o sos ${n('b')}?</p><div class="wf-bots">${['a','b'].map(k=>`<button class="wf-bot" data-w="${k}">${n(k)}</button>`).join('')}</div>`;
+    c.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', ()=>wfSoy(b.dataset.w)));
+    return;
+  }
+  if(WF.listo) return wfPintarLista(c);
+  if(WF.st) return wfPintarDuelo(c);
+  const nombre = State.players[w];
+  c.innerHTML = `<p class="wf-l">${escapeHtml(nombre)}, necesito que seas ${/^maru/i.test(nombre) ? 'honesta' : 'honesto'}.</p>
+    <p class="wf-m">Te muestro dos libros. Vos decís cuál te gustó más.</p>
+    <div class="wf-bots"><button class="wf-bot" id="wfDale">Dale</button></div>`;
+  c.querySelector('#wfDale').addEventListener('click', ()=>{
+    WF.st = sorterCrear(wfPuntuados().map(b => String(b.id)));
+    wfPintarRank();
+  });
+}
+/* `suyo` lo pone el pase de teléfono: cuando le toca al segundo, le toca el
+   sorter sí o sí. Sin esto, si ya había un ranking guardado de ese año —uno
+   viejo, o uno que bajó de la nube— el segundo veía la lista ya hecha y nunca
+   le preguntaban nada: el Wrapped lo hacía uno solo. */
+function wfSoy(w, suyo){
+  Object.assign(WF, { quien:w, orden:null, st:null, listo:false, tocado:false });
+  yoSoy(State.players[w]);
+  const d = wfLeerBorrador(w);
+  if(d && d.orden && !suyo){ WF.orden = d.orden.map(sorterLibroPorId); WF.listo = WF.tocado = true; }
+  else if(d && d.st) WF.st = d.st;
+  else if(!suyo && wfMandados().includes(w)) WF.listo = true;
+  wfPintarRank();
+}
+function wfPintarDuelo(c){
+  const st = WF.st, d = sorterDuelo(st);
+  if(!d){                                   // terminó: los empates los rompen las estrellas
+    const nota = b => ratingOf(b, State.players[WF.quien]) || 0;
+    WF.orden = sorterRanking(st).flatMap(p => p.ids.map(sorterLibroPorId).filter(Boolean).sort((x,z) => nota(z)-nota(x)));
+    WF.listo = WF.tocado = true; WF.st = null;
+    wfBorrador(WF.quien, { orden: WF.orden.map(b=>b.id) });
+    return wfPintarLista(c);
+  }
+  const lado = (id,k) => { const b = sorterLibroPorId(id); return `<button data-r="${k}" aria-label="${escapeHtml(b.titulo)}">${wfTapa(b)}<span>${escapeHtml(b.titulo)}</span></button>`; };
+  c.innerHTML = `<p class="wf-l">¿Cuál te gustó más?</p>
+    <div class="wf-elige">${lado(d.a,'a')}${lado(d.b,'b')}</div>
+    <div class="wf-avance"><i style="width:${sorterProgreso(st).pct}%"></i></div>
+    <div class="wf-bots"><button class="wf-bot suave" data-r="empate">Los dos igual</button>
+      <button class="wf-bot suave" id="wfAtras" ${sorterPuedeDeshacer(st)?'':'disabled'}>Deshacer</button></div>`;
+  c.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', ()=>wfResponder(b.dataset.r)));
+  c.querySelector('#wfAtras').addEventListener('click', ()=>{ if(WF.trabado || !sorterDeshacer(st)) return; const { undo, ...resto } = st; wfBorrador(WF.quien, { st:resto }); wfPintarDuelo(c); });
+  WF.trabado = false;
+}
+/* una respuesta por pregunta: dos toques seguidos contestaban la siguiente a ciegas */
+function wfResponder(r){
+  const c = document.querySelector('#wfRank'); if(!c || !WF.st || WF.trabado) return;
+  WF.trabado = true;
+  const caja = c.querySelector('.wf-elige'); if(caja) caja.dataset.gano = r;
+  setTimeout(()=>{
+    WF.trabado = false; if(!WF.st) return;
+    sorterResponder(WF.st, r);
+    const { undo, ...st } = WF.st; wfBorrador(WF.quien, { st });
+    const hoy = document.querySelector('#wfRank'); if(hoy) wfPintarDuelo(hoy);
+  }, 260);
+}
+function wfPintarLista(c){
+  const w = WF.quien, nombre = State.players[w];
+  // un orden tocado y sin mandar no se pierde por ir y volver de placa
+  if(!WF.editando && !WF.tocado) WF.orden = wfOrdenDe(w);
+  const mandado = wfMandados().includes(w), cerrado = wfEstanLosDos();
+  c.innerHTML = `<p class="wf-s">${escapeHtml(nombre)}</p><p class="wf-m">${WF.editando ? 'Arrastrá para ordenar.' : 'Este es tu ranking.'}</p>
+    <ol class="wf-lista${WF.editando?' edita':''}">${WF.orden.map((b,i)=>{ const n = ratingOf(b,nombre); return `
+      <li data-id="${escapeHtml(String(b.id))}"${WF.editando?` tabindex="0" aria-label="${escapeHtml(b.titulo)}, puesto ${i+1}. Flechas para mover."`:''}>
+        <b>${i+1}</b>${wfTapa(b)}<span>${escapeHtml(b.titulo)}</span><em>${n==null?'—':'★ '+wfEst(n)}</em>${WF.editando?'<u aria-hidden="true">≡</u>':''}</li>`; }).join('')}</ol>
+    <div class="wf-bots">${cerrado ? '' : `<button class="wf-bot suave" id="wfEditar">${WF.editando?'Listo':'Editar'}</button>`}
+      <button class="wf-bot" id="wfMandar">${mandado && !WF.tocado && !WF.editando ? 'Seguir' : 'Mandar'}</button></div>`;
+  const ed = c.querySelector('#wfEditar');
+  if(ed) ed.addEventListener('click', ()=>{
+    WF.editando = !WF.editando;             // «Listo» deja el orden armado, todavía sin mandar
+    if(!WF.editando && WF.tocado) wfBorrador(w, { orden: WF.orden.map(b=>b.id) });
+    wfPintarLista(c);
+  });
+  c.querySelector('#wfMandar').addEventListener('click', async ()=>{
+    if(!mandado || WF.editando || WF.tocado) await wfMandar();
+    WF.tocado = false; WF.placas = wfGuion();
+    const otro = w === 'a' ? 'b' : 'a';
+    if(!wfMandados().includes(otro)){ WF.entrega = otro; return wfPintarRank(); }
+    wfIr(1);
+  });
+  if(WF.editando) wfArrastre(c.querySelector('.wf-lista'));
+}
+function wfArrastre(ul){
+  const numerar = ()=>{
+    WF.orden = [...ul.children].map(li => WF.orden.find(b => String(b.id) === li.dataset.id));
+    [...ul.children].forEach((li,i)=>{ li.firstElementChild.textContent = i+1; });
+    WF.tocado = true;
+  };
+  ul.addEventListener('pointerdown', e=>{
+    const li = e.target.closest('li'); if(!li) return;
+    e.preventDefault(); li.focus({preventScroll:true}); li.classList.add('va');
+    try{ ul.setPointerCapture(e.pointerId); }catch(_){}
+    const mueve = ev => {
+      const otro = [...ul.children].find(x => { if(x === li) return false; const r = x.getBoundingClientRect(); return ev.clientY > r.top && ev.clientY < r.bottom; });
+      if(!otro) return;
+      const r = otro.getBoundingClientRect(), baja = [...ul.children].indexOf(otro) > [...ul.children].indexOf(li);
+      // recién cambia al pasar la mitad: si no, dos filas se pelean el lugar
+      if(baja && ev.clientY > r.top + r.height*.4) otro.after(li);
+      else if(!baja && ev.clientY < r.top + r.height*.6) otro.before(li);
+    };
+    const suelta = ()=>{ li.classList.remove('va'); ul.removeEventListener('pointermove', mueve); ul.removeEventListener('pointerup', suelta); ul.removeEventListener('pointercancel', suelta); numerar(); };
+    ul.addEventListener('pointermove', mueve); ul.addEventListener('pointerup', suelta); ul.addEventListener('pointercancel', suelta);
+  });
+  ul.addEventListener('keydown', e=>{
+    const li = e.target.closest('li'); if(!li || !/^Arrow(Up|Down)$/.test(e.key)) return;
+    e.preventDefault(); e.stopPropagation();
+    const o = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling; if(!o) return;
+    e.key === 'ArrowUp' ? o.before(li) : o.after(li); li.focus(); numerar();
+  });
+}
+
+/* ============================================================
+   🏆 EL PREMIO DEL AÑO
+   Cuando están los dos rankings, el Wrapped deja de contar el año y lo cierra:
+   quién ganó —de quién se leyeron más libros— y qué se lleva por ganar.
+   El premio es elegir con qué libro de la bóveda arranca el año que viene, y
+   eso queda escrito en el libro (bitácora `aperturas`), no en una variable.
+   ============================================================ */
+
+/* el golpe de cada tapa al caer. Sube de tono con la tanda: cuarenta golpes
+   idénticos dejan de ser una ceremonia y pasan a ser un martillo neumático */
+function wfPum(p){
+  try{
+    Sound.tone({ freq: 86 + p*64, dur:0.12, type:'sine', vol:0.17, glideTo: 44 + p*26 });
+    Sound.noise({ dur:0.06, vol:0.05, lp: 1700 + p*2800, hp:320 });
+  }catch(e){}
+}
+/* una ceremonia son muchos setTimeout encadenados, y todos tienen que morirse
+   si la placa cambió mientras tanto. El testigo es una referencia que
+   wfPintar() tira a la basura: si ya no es la que manda, el paso no corre. */
+function wfPaso(testigo, ms, fn){
+  setTimeout(()=>{ if(WF.anim === testigo && WF.el) fn(); }, ms);
+}
+
+/* ---------- la revelación ---------- */
+function wfPintarGana(){
+  const c = document.querySelector('#wfGana'); if(!c) return;
+  const G = wfGanador(), testigo = WF.anim = {};
+  // las tapas van apareciendo con el contador: así se ve de dónde sale cada
+  // número y, si el marcador no es el que llevan ellos, se ve cuál falta
+  const col = d => `<div data-w="${d.w}"><b>0</b><span>${escapeHtml(d.nombre)}</span>
+    <div class="wf-mini">${d.libros.map(b => `<i data-t="${escapeHtml(b.titulo)}">${wfTapa(b)}</i>`).join('')}</div></div>`;
+  const asis = G.uno.asis + G.dos.asis;
+  c.innerHTML = `<p class="wf-m">El marcador del año${asis ? ': libros propios que se leyeron, más rescates que terminaron ganando' : ', según quién trajo cada libro'}:</p>
+    <div class="wf-vs wf-cuenta">${col(G.uno)}${col(G.dos)}</div><div id="wfGanaT"></div>`;
+  try{ Sound.fx.riser(1.4); }catch(e){}
+  // los dos contadores tardan lo mismo aunque tengan números distintos: así el
+  // silencio del final llega junto y recién ahí se sabe
+  [G.uno, G.dos].forEach(d => {
+    const b = c.querySelector(`[data-w="${d.w}"] b`); if(!b) return;
+    const paso = 1150 / Math.max(1, d.n), minis = c.querySelectorAll(`[data-w="${d.w}"] .wf-mini i`);
+    for(let k = 1; k <= d.n; k++) wfPaso(testigo, Math.round(paso*k), ()=>{
+      b.textContent = k;
+      if(minis[k-1]) minis[k-1].classList.add('ver');
+      try{ Sound.fx.tick(k / Math.max(1, d.n)); }catch(e){}
+    });
+  });
+  wfPaso(testigo, 1600, ()=>{
+    const gana = c.querySelector(`[data-w="${G.gana.w}"]`), pierde = c.querySelector(`[data-w="${G.pierde.w}"]`);
+    if(gana) gana.classList.add('gana');
+    if(pierde) pierde.classList.add('pierde');
+    const t = c.querySelector('#wfGanaT');
+    if(t) t.innerHTML = `<p class="wf-l">Ganó ${escapeHtml(G.gana.nombre)}.</p>` +
+      (G.empate ? `<p class="wf-s">Empataron en libros. Desempató el promedio de estrellas de lo que trajo cada uno.</p>` : '');
+    try{ Sound.fx.fanfare(); }catch(e){}
+    wfAjustar();
+  });
+}
+
+/* ---------- el premio ----------
+   Cuatro momentos: el aviso → caen todas las tapas de la bóveda, una por una →
+   el cartel que dice qué se ganó y se va → elegir, con confirmación. */
+function wfPintarPremio(){
+  const c = document.querySelector('#wfPremio'); if(!c) return;
+  const ya = wfApertura();
+  if(ya) return wfPremioHecho(c, ya);
+  // volver a entrar a la placa no vuelve a tirar las tapas: ya cayeron
+  if(WF.pr && WF.pr.y === WF.y && WF.pr.fase === 'elegir') return wfPremioElegir(c);
+  WF.pr = { y:WF.y, fase:'aviso' };
+  const testigo = WF.anim = {};
+  c.innerHTML = '<p class="wf-l">Ah, y hay un premio.</p>';
+  wfPaso(testigo, 1700, ()=> wfPremioLluvia(c, testigo));
+}
+/* la grilla tiene que terminar llenando la pantalla, no quedar en una tira:
+   las tapas son 2:3, así que de las proporciones de la placa sale cuántas
+   columnas entran sin que la última fila se vaya abajo del borde */
+function wfLluviaHTML(libros, ya){
+  const caja = WF.el && WF.el.querySelector('.wf-placa');
+  const an = Math.min((caja ? caja.clientWidth : innerWidth) - 48, 1032);
+  const al = Math.max(220, (caja ? caja.clientHeight : innerHeight) - 160);
+  const cols = Math.max(3, Math.min(libros.length, Math.round(Math.sqrt(1.5 * libros.length * an / al))));
+  return `<div class="wf-lluvia" style="--c:${cols}">${libros.map(b => `
+    <button class="wf-pick${ya ? ' ya' : ''}" data-id="${escapeHtml(String(b.id))}"${ya ? '' : ' tabindex="-1"'}
+      aria-label="${escapeHtml(b.titulo)}">${wfTapa(b)}</button>`).join('')}</div>`;
+}
+function wfPremioLluvia(c, testigo){
+  const libros = (State.vault || []);
+  if(!libros.length){
+    c.innerHTML = `<p class="wf-l">La bóveda está vacía.</p>
+      <div class="wf-bots"><button class="wf-bot" id="wfSigue">Seguir</button></div>`;
+    return c.querySelector('#wfSigue').addEventListener('click', ()=>wfIr(1));
+  }
+  c.innerHTML = wfLluviaHTML(libros, false);
+  const picks = [...c.querySelectorAll('.wf-pick')];
+  let t = 0;
+  picks.forEach((el, i) => {
+    const p = i / Math.max(1, picks.length - 1);
+    t += 150 - p*96;                                    // arranca lento, termina rápido
+    wfPaso(testigo, Math.round(t), ()=>{ el.classList.add('ya'); wfPum(p); });
+  });
+  wfPaso(testigo, Math.round(t) + 600, ()=> wfPremioCartel(c, testigo));
+}
+function wfPremioCartel(c, testigo){
+  const G = wfGanador(), cartel = document.createElement('div');
+  cartel.className = 'wf-manda';
+  cartel.innerHTML = `<p class="wf-l">${escapeHtml(G.gana.nombre)},<br>ganaste el año.</p>
+    <p class="wf-m">Elegí cualquier libro de la bóveda: ese abre ${WF_PROX()}.<br>El que quieras.</p>
+    <p class="wf-m">${escapeHtml(G.pierde.nombre)} se tiene que morder el orto.</p>`;
+  c.appendChild(cartel);
+  try{ Sound.fx.reveal(); }catch(e){}
+  wfPaso(testigo, 6400, ()=>{
+    cartel.classList.add('va');
+    wfPaso(testigo, 760, ()=>{ cartel.remove(); WF.pr = { y:WF.y, fase:'elegir' }; wfPremioElegir(c); });
+  });
+}
+function wfPremioElegir(c){
+  const G = wfGanador(), libros = (State.vault || []);
+  if(!c.querySelector('.wf-lluvia')) c.innerHTML = wfLluviaHTML(libros, true);
+  const grilla = c.querySelector('.wf-lluvia');
+  grilla.classList.add('elige');
+  grilla.querySelectorAll('.wf-pick').forEach(el => {
+    el.tabIndex = 0;
+    el.onclick = ()=> wfPremioConfirmar(c, el.dataset.id);
+  });
+  if(!c.querySelector('.wf-pie')) c.insertAdjacentHTML('afterbegin',
+    `<p class="wf-pie wf-m">${escapeHtml(G.gana.nombre)}: tocá el que quieras.</p>`);
+}
+function wfPremioConfirmar(c, id){
+  const b = (State.vault || []).find(x => String(x.id) === String(id)); if(!b) return;
+  try{ Sound.fx.click(); }catch(e){}
+  const ov = document.createElement('div');
+  ov.className = 'wf-conf';
+  ov.innerHTML = `${wfTapa(b,'sola')}<p class="wf-l"><em>${escapeHtml(b.titulo)}</em></p>
+    <p class="wf-m">¿Con este arranca ${WF_PROX()}?</p>
+    <div class="wf-bots"><button class="wf-bot" data-si>Sí, ese</button>
+      <button class="wf-bot suave" data-no>No, otro</button></div>`;
+  c.appendChild(ov);
+  ov.querySelector('[data-no]').addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} ov.remove(); });
+  ov.querySelector('[data-si]').addEventListener('click', async ()=>{
+    ov.querySelectorAll('button').forEach(x => x.disabled = true);
+    await wfGuardarApertura(b, wfGanador().gana.nombre);
+    await wfGuardarMemoria();
+    ov.remove();
+    WF.pr = { y:WF.y, fase:'listo' };
+    WF.placas = wfGuion();                     // ahora el guion tiene la placa del elegido
+    try{ Sound.fx.fanfare(); }catch(e){}
+    wfPremioHecho(c, wfApertura() || b);
+  });
+}
+function wfPremioHecho(c, b){
+  const quien = evQuien(b, 'aperturas') || wfGanador().gana.nombre;
+  c.innerHTML = `<p class="wf-m">El primer libro de ${WF_PROX()} ya está elegido.</p>
+    ${wfTapa(b,'sola')}<p class="wf-l"><em>${escapeHtml(b.titulo)}</em></p>
+    <p class="wf-m">Lo eligió <b>${escapeHtml(quien)}</b>.</p>
+    <div class="wf-bots"><button class="wf-bot" id="wfSigue">Seguir</button></div>`;
+  c.querySelector('#wfSigue').addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} wfIr(1); });
+}
+
+/* ---------- el afiche: el año en una placa ----------
+   Se dibuja sin las portadas a propósito: vienen de otros sitios y con una sola
+   adentro el navegador ya no deja exportar el canvas. En su lugar van los lomos:
+   el alto sale de las páginas. */
+function wfResumen(){
+  const all = wfTodos(), rd = wfPuntuados(), H = construirHistoria();
+  const dosA = wfEstanLosDos(), tr = tally(all.flatMap(tropesOf))[0];
+  return {
+    cifras: [
+      [all.length, 'libros en total'], [rd.length, 'leídos'], [(State.vault||[]).length, 'en la bóveda'],
+      [wfMil(rd.reduce((s,b)=>s+(numOf(b.paginas)||0),0)), 'páginas'],
+      // la primera jornada fue un libro solo, antes de que existieran las cosechas
+      [H.filter(j => j.tipo !== 'vasallaje' && j.libros.length > 1).length, 'cosechas'],
+      [H.filter(j => j.tipo === 'vasallaje').length, 'vasallajes'],
+    ],
+    filas: [
+      ['Nota promedio', '★ ' + wfEst(wfProm(rd))],
+      ...(tr ? [['Trope del año', tr[0]]] : []),
+      ['Color del año', 'Rojo'],
+      ...(dosA ? ['a','b'].map(w => ['El favorito de ' + State.players[w], wfOrdenDe(w)[0].titulo]) : []),
+      ...(dosA ? [['Ganó el año', wfGanador().gana.nombre]] : []),
+      ...(wfApertura() ? [['Abre ' + WF_PROX(), wfApertura().titulo]] : []),
+    ],
+  };
+}
+async function wfAfiche(){
+  const cv = document.querySelector('#wfAfiche'); if(!cv) return;
+  try{ await document.fonts.ready; }catch(e){}
+  // esperar las fuentes es esperar: si mientras tanto pasaron de placa, el
+  // canvas ya no está en pantalla y seguir era un error en la consola
+  if(!cv.isConnected) return;
+  const x = cv.getContext('2d'), F = '"sztos-variable","Oswald",sans-serif', S = "'Fraunces',serif", I = "'Inter',sans-serif";
+  const libros = wfPuntuados(), la = wfLibroDelAnio(), R = wfResumen(), T = '#0A1209';
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#C9F839'; x.fillRect(0,0,1080,1920); x.fillStyle = T;
+  // escribe achicando hasta que entre en el ancho que le toca
+  const pone = (t, px, y, max, peso, fam, ancho, der) => {
+    let s = max; do{ x.font = `${peso} ${s}px ${fam}`; s -= 2; } while(x.measureText(t).width > ancho && s > 18);
+    x.textAlign = der ? 'right' : 'left'; x.fillText(t, px, y); x.textAlign = 'left';
+  };
+  pone('El Día de la Cosecha', 80, 178, 92, 800, F, 620); pone(WF.y, 1000, 178, 150, 800, F, 270, true);
+
+  const base = 700, an = 920/libros.length, mx = Math.max(...libros.map(b=>numOf(b.paginas)||200));
+  libros.forEach((b,i)=>{
+    const h = 300 + 160*((numOf(b.paginas)||200)/mx), px = 80 + i*an, w = an-8;
+    const hex = b.spineColor || (COLORES[(colorDeLibro(b)||'').split('-')[0]]||{}).hex || '#102D16';
+    x.fillStyle = hex; x.fillRect(px, base-h, w, h);
+    const v = parseInt(hex.slice(1),16), luz = ((v>>16)*299 + ((v>>8)&255)*587 + (v&255)*114)/1000;
+    x.save(); x.translate(px+w/2, base-18); x.rotate(-Math.PI/2); x.fillStyle = luz > 140 ? T : '#F2F5EC'; x.textBaseline = 'middle';
+    let s = 32; do{ x.font = `600 ${s}px ${S}`; s -= 1; } while(x.measureText(b.titulo).width > h-36 && s > 13);
+    x.fillText(b.titulo, 0, 0); x.restore();
+  });
+  x.fillStyle = T; x.fillRect(80, base, 920, 10);
+
+  pone('Libro del año', 80, 790, 36, 600, I, 920);
+  if(la) pone(la.titulo, 80, 918, 138, 900, S, 920);
+  else pone('Se sabe cuando voten los dos', 80, 880, 62, 700, S, 920);
+
+  R.cifras.forEach(([n,t],i)=>{
+    const px = 80 + (i%3)*316, y = 1128 + Math.floor(i/3)*210;
+    pone(String(n), px, y, 142, 800, F, 252); pone(t, px, y+48, 34, 600, I, 280);
+  });
+  const paso = 78; let y = 1450;
+  R.filas.forEach(([k,v])=>{
+    x.globalAlpha = .3; x.fillRect(80, y, 920, 2); x.globalAlpha = 1;
+    pone(k, 80, y+53, 37, 500, I, 400); pone(v, 1000, y+53, 39, 700, I, 500, true); y += paso;
+  });
+
+  const bot = document.querySelector('#wfCompartir'); if(!bot) return;
+  bot.onclick = ()=> cv.toBlob(async blob=>{
+    const nombre = `cosecha-${WF.y}.png`, file = new File([blob], nombre, {type:'image/png'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file]}); }catch(e){} return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  }, 'image/png');
 }
 
 /* ============================================================
@@ -19206,7 +19955,7 @@ const Ruta = {
 };
 
 /* las direcciones viejas siguen andando: #vault, #sorter, #wrapped… */
-const RUTAS_VIEJAS = { vault:'/boveda', sorter:'/sorter', wrapped:'/wrapped',
+const RUTAS_VIEJAS = { vault:'/boveda', sorter:'/boveda', '/sorter':'/boveda', wrapped:'/wrapped',
                        historia:'/historia', boveda:'/boveda' };
 function normalizarRuta(c){
   let x = String(c || '').trim();
@@ -19237,8 +19986,9 @@ const RUTAS = [
   { re:/^\/boveda$/,                ver:()=>screenVault() },
   { re:/^\/historia$/,              ver:()=>screenHistoria() },
   { re:/^\/jornada\/(.+)$/,         ver:m=>screenHistoria(m[1]) },
+  { re:/^\/wrapped\/(\d{4})\/ver$/, ver:m=>{ screenWrapped(m[1]); Ruta.marcar('/wrapped/'+m[1]+'/ver'); wfAbrir(m[1]); } },
   { re:/^\/wrapped(?:\/(\d{4}))?$/, ver:m=>screenWrapped(m[1]) },
-  { re:/^\/sorter$/,                ver:()=>screenSorter() },
+  { re:/^\/ganas$/,                 ver:()=>screenGanas() },
   /* desde el teléfono no hay teclado suelto para escribir la palabra: la
      dirección es la única forma cómoda de prender el modo Halloween */
   { re:/^\/halloween$/,             ver:()=>{ hwToggle(); Ruta.ir('/'); } },

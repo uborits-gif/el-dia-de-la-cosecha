@@ -166,6 +166,7 @@ async function aplicarRemoto(d){
     }
     if(Array.isArray(club.duelos)) State.duelos = club.duelos;
     if(club.sorter && typeof club.sorter === 'object') State.sorter = club.sorter;
+    if(club.memoria && typeof club.memoria === 'object') State.memoria = club.memoria;
     await persist();
     if(typeof persistCartas === 'function') await persistCartas();
   }catch(e){}
@@ -181,6 +182,14 @@ async function aplicarRemoto(d){
                     || (typeof ae.closest==='function' && ae.closest('.ov-back,.overlay')));
     if(!ocupado && firmaDelClub() !== firmaAntes){ try{ screenHome(); }catch(e){} }
   }
+  // El wrapped tampoco puede quedarse con lo primero que vio: entrando directo
+  // por el link se dibujaba antes de que bajara el club y mostraba 4 libros y
+  // 0 cosechas para siempre.
+  else if(/^#\/wrapped/.test(location.hash) && App.wrAnio && firmaDelClub() !== firmaAntes){
+    const h = location.hash;
+    try{ screenWrapped(App.wrAnio); if(/\/ver$/.test(h)) Ruta.marcar(h.slice(1)); }catch(e){}
+  }
+  try{ wfRefrescar(); }catch(e){}
 }
 
 /* ---------- subir el club ---------- */
@@ -192,6 +201,7 @@ function syncPayload(){
     mazo: { mano: Cartas.mano, historial: Cartas.historial, reparo: Cartas.reparo || 0 },
     duelos: State.duelos || [],
     sorter: State.sorter || {},
+    memoria: State.memoria || {},
   };
   const at = Math.min(Sync.localAt || Date.now(), Date.now());   // 🛡 nunca escribir timestamps del futuro
   Sync.localAt = at; try{ localStorage.setItem('cosecha:localAt', String(at)); }catch(e){}

@@ -1,14 +1,14 @@
 /* ============================================================
    🎁 EL WRAPPED — el año del club, en una sola pantalla.
    Todo sale de la bitácora, así que cualquier año se puede mirar
-   cuando quieras. CERRAR el año es la ceremonia de los premios que
-   ya existe (screenResumenEvento): un año está cerrado cuando dejó
-   premios en la metadata. Recién con DOS años cerrados aparece la
+   cuando quieras. El año no se cierra a mano: lo cierra el Wrapped
+   (04l-wrapped-historia.js) al llegar al final, y lo que queda es la
+   memoria del año (04d-resumen.js). Recién con DOS años cerrados aparece la
    comparación de uno contra otro.
    ============================================================ */
 
 const ANIO_ACTUAL = () => new Date().getFullYear();
-/* aniosCerrados() vive en 04d-resumen.js: los años que dejaron premios */
+/* aniosCerrados() vive en 04d-resumen.js: los años que dejaron memoria */
 const anioEstaCerrado = y => (typeof aniosCerrados === 'function') && aniosCerrados().includes(String(y));
 
 /* ---------- la foto de un año, sacada de la bitácora ---------- */
@@ -20,7 +20,10 @@ function anioResumen(y){
 
   const jornadas = (typeof construirHistoria === 'function' ? construirHistoria() : [])
     .filter(j => enAnio(j.fecha));
-  const leidos = (State.read||[]).filter(b => enAnio(winDate(b)) || String(b.readDate||'').includes(Y));
+  /* el año de un libro leído es el de su lectura. winDate cae en la fecha de
+     cosecha cuando no hubo victoria, así que el que abre el año que viene se
+     colaba en el año anterior, donde había jugado y perdido. */
+  const leidos = (State.read||[]).filter(b => b.readDate ? String(b.readDate).includes(Y) : enAnio(winDate(b)));
 
   // cada libro que pisó la mesa ese año, aunque haya perdido
   const jugaronIds = new Set();
@@ -44,13 +47,6 @@ function anioResumen(y){
   all.forEach(b => (typeof evList==='function' ? evList(b,'clausulas') : [])
     .forEach(e => { if(enAnio(e.fecha)) supers.add(e.fecha); }));
 
-  // los premios de ese año, si ya se cerró
-  const premios = [];
-  (State.read||[]).forEach(b => (typeof evList==='function' ? evList(b,'premios') : []).forEach(e=>{
-    if(String(e.quien||'').includes(Y))
-      premios.push({ premio: String(e.quien).replace(' '+Y,''), titulo:b.titulo, portada:b.portada||'', id:b.id });
-  }));
-
   const colores = tally(jugaron.map(b => colorDeLibro(b)).filter(Boolean));
   const casas   = tally(jugaron.map(b => (colorDeLibro(b)||'').split('-')[0]).filter(Boolean));
   const tropes  = tally(jugaron.flatMap(b => tropesOf(b)));
@@ -59,7 +55,7 @@ function anioResumen(y){
   return {
     anio: Y, A, B,
     leidos: leidos.length, jugaron: jugaron.length, cosechas, vasallajes,
-    supers: supers.size, paginas, porQuien, premios,
+    supers: supers.size, paginas, porQuien,
     nota: conNota.length ? conNota.reduce((s,b)=>s+ratingAvg(b),0)/conNota.length : null,
     mejor: orden[0] ? { titulo:orden[0].titulo, portada:orden[0].portada||'', nota:ratingAvg(orden[0]) } : null,
     peor:  orden.length>1 ? { titulo:orden[orden.length-1].titulo, portada:orden[orden.length-1].portada||'',
@@ -70,7 +66,10 @@ function anioResumen(y){
     casaTop: casas[0] ? casas[0][0] : '',
     tropes: tropes.slice(0,6),
     lugarTop: lugares[0] ? lugares[0][0] : '',
-    portadas: leidos.slice(0,8).map(b=>({ titulo:b.titulo, portada:b.portada||'' })),
+    // todos los del año, en el orden en que se ganaron: la tira es el año entero,
+    // no una muestra. Estaban cortados en ocho y faltaba la mitad.
+    portadas: leidos.slice().sort((x,z)=>fechaOrd(winDate(x))-fechaOrd(winDate(z)))
+      .map(b=>({ titulo:b.titulo, portada:b.portada||'', id:b.id })),
   };
 }
 
@@ -81,8 +80,10 @@ function aniosConVida(){
     const p = parseFecha(winDate(b)); if(p) s.add(String(p.y));
     const m = String(b.readDate||'').match(/(20\d\d)/); if(m) s.add(m[1]);
   });
-  Object.keys(State.sorter||{}).forEach(y=>s.add(String(y)));
+  Object.keys(State.sorter||{}).filter(y=>/^\d{4}$/.test(y)).forEach(y=>s.add(y));   // ahí también viven «las ganas»
   s.add(String(ANIO_ACTUAL()));
+  // con el año cerrado, el que viene ya existe aunque todavía no haya pasado nada
+  if(anioEstaCerrado(ANIO_ACTUAL())) s.add(String(ANIO_ACTUAL() + 1));
   return [...s].sort().reverse();
 }
 
@@ -96,6 +97,7 @@ function screenWrapped(y){
   const cerrado = anioEstaCerrado(Y);
   const cerrados = (typeof aniosCerrados === 'function') ? aniosCerrados() : [];
   const anios = aniosConVida();
+  App.wrAnio = Y;
   App.keys = {};
   Flow.hide();
   App.ambient('rgba(232,195,74,.07)', 'rgba(28,20,10,.55)');
@@ -107,10 +109,11 @@ function screenWrapped(y){
   const est = n => n==null ? '—' : (Math.round(n*10)/10).toString().replace('.',',');
   const bg = url => url ? `background-image:url('${String(url).replace(/'/g,'%27')}')` : '';
 
-  /* --- el sorter del año --- */
-  const rA = sorterResultado('a', Y), rB = sorterResultado('b', Y);
-  const cruce = (typeof sorterCruceDatos === 'function') ? sorterCruceDatos(Y) : null;
-  const top1 = r => r && r.ranking[0] ? r.ranking[0].ids.map(id=>(r.libros[id]||{}).titulo||'—').join(' · ') : null;
+  /* --- el ranking del año: se arma en el Wrapped y acá sólo se muestra, y
+     recién cuando mandaron los dos. Antes sería contarle a uno lo del otro --- */
+  const F = ((State.sorter||{})[Y]||{}).final || {};
+  const top3 = w => ((F[w]||{}).orden||[]).map(sorterLibroPorId).filter(Boolean).slice(0,3);
+  const hayRank = F.a && F.b;
 
   /* --- año contra año: sólo cuando hay dos cerrados --- */
   const comparativa = (()=>{
@@ -155,6 +158,7 @@ function screenWrapped(y){
       ${cerrado ? '<div class="wr-sello">✦ año cerrado</div>' : '<div class="wr-vivo">en curso</div>'}
       ${anios.length>1?`<div class="wr-anios">${anios.map(a=>`
         <button class="wr-anio-b${a===Y?' on':''}" data-y="${a}">${a}${anioEstaCerrado(a)?' ✦':''}</button>`).join('')}</div>`:''}
+      ${wfTieneAnio(Y) ? '<button class="btn btn-amber wr-ver" id="wrVer">▶ Ver el Wrapped</button>' : ''}
     </div>
 
     ${D.jugaron || D.leidos ? `
@@ -180,16 +184,6 @@ function screenWrapped(y){
           <div class="wr-tira-cov" style="${bg(g.portada)}"></div>
         </div>`).join('')}</div>`:''}
     </section>
-
-    ${D.premios.length?`<section class="st-sec wr-sec">
-      <h3 class="st-h"><em>🏆</em> Los premios de ${escapeHtml(Y)}</h3>
-      <div class="wr-prem">${D.premios.map((p,i)=>`
-        <div class="wr-prem-x ${/Año/i.test(p.premio)?'oro':''}" style="--i:${i}" data-id="${escapeHtml(String(p.id))}">
-          <div class="wr-prem-cov" style="${bg(p.portada)}"></div>
-          <div class="wr-prem-n">${escapeHtml(p.premio)}</div>
-          <div class="wr-prem-t">${escapeHtml(short(p.titulo,26))}</div>
-        </div>`).join('')}</div>
-    </section>`:''}
 
     ${D.mejor?`<section class="st-sec wr-sec">
       <h3 class="st-h"><em>★</em> El veredicto</h3>
@@ -229,27 +223,13 @@ function screenWrapped(y){
     </section>`:''}
     ` : `<div class="st-hint" style="margin-top:24px;">Todavía no pasó nada en ${escapeHtml(Y)}. Cuando jueguen la primera cosecha del año, esto se llena solo.</div>`}
 
-    <section class="st-sec wr-sec">
+    ${hayRank ? `<section class="st-sec wr-sec">
       <h3 class="st-h"><em>🎯</em> El ranking del año</h3>
-      ${rA || rB ? `
-        <div class="wr-rank">
-          ${['a','b'].map(w=>{ const r = w==='a'?rA:rB;
-            return `<div class="wr-rank-c ${w}">
-              <div class="wr-rank-h">${escapeHtml(State.players[w])}</div>
-              ${r?`<div class="wr-rank-1">🥇 ${escapeHtml(top1(r)||'—')}</div>
-                   <div class="wr-rank-s">${r.n} libros · ${r.duelos} duelos · ${r.empates} empates</div>`
-                 :`<div class="wr-rank-v">Todavía no lo hizo.</div>`}
-            </div>`; }).join('')}
-        </div>
-        ${cruce?`<div class="st-band gold" style="margin-top:12px;">
-          📏 La distancia promedio entre los dos rankings es de <b>${est(cruce.medio)}</b> puestos${
-            cruce.pelea[0]?` · lo que más los separa: «${escapeHtml(short(cruce.pelea[0].b.titulo,28))}»`:''}.</div>`:''}
-        <div style="text-align:center;margin-top:16px;">
-          <button class="load-btn" id="wrSorter">🎯 ${rA&&rB?'Ver los rankings completos':'Seguir con el Sorter'} →</button>
-        </div>`
-      : `<div class="st-note" style="margin:-8px 0 14px;">Dos libros por vez, hasta que quede el orden real. Cada uno lo hace por su cuenta.</div>
-        <div style="text-align:center;"><button class="load-btn" id="wrSorter">🎯 Hacer el Sorter →</button></div>`}
-    </section>
+      <div class="wr-rank">${['a','b'].map(w=>`<div class="wr-rank-c ${w}">
+        <div class="wr-rank-h">${escapeHtml(State.players[w])}</div>
+        ${top3(w).map((b,i)=>`<div class="wr-rank-1">${['🥇','🥈','🥉'][i]} ${escapeHtml(b.titulo)}</div>`).join('')}
+      </div>`).join('')}</div>
+    </section>` : ''}
 
     ${comparativa || (cerrados.length===1 && cerrado ? `
       <div class="st-note" style="text-align:center;margin-top:22px;">
@@ -257,14 +237,11 @@ function screenWrapped(y){
 
     <div class="row mt-l" style="justify-content:flex-start;">
       <button class="btn btn-ghost" id="backBtn">← Volver</button>
-      ${!cerrado && D.leidos >= 2 && String(Y) === String(ANIO_ACTUAL())
-        ? '<button class="btn btn-amber" id="wrCerrar">✦ Cerrar el año y dar los premios</button>' : ''}
     </div>
   `);
 
   $('#backBtn').addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenHome(); });
-  const ws = $('#wrSorter'); if(ws) ws.addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenSorter(); });
-  const wc = $('#wrCerrar'); if(wc) wc.addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} screenResumenEvento(); });
+  const wv = $('#wrVer'); if(wv) wv.addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} wfAbrir(Y); });
   $$('.wr-anio-b').forEach(el=>el.addEventListener('click', ()=>{
     if(el.dataset.y === Y) return;
     try{ Sound.fx.click(); }catch(e){} screenWrapped(el.dataset.y);
