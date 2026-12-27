@@ -225,7 +225,9 @@ function screenGanas(){
 
 function ganasMarcar(){
   const sel = Ganas.marcados = new Set((ganasDe(Ganas.who)||[]).map(b=>String(b.id)));
-  const libros = State.vault || [];
+  /* 🕊 un liberado ya salió del juego: no tiene sentido pelear por las ganas
+     de leer algo que no va a volver a la mesa */
+  const libros = bovedaEnJuego();
   show(`
     <button class="btn btn-ghost btn-sm" id="backBtn" style="margin-bottom:22px;">← Volver</button>
     <div class="eyebrow" style="color:var(--p${Ganas.who});">${escapeHtml(State.players[Ganas.who])}</div>

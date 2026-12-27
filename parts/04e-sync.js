@@ -157,6 +157,7 @@ async function aplicarRemoto(d){
   try{
     if(Array.isArray(club.read))  State.read  = club.read.map(migrateBook);
     if(Array.isArray(club.vault)) State.vault = club.vault.map(migrateBook);
+    migrarLugaresDeCosecha();   // el club que baja también completa los lugares
     if(club.players && club.players.a && club.players.b) State.players = club.players;
     if(club.mazo){
       Cartas.mano = club.mazo.mano || { a:[], b:[] };

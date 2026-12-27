@@ -103,6 +103,37 @@ Consecuencias prácticas:
   (10 libros contra 12) porque cada una tenía su propio conteo. Si necesitás un
   número del historial, sacalo de ahí; no escribas un contador nuevo.
 
+### Tres estados que se derivan de bitácoras, no de casillas
+
+Ninguno de los tres tiene un booleano guardado: los tres se cuentan al vuelo
+desde sus bitácoras. Así el estado nunca puede contradecir a la historia, y
+deshacer un paso es borrar un evento.
+
+- **Liberado** (`estaLiberado`, en `03-core.js`) — `liberaciones` contra
+  `regresos`: si hubo más liberaciones que regresos, el libro está en libertad.
+  Sigue en `State.vault` y se ve en la biblioteca del inicio, apagado y con una
+  chapita 🕊, pero sale de todo lo que lo pondría a jugar. Para eso está
+  **`bovedaEnJuego()`**: el rescate, los cinco modos del vasallaje, los
+  desbloqueos de 32/64 y Las ganas piden la bóveda por ahí y no por
+  `State.vault`. **Si agregás algo que sortee o enfrente libros de la bóveda,
+  usá `bovedaEnJuego()`.**
+- **Terminado o no** — el botón "Terminamos el libro" de la ficha carga `fin`,
+  y **es la única forma en que el club dice que terminó un libro: si `fin` está
+  vacío, no lo terminaron.** No hay que preguntarlo ni deducirlo de otra cosa.
+  🚨 Tampoco hay que *mostrarlo*: no inventes chapas, avisos ni preguntas sobre
+  libros sin terminar — ya se probó y no van. Es una regla del dominio para
+  leer bien los datos, no una función de la app. Ojo además con los ocho
+  primeros libros del club: son anteriores al botón y no tienen ni `inicio` ni
+  `fin`, así que ahí la ausencia no dice nada.
+- **El lugar de la cosecha es de la NOCHE, no del libro.** Todos los que
+  estuvieron sobre la mesa esa jornada se cosecharon en la misma casa, así que
+  el campo `quien` de cada evento de `cosechas` tiene que coincidir entre
+  todos los libros de esa fecha. `migrarLugaresDeCosecha()` completa los que
+  faltan a partir de una tabla indexada **por el libro que ganó esa noche**
+  (`LUGARES_POR_GANADOR`), porque así es como se acuerdan: "Carrie fue en casa
+  de Uri". Es idempotente, nunca pisa un lugar ya cargado, y un libro sin
+  victoria se ignora aunque esté en la tabla: no identifica ninguna jornada.
+
 El detalle completo —todos los campos, sus alias, el formato del archivo de carga—
 está en `references/metadata.md`. Leelo antes de agregar o cambiar un campo de
 `META_FIELDS`.

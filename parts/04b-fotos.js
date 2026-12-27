@@ -197,7 +197,8 @@ function renderRecuerdos(box){
       x.title = 'Sacar esta foto';
       x.addEventListener('click', async ev=>{
         ev.stopPropagation();
-        if(!confirm('¿Sacar esta foto de la mesa?')) return;
+        if(!await confirmar({ ojo:'Recuerdos', titulo:'¿Sacamos esta foto?',
+          texto:'Se va de la mesa y no vuelve.', si:'Sacarla', no:'Dejarla', tono:'peligro' })) return;
         State.fotos = State.fotos.filter(p=>p.id!==f.id);
         await persistFotos();
         Sound.fx.drop();

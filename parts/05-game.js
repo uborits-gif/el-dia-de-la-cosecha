@@ -262,7 +262,12 @@ function afterChoose(chooser){
    RESCATE — el armario abre sus puertas
    ============================================================ */
 function screenRescue(who){
-  if(!State.vault.length){ nextRescue(who); return; }
+  /* 🕊 los liberados no se ofrecen para rescatar: están en el club, no en el
+     juego. Por eso acá va bovedaEnJuego() y no State.vault — si la bóveda
+     entera quedó liberada, el paso del rescate se saltea como si estuviera
+     vacía, que es exactamente lo que es. */
+  const caidos = bovedaEnJuego();
+  if(!caidos.length){ nextRescue(who); return; }
   Flow.set(3, `rescata ${State.players[who]}`);
   App.ambient('rgba(255,214,120,.05)', `rgba(${PLAYER_RGB[who]},.06)`);
   const ownerOfBooks = other(who);
@@ -296,7 +301,7 @@ function screenRescue(who){
       zona.appendChild(mini);
     });
   }
-  buildCloset($('#closet'), State.vault, {
+  buildCloset($('#closet'), caidos, {
     mode:'rescue',
     onPick(book, slot){
       slot.classList.add('sel');

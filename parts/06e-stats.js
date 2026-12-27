@@ -144,7 +144,12 @@ function computeStats(){
   const critEv = arr => tally(arr.flatMap(b=>evList(b,'elegidos').map(e=>e.quien)));
   S.criterio = critEv(read);
   S.criterioTodos = critEv(all);
-  S.metodos = tally(read.flatMap(b=>evList(b,'victorias').map(e=>e.quien)));
+  /* el Vasallaje no es una forma de desempatar una cosecha: es un torneo
+     aparte, con su propia sección más abajo. Mezclarlo con los minijuegos
+     hacía que la barra más larga de "cómo deciden" fuera algo que no se
+     decide en la mesa esa noche. */
+  S.metodos = tally(read.flatMap(b=>evList(b,'victorias').map(e=>e.quien))
+                        .filter(m=>!/vasallaje/i.test(m||'')));
   const conPags = b => numOf(b.paginas);
   const readPags = read.filter(conPags), vaultPags = vault.filter(conPags);
   S.records = {
@@ -323,7 +328,8 @@ function computeStats(){
       autores: { top: autores.slice(0,6), distintos: autores.length,
                  repetidores: autores.filter(([,n])=>n>1).length },
       generos: { top: generos.slice(0,7), distintos: generos.length },
-      anatomia: { n: pags.length, media, mediana, max: pags[pags.length-1] || null, cubos },
+      anatomia: { n: pags.length, media, mediana, max: pags[pags.length-1] || null,
+                   min: pags[0] || null, cubos },
     };
   })();
 
@@ -459,7 +465,12 @@ function computeStats(){
    RENDER
    ============================================================ */
 const short = (t,n=26) => !t ? '—' : (t.length>n ? t.slice(0,n-1)+'…' : t);
-const cov = b => b && b.portada ? `style="background-image:url('${b.portada.replace(/'/g,'%27')}')"` : '';
+const covBg = b => b && b.portada ? `background-image:url('${b.portada.replace(/'/g,'%27')}')` : '';
+/* 🚨 cov() devuelve el ATRIBUTO entero: no se le puede poner otro style al lado
+   (el navegador se queda con el primero y tira el segundo, que fue cómo el
+   montón de tapas terminó con las cuatro en la misma posición). Cuando haya que
+   sumarle algo —una variable, un z-index— usá covBg y armá un style solo. */
+const cov = b => covBg(b) ? `style="${covBg(b)}"` : '';
 
 /* el marcador Uri vs Maru de las pantallas de cierre: scoreboard grande y animado */
 function marcadorBandHTML(){
@@ -500,6 +511,10 @@ function animarMarcador(root){
   if(lead) setTimeout(()=>lead.classList.add('mk-glow'), 1000);
 }
 
+/* el ancho de una tapa y el de la columna que las contiene. Están acá y en el
+   CSS (--st-covs) porque el paso del montón se calcula en JS: si cambiás uno,
+   cambiá el otro o el montón deja de entrar justo. */
+const ST_COV = 34, ST_COVS = 58;
 function renderStats(container){
   const S = computeStats();
   const A = S.A, B = S.B, M = S.marcador;
@@ -520,28 +535,36 @@ function renderStats(container){
         <div class="stb-t"><i class="stb-f" style="--bc:${(typeof color==='function'?color(lab,i):color)||'var(--amber)'}" data-w="${Math.round(n/max*100)}"></i></div>
       </div>`;
     }).join('')}</div>` : '<div class="st-hint">Todavía sin datos.</div>';
+  /* la portada va SIEMPRE dentro de .st-rcovs, aunque sea una sola y aunque no
+     haya libro: esa columna tiene ancho fijo y es la que mantiene todos los
+     premios arrancando en la misma línea, con una tapa o con un montón. */
   const rec = (ico, lab, book, sub) => `<div class="st-rec">
     <div class="st-rico">${ico}</div>
-    ${book ? `<div class="st-rcov" ${cov(book)}></div>` : ''}
+    <div class="st-rcovs">${book ? `<div class="st-rcov" ${cov(book)}></div>` : ''}</div>
     <div class="st-rmain">
       <div class="st-rlab">${lab}</div>
       <div class="st-rval">${book ? escapeHtml(book.titulo) : '—'}</div>
       <div class="st-rsub">${book ? sub : 'todavía sin candidato'}</div>
     </div></div>`;
-  /* ⚠️ VARIOS LIBROS, UN SOLO PREMIO. Antes esto se resolvía con un .map que
-     repetía la tarjeta entera, así que «Lo que nadie vio» aparecía dos veces
-     seguidas y parecían dos premios distintos. La etiqueta va UNA vez y los
-     libros cuelgan abajo. */
-  const recMulti = (ico, lab, items) => !items.length ? '' : `<div class="st-rec st-rec-multi">
+  /* ⚠️ VARIOS LIBROS, UN SOLO PREMIO. Primero esto era un .map que repetía la
+     tarjeta entera, así que «Lo que nadie vio» aparecía dos veces seguidas y
+     parecían dos premios distintos. Después cada libro tuvo su renglón propio
+     con sus dos fechas: cuatro líneas casi idénticas que comían media pantalla
+     al lado de los premios de una sola línea. Ahora ocupa UNA línea como los
+     demás — las tapas AMONTONADAS donde iría la única, los títulos en el
+     renglón, y el detalle de cada uno (sus fechas, el método) en el title de su
+     tapa. El paso del montón se calcula acá y no en el CSS: el montón tiene que
+     medir SIEMPRE lo mismo (ST_COVS) sean dos libros o siete, porque si creciera
+     con la cantidad volvería a correr el texto y a desalinear la fila. */
+  const recMulti = (ico, lab, resumen, items) => !items.length ? '' : `<div class="st-rec st-rec-fila">
     <div class="st-rico">${ico}</div>
+    <div class="st-rcovs" style="--paso:${items.length>1 ? ((ST_COVS-ST_COV)/(items.length-1)).toFixed(2) : 0}px">${
+      items.map((it,i)=>`<div class="st-rcov" style="--i:${i};z-index:${items.length-i};${covBg(it.b)}"
+      title="${escapeHtml(it.b.titulo + (it.txt ? ' — ' + it.txt : ''))}"></div>`).join('')}</div>
     <div class="st-rmain">
       <div class="st-rlab">${lab}${items.length>1?` · ${items.length}`:''}</div>
-      ${items.map(it=>`<div class="st-rline" data-id="${escapeHtml(String(it.b.id||''))}">
-        <div class="st-rcov" ${cov(it.b)}></div>
-        <div class="st-rlmain">
-          <div class="st-rval">${escapeHtml(it.b.titulo)}</div>
-          <div class="st-rsub">${it.sub}</div>
-        </div></div>`).join('')}
+      <div class="st-rval">${resumen}</div>
+      <div class="st-rsub">${items.map(it=>escapeHtml(it.b.titulo)).join(' · ')}</div>
     </div></div>`;
   /* 🍩 la rosca: conic-gradient, sin SVG y sin librería. El agujero es un
      círculo encima, no una máscara, porque una máscara le comería el borde. */
@@ -659,8 +682,10 @@ function renderStats(container){
           const n = evCount(S.fama.david,'rescates');
           return `estuvo en la bóveda, lo rescataron ${n>1?n+' veces':'una vez'} y salió campeón del cuadro`;
         })()) : ''}
-        ${recMulti('🌱','Lo que nadie vio', (S.fama.honor||[]).map(h=>({ b:h.b,
-          sub:`estuvo en la mesa el ${escapeHtml(h.primera)} y ninguno lo eligió — volvió el ${escapeHtml(h.gano)} y se llevó la noche${h.metodo?' ('+escapeHtml(h.metodo)+')':''}` })))}
+        ${recMulti('🌱','Lo que nadie vio',
+          'Nadie los eligió. Ganaron igual.',
+          (S.fama.honor||[]).map(h=>({ b:h.b,
+            txt:`en la mesa el ${h.primera}, ganó el ${h.gano}${h.metodo?' ('+h.metodo+')':''}` })))}
         ${S.fama.anulado ? rec('🚫','El campeón anulado', S.fama.anulado,
           `ganó el ${escapeHtml((evLast(S.fama.anulado,'anulaciones')||{}).fecha||'—')} y decidieron volver a sortear`) : ''}
       </div>
@@ -698,49 +723,72 @@ function renderStats(container){
       const nDec = v => String(Math.round(v*10)/10).replace('.', ',');
       const medallas = ['🥇','🥈','🥉'];
 
+      /* Las cuatro tarjetas tienen la MISMA forma: un círculo, un veredicto de
+         una línea y tres renglones. Antes cada una traía su propio gráfico
+         —barras de estrellas, filas de autores, cubos de páginas— y entre eso
+         y el ancho de 290px no entraban las cuatro en un renglón: la última
+         caía sola abajo. Igualadas, entran las cuatro y además se leen como
+         una familia en vez de cuatro inventos distintos. */
+      const tarRetrato = (ojo, titulo, circulo, veredicto, filas) => tarjeta(ojo, titulo,
+        `<div class="st-tr-aro">${circulo}</div>
+         <div class="st-tr-ver">${veredicto}</div>
+         <div class="st-tr-filas">${filas.filter(Boolean).map(([lab,val,am])=>
+           `<div class="st-tr-f"><span>${lab}</span><b class="${am?'am':''}">${val}</b></div>`).join('')}</div>`);
+
       const paladar = P.paladar.n ? (()=>{
         const v = PALADAR.find(x=>P.paladar.prom >= x.desde) || PALADAR[PALADAR.length-1];
-        const max = Math.max(...P.paladar.cajas) || 1;
-        return tarjeta('Valoraciones', 'Tu paladar literario', `
-          <div class="st-pal">
-            ${aro(P.paladar.prom/5, nDec(P.paladar.prom), 'de 5')}
-            <div class="st-pal-txt">
-              <b>${escapeHtml(v.t)}</b>
-              <em>${P.paladar.n} libro${P.paladar.n===1?' pasó':'s pasaron'} por el tribunal. ${escapeHtml(v.d)}</em>
-              <span>${Math.round(P.paladar.generosos/P.paladar.n*100)}% se llevó 4 estrellas o más</span>
-            </div>
-          </div>
-          <div class="st-estrellas">${P.paladar.cajas.map((n,i)=>`<div class="st-est">
-            <b>${n}</b><i style="height:${n?Math.max(6, n/max*74):3}px;opacity:${n?1:.25}"></i>
-            <span>${i+1}★</span></div>`).join('')}</div>`);
+        /* la nota que más se repite dice más del club que el promedio: el
+           promedio lo mueve un 2 suelto, la moda es lo que ponen siempre. */
+        const moda = P.paladar.cajas.indexOf(Math.max(...P.paladar.cajas)) + 1;
+        return tarRetrato('Valoraciones', 'Tu paladar literario',
+          aro(P.paladar.prom/5, nDec(P.paladar.prom), 'de 5'),
+          escapeHtml(v.t),
+          [ ['Pasaron por el tribunal', P.paladar.n],
+            ['Se llevó 4★ o más', Math.round(P.paladar.generosos/P.paladar.n*100)+'%', true],
+            ['La nota que más repiten', moda+'★'] ]);
       })() : '';
 
-      const autores = P.autores.distintos ? tarjeta('Voces más leídas', 'Tu salón de autores', `
-        ${figs([ fig('Autores distintos', P.autores.distintos, ''),
-                 fig('Repetidores', P.autores.repetidores, P.autores.repetidores===1?'volvió':'volvieron') ])}
-        <div class="st-autores">${P.autores.top.map(([a,n],i)=>`<div class="st-aut">
-          <em>${medallas[i] || '·'}</em>
-          <span>${escapeHtml(a)}</span>
-          <b class="${i===0?'top':''}">${n} libro${n===1?'':'s'}</b></div>`).join('')}</div>`,
-        P.autores.top[0] && P.autores.top[0][1] > 1
-          ? `${escapeHtml(P.autores.top[0][0])} paga alquiler en el estante.`
-          : 'Todavía nadie repitió. Un estante de una noche cada uno.') : '';
+      const autores = P.autores.distintos ? (()=>{
+        const rep = P.autores.repetidores;
+        return tarRetrato('Voces más leídas', 'Tu salón de autores',
+          /* el aro marca qué parte del salón volvió una segunda vez */
+          aro(rep/P.autores.distintos, P.autores.distintos, 'autores'),
+          rep ? `${escapeHtml(P.autores.top[0][0])} paga alquiler en el estante.`
+              : 'Todavía nadie repitió. Una noche cada uno.',
+          P.autores.top.slice(0,3).map(([a,n],i)=>
+            [`${medallas[i]} ${escapeHtml(a)}`, n+(n===1?' libro':' libros'), i===0 && n>1]));
+      })() : '';
 
-      const generos = P.generos.distintos
-        ? tarjeta('Géneros más leídos', 'Tu mapa de géneros',
-            rosca(P.generos.top, P.generos.distintos, P.generos.distintos===1?'género':'géneros'))
-        : '';
+      const generos = P.generos.distintos ? (()=>{
+        const [top1, n1] = P.generos.top[0];
+        const totG = P.generos.top.reduce((a,[,n])=>a+n, 0) || 1;
+        return tarRetrato('Géneros más leídos', 'Tu mapa de géneros',
+          rosca(P.generos.top, P.generos.distintos, P.generos.distintos===1?'género':'géneros'),
+          `${escapeHtml(top1)} se lleva ${Math.round(n1/totG*100)}% de las noches.`,
+          P.generos.top.slice(0,3).map(([g,n],i)=>
+            [`<i class="st-tr-pt" style="background:${ROSCA[i%ROSCA.length]}"></i>${escapeHtml(g)}`,
+             n+(n===1?' libro':' libros'), i===0]));
+      })() : '';
 
-      const anatomia = P.anatomia.n ? tarjeta('Anatomía de mis libros', 'El tamaño sí cuenta', `
-        ${figs([ fig('Media', P.anatomia.media, 'páginas'),
-                 fig('Mediana', P.anatomia.mediana, 'páginas'),
-                 fig('El más gordo', P.anatomia.max, 'páginas', 'am') ])}
-        ${bars(P.anatomia.cubos.filter(([,n])=>n).length ? P.anatomia.cubos : [],
-               (lab)=>ROSCA[ANATOMIA.findIndex(c=>c.n===lab) % ROSCA.length],
-               lab=>`data-sub="${escapeHtml((ANATOMIA.find(c=>c.n===lab)||{}).d||'')}"`)}`) : '';
+      const anatomia = P.anatomia.n ? (()=>{
+        const cubo = P.anatomia.cubos.slice().sort((x,y)=>y[1]-x[1])[0];
+        const info = cubo ? (ANATOMIA.find(c=>c.n===cubo[0])||{}) : {};
+        return tarRetrato('Anatomía de mis libros', 'El tamaño sí cuenta',
+          /* el aro llena hasta donde está la media dentro del rango real:
+             del más flaco al más gordo que leyeron, no de 0 a 1000 inventados */
+          aro(P.anatomia.max > P.anatomia.min
+                ? (P.anatomia.media - P.anatomia.min) / (P.anatomia.max - P.anatomia.min) : 1,
+              numHTML(P.anatomia.media), 'págs. de media'),
+          cubo && cubo[1]
+            ? `Mayormente ${escapeHtml(String(cubo[0]).toLowerCase())}, de ${escapeHtml(info.d || '')}.`
+            : 'Todavía sin forma.',
+          [ ['Mediana', numHTML(P.anatomia.mediana)+' págs.'],
+            ['El más gordo', numHTML(P.anatomia.max)+' págs.', true],
+            ['El más flaco', numHTML(P.anatomia.min)+' págs.'] ]);
+      })() : '';
 
       return `<section class="st-sec">
-        <h3 class="st-h"><em>🫀</em> El retrato del lector</h3>
+        <h3 class="st-h"><em>👓</em> El retrato del lector</h3>
         <div class="st-note" style="margin:-8px 0 18px;">Lo que dicen los libros que ya leyeron. La bóveda no opina.</div>
         <div class="st-tars">${paladar}${autores}${generos}${anatomia}</div>
       </section>`;

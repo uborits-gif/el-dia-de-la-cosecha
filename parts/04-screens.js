@@ -141,6 +141,8 @@ async function screenHome(){
       if(club){
         if(club.read.length) State.read = club.read;
         if(club.vault.length) State.vault = club.vault;
+        migrarLugaresDeCosecha();   // ya está puesto el club: ahora sí
+
         if(club.mazo){ Cartas.mano = club.mazo.mano; Cartas.historial = club.mazo.historial; persistCartas(); }
         persist();
         Sound.fx.reveal();
@@ -418,7 +420,7 @@ function showPlacard(list, startIdx, opts={}){
     // Varios hechos caen el MISMO día: se desempatan por la fase del ritual,
     // que es el orden real en que pasan (Flow.STEPS): selección → rescate →
     // descarte → el juego. A Dorayaki lo rescató Uri y DESPUÉS lo descartó Maru.
-    const FASE = { cosechas:0, clausulas:0.7, elegidos:1, rescates:2, descartes:3, puestos:4, anulaciones:5, victorias:6, premios:7, podio:8, aperturas:9 };
+    const FASE = { cosechas:0, clausulas:0.7, elegidos:1, rescates:2, descartes:3, puestos:4, anulaciones:5, victorias:6, premios:7, podio:8, aperturas:9, liberaciones:10, regresos:10.5 };
     const hechos = [];
     const push = (key, icon, fn)=>evList(b,key).forEach((e,i,arr)=>{
       const r = fn(e, i, arr.length);
@@ -503,6 +505,14 @@ function showPlacard(list, startIdx, opts={}){
       return { main:`El primer libro de <b>${escapeHtml(y || 'ese año')}</b>`,
                sub:[fSub(e), evVal(e.quien)?`lo eligió ${escapeHtml(e.quien)}`:''].filter(Boolean).join(' · ') };
     });
+    // 🕊 se fue del juego y volvió. El main no dice "liberado" a secas porque
+    // en la ficha se lee como si lo hubieran echado: el libro sigue en el club.
+    push('liberaciones', '🕊', (e)=>({
+      main:'Salió del juego',
+      sub:[fSub(e), evVal(e.quien)?`lo soltó ${escapeHtml(e.quien)}`:''].filter(Boolean).join(' · ') }));
+    push('regresos', '↩', (e)=>({
+      main:'Volvió al juego',
+      sub:[fSub(e), evVal(e.quien)?`lo devolvió ${escapeHtml(e.quien)}`:''].filter(Boolean).join(' · ') }));
     // orden cronológico de verdad. (Antes devolvía 0 para los sin fecha, que no
     // es un comparador válido: el orden salía a la buena de Dios.)
     // Lo que no tiene fecha no se puede ubicar: va al final, y lo dice.
@@ -594,7 +604,9 @@ function showPlacard(list, startIdx, opts={}){
               '<button class="btn btn-sm tom-btn" id="plTomates">🍅 Tirale tomates</button>' : ''}
             ${(esActual||esLeido) && typeof muroHTML==='function' ? muroHTML(b) : ''}
             ${b.nota?`<p class="pl-nota">${escapeHtml(b.nota)}</p>`:''}
-            ${opts.source==='vault'?`<button class="pl2-del" id="plDel">🗑 Sacar de la bóveda</button>`:''}`}
+            ${opts.source==='vault' ? (estaLiberado(b)
+              ? `<button class="pl2-del volver" id="plVolver">↩ Devolver al juego</button>`
+              : `<button class="pl2-del" id="plLibre">🕊 Liberar del juego</button>`) : ''}`}
         </div>
         <div class="pl2-pill">
           <span class="pl2-num">#${idx+1}</span>
@@ -632,16 +644,54 @@ function showPlacard(list, startIdx, opts={}){
     });
     const plTom = $('#plTomates', scene);
     if(plTom) plTom.addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){} abrirTomates(b); });
-    const plDel = $('#plDel', scene);
-    if(plDel) plDel.addEventListener('click', async ()=>{
-      try{ Sound.fx.click(); }catch(e){}
-      if(!confirm(`¿Sacar «${b.titulo}» de la bóveda? Si algún día lo rescatan, vuelve.`)) return;
-      State.vault = State.vault.filter(v=>v.id!==b.id);
-      await persist();
-      toast('Sacado de la bóveda');
-      close();
+    /* 🕊 liberar / devolver. El libro NUNCA sale de State.vault: lo único que
+       cambia es la bitácora, y de ahí sale si está en juego o no. Por eso
+       devolverlo es exacto —vuelve con todo su historial— y por eso el botón
+       de antes, que lo borraba del array, no tenía vuelta atrás por más que
+       el cartel prometiera que sí. */
+    const repintarBiblioteca = ()=>{
       if(document.querySelector('#homeCloset')) buildHomeCloset();
       else if(document.querySelector('#closet')) screenVault();
+    };
+    const plLibre = $('#plLibre', scene);
+    if(plLibre) plLibre.addEventListener('click', async ()=>{
+      const ok = await confirmar({
+        ojo:'Liberar',
+        titulo:`¿Lo soltamos?`,
+        texto:`<b>${escapeHtml(b.titulo)}</b> sale del juego: no vuelve a aparecer para rescatar ni entra en un vasallaje. Sigue en la biblioteca del club y cualquiera lo puede leer por su cuenta — y devolverlo cuando quieran.`,
+        si:'Sí, liberarlo', no:'Mejor no' });
+      if(!ok) return;
+      /* quién lo soltó queda anotado: dentro de un año importa saber de quién
+         fue la idea. Si nadie dijo todavía quién tiene el teléfono, se pregunta. */
+      const quien = (typeof yoValido==='function' && yoValido())
+        || (typeof pedirQuienSos==='function' ? await pedirQuienSos('¿Quién lo libera?') : '');
+      if(!quien) return;
+      const libro = (State.vault||[]).find(v=>String(v.id)===String(b.id)) || b;
+      evPush(libro, 'liberaciones', { fecha: fechaHoy(), quien, extra: 'sale del juego' });
+      await persist();
+      try{ Sound.fx.whoosh ? Sound.fx.whoosh() : Sound.fx.drop(); }catch(e){}
+      toast(`${b.titulo} quedó libre`);
+      close();
+      repintarBiblioteca();
+    });
+    const plVolver = $('#plVolver', scene);
+    if(plVolver) plVolver.addEventListener('click', async ()=>{
+      const ok = await confirmar({
+        ojo:'Devolver',
+        titulo:'¿Vuelve al juego?',
+        texto:`<b>${escapeHtml(b.titulo)}</b> vuelve a la bóveda como uno más: se puede rescatar y puede pelear un vasallaje.`,
+        si:'Sí, que vuelva', no:'Dejalo libre' });
+      if(!ok) return;
+      const quien = (typeof yoValido==='function' && yoValido())
+        || (typeof pedirQuienSos==='function' ? await pedirQuienSos('¿Quién lo devuelve?') : '');
+      if(!quien) return;
+      const libro = (State.vault||[]).find(v=>String(v.id)===String(b.id)) || b;
+      evPush(libro, 'regresos', { fecha: fechaHoy(), quien, extra: 'vuelve al juego' });
+      await persist();
+      try{ Sound.fx.reveal(); }catch(e){}
+      toast(`${b.titulo} volvió al juego`);
+      close();
+      repintarBiblioteca();
     });
     const plMore = $('#plMore', scene);
     if(plMore) plMore.addEventListener('click', ()=>{ try{ Sound.fx.click(); }catch(e){}
@@ -960,12 +1010,17 @@ function showPlacard(list, startIdx, opts={}){
    brillar los que sí. Los lentes se combinan y quedan puestos
    hasta que los soltás (sobreviven al ir y volver de pantalla).
    ============================================================ */
-const VF = { traidoPor:null, autor:null, anio:null, trope:null };
+const VF = { traidoPor:null, autor:null, anio:null, trope:null, estado:null };
+/* 🕊 el lente de estado sólo tiene sentido cuando hay alguno liberado: hasta
+   entonces of() devuelve vacío y el chip no ofrece nada que elegir, igual que
+   'año' en una bóveda sin años cargados. */
+const hayLibres = () => (State.vault||[]).some(estaLiberado);
 const VF_CATS = [
   { key:'traidoPor', lab:'lo trajo', of:b=>[b.traidoPor] },
   { key:'autor',     lab:'autor',    of:b=>[b.autor] },
   { key:'anio',      lab:'año',      of:b=>[b.anio] },
   { key:'trope',     lab:'trope',    of:b=>String(b.tropes||'').split(',').map(t=>t.trim()) },
+  { key:'estado',    lab:'estado',   of:b=>hayLibres() ? [estaLiberado(b) ? 'En libertad' : 'En juego'] : [] },
 ];
 const vfOn = ()=>VF_CATS.some(c=>VF[c.key]);
 const vfMatch = b => VF_CATS.every(c=>!VF[c.key]
@@ -991,7 +1046,11 @@ function mountVaultFilter(host, getCloset){
   host.classList.add('vf-bar');
 
   function paint(){
-    host.innerHTML = VF_CATS.map(c=>{
+    /* un lente sin nada para elegir no se dibuja. Antes estaban los cinco
+       siempre, y tocar uno vacío contestaba "la bóveda todavía no tiene ese
+       dato": un botón que sólo sirve para decirte que no sirve. */
+    const hay = c => VF[c.key] || (State.vault||[]).some(b=>c.of(b).filter(Boolean).length);
+    host.innerHTML = VF_CATS.filter(hay).map(c=>{
       const val = VF[c.key];
       return `<button class="vf-lens${val?' on':''}" data-k="${c.key}">${
         val ? `${escapeHtml(String(val))}<i>✕</i>` : c.lab}</button>`;
@@ -1109,14 +1168,14 @@ function buildVaultList(container, books, opts={}){
     const meta = [book.autor, book.anio, book.pais].filter(Boolean).join(' · ');
     const nRes = evCount(book,'rescates');
     const row = document.createElement('div');
-    row.className = 'vl-row';
+    row.className = 'vl-row' + (estaLiberado(book) ? ' libre' : '');
     row._vfBook = book;
     row.innerHTML = `
       <div class="vl-cover" style="${book.portada
         ? `background-image:url('${book.portada.replace(/'/g,'%27')}')`
         : `background:${(book._color&&book._color.css)||'#26331f'}`}"></div>
       <div class="vl-body">
-        <div class="vl-title">${escapeHtml(book.titulo)}</div>
+        <div class="vl-title">${estaLiberado(book)?'<span class="vl-libre" title="Está libre">🕊</span> ':''}${escapeHtml(book.titulo)}</div>
         ${meta?`<div class="vl-meta">${escapeHtml(meta)}</div>`:''}
       </div>
       ${nRes?`<div class="vl-badge">⛏ ${nRes}</div>`:''}`;
@@ -1271,6 +1330,17 @@ function buildCloset(container, books, opts={}){
           rule.style.top = y+'px';
           spine.appendChild(rule);
         });
+      }
+      /* 🕊 el liberado sigue en el estante, pero se nota: pierde el color y
+         lleva su marca. La idea es que al mirar la biblioteca se vea de una
+         cuáles están en juego y cuáles descansan, sin tener que abrir cada uno. */
+      if(estaLiberado(book)){
+        slot.classList.add('vb-libre');
+        slot.title = 'Está libre — sigue en el club, pero no entra en el juego';
+        const sello = document.createElement('div');
+        sello.className = 'vb-sello';
+        sello.textContent = '🕊';
+        slot.appendChild(sello);   /* en el slot y no en el lomo: adentro se lo comería el filtro */
       }
       const nRes = evCount(book,'rescates');
       const hasTally = !!nRes;

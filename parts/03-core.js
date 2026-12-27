@@ -169,7 +169,60 @@ async function loadPersisted(){
   };
   State.read = dedupe(State.read).map(migrateBook);    // memoria vieja → bitácora
   State.vault = dedupe(State.vault).map(migrateBook);
+  migrarLugaresDeCosecha();
 }
+/* ---------- 🏠 LOS LUGARES QUE FALTABAN ----------
+   El lugar no es del libro: es de la NOCHE. Todos los que estuvieron sobre la
+   mesa esa jornada se cosecharon en la misma casa, así que alcanza con saber
+   dónde se jugó cada fecha y el resto se completa solo.
+
+   La tabla está indexada por el libro que GANÓ esa noche, no por fecha, porque
+   así es como se acuerda uno: "Carrie fue en casa de Uri". La fecha se saca de
+   su victoria. Un libro sin victoria no sirve de ancla —no identifica ninguna
+   jornada— y se ignora, aunque esté en la tabla: así, si todavía no ganó en
+   esta copia del club, el día que gane el lugar se carga solo.
+
+   Es idempotente y sólo escribe donde FALTA el lugar: nunca pisa uno cargado
+   a mano desde el teléfono. */
+const LUGARES_POR_GANADOR = {
+  'vamos a morir todos': 'Casa de Uri',
+  '172 horas en la luna': 'Casa de Maru',
+  'carrie':               'Casa de Uri',
+  'pedro paramo':         'Casa de Maru',
+  'y no quedo ninguno':   'Casa de Maru',
+  'las gratitudes':       'Casa de Maru',
+  'confesion':            'Casa de Maru',
+  'dark matter':          'Casa de Uri',
+  'we were liars':        'Casa de Uri',
+  'the wedding people':   'Casa de Uri',
+};
+const normLugarTit = t => String(t||'').toLowerCase().normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function migrarLugaresDeCosecha(){
+  const todos = [...(State.read||[]), ...(State.vault||[])];
+  if(!todos.length) return false;
+  /* fecha de la jornada → dónde se jugó */
+  const porFecha = new Map();
+  todos.forEach(b=>{
+    const lugar = LUGARES_POR_GANADOR[normLugarTit(b.titulo)];
+    if(!lugar) return;
+    evList(b,'victorias').forEach(v=>{ if(evVal(v.fecha)) porFecha.set(v.fecha, lugar); });
+  });
+  if(!porFecha.size) return false;
+  let tocados = 0;
+  todos.forEach(b=>{
+    const list = evList(b,'cosechas');
+    let cambio = false;
+    list.forEach(e=>{
+      if(evVal(e.quien)) return;                  // ya tiene lugar: no se toca
+      const lugar = porFecha.get(e.fecha);
+      if(lugar){ e.quien = lugar; cambio = true; }
+    });
+    if(cambio){ evWrite(b, 'cosechas', list); tocados++; }
+  });
+  return tocados > 0;
+}
+
 async function persist(){
   if(HAS_STORAGE){
     try{ await window.storage.set('cosecha:read', JSON.stringify(State.read)); }catch(e){}
@@ -261,6 +314,21 @@ const META_FIELDS = [
   /* 🎬 el premio del que ganó el año: elegir con qué libro arranca el siguiente.
      El `quien` es quien lo eligió; el extra, qué año abre.                     */
   { key:'aperturas',     file:'aperturas',       aliases:['apertura','abre el año','abre el anio'], label:'Abre el año', sec:'club', auto:true, log:true, ev:'año' },
+  /* 🕊 LIBERAR UN LIBRO. Hasta acá, el único modo de sacar un libro de la
+     bóveda era borrarlo, que va contra la regla de la casa —nada se borra— y
+     encima el cartel mentía: decía "si algún día lo rescatan, vuelve" y el
+     libro ya no existía para volver de ningún lado.
+     Liberar es la salida honesta: el libro se queda en el club y se sigue
+     viendo en la biblioteca, pero deja de entrar en el juego. No aparece para
+     rescatar, no entra a un vasallaje, no cuenta para desbloquear modos. Queda
+     libre para que cualquiera de los dos se lo lea por su cuenta.
+     Son DOS bitácoras y no un campo 'liberado' porque un libro puede irse y
+     volver muchas veces, y de cada ida y cada vuelta queda quién y cuándo.
+     El estado sale de contarlas: liberado si se fue más veces de las que
+     volvió. Alternarlas es lo único que el código hace, así que la cuenta no
+     se puede desbalancear sola.                                              */
+  { key:'liberaciones',  file:'liberaciones',    aliases:['liberacion','liberación','liberado'], label:'Liberado',     sec:'club', auto:true, log:true, ev:'motivo' },
+  { key:'regresos',      file:'regresos',        aliases:['regreso','devuelto','vuelta'],     label:'De vuelta en juego', sec:'club', auto:true, log:true, ev:'motivo' },
   { key:'puntajes',      file:'puntajes',        aliases:['puntaje','estrellas'],             label:'Puntajes',         sec:'club' },
   { key:'diasLectura',   file:'dias de lectura', aliases:['días de lectura'],                 label:'Leído en',         sec:'club', num:true, suffix:' días' },
   { key:'encuentros',    file:'encuentros',      aliases:[],                                  label:'Encuentros',       sec:'club', num:true },
@@ -352,10 +420,16 @@ function evWrite(b, key, list){
   else b[key] = list.map(evLine).join(' '+EV_SEP+' ');
   return b[key];
 }
+/* 🚨 · y | son los delimitadores de la bitácora: un lugar, un nombre o un
+   motivo que los traiga parte el registro en dos y corrompe el libro. Esto
+   estaba resuelto cinco veces, una por archivo (superLimpia, wfLimpia, tres
+   replace sueltos), y cada campo nuevo tenía que acordarse de llamar al suyo.
+   Ahora limpia evPush, que es por donde pasa TODO lo que se escribe. */
+const evLimpia = t => String(t ?? '').replace(/[·|]/g, '-').trim();
 /* apila un hecho nuevo. Sin fecha = hoy. */
 function evPush(b, key, ev={}){
   const list = evList(b, key);
-  list.push({ fecha: ev.fecha || fechaHoy(), quien: ev.quien || '', extra: ev.extra || '' });
+  list.push({ fecha: evLimpia(ev.fecha) || fechaHoy(), quien: evLimpia(ev.quien), extra: evLimpia(ev.extra) });
   return evWrite(b, key, list);
 }
 const evCount  = (b,key)=>evList(b,key).length;
@@ -1332,10 +1406,70 @@ function overlay(html, cls=''){
   requestAnimationFrame(()=>ov.classList.add('on'));
   return ov;
 }
+/* ---------- 🕊 los libros liberados ----------
+   Un liberado sigue en State.vault: en la biblioteca se ve, en el juego no.
+   Todo lo que arme una tanda para jugar —rescate, vasallaje, las ganas— tiene
+   que pedir la lista por acá y no leer State.vault derecho, o el libro vuelve
+   a entrar por la ventana. */
+const estaLiberado = b => evCount(b,'liberaciones') > evCount(b,'regresos');
+const bovedaEnJuego = () => (State.vault||[]).filter(b => !estaLiberado(b));
+const bovedaLibres  = () => (State.vault||[]).filter(estaLiberado);
+/* cuándo y de quién fue la última vez que se lo llevaron */
+const ultimaLiberacion = b => evList(b,'liberaciones').slice(-1)[0] || null;
+
 function closeOverlay(ov){
   ov.classList.remove('on');
   ov.classList.add('off');
   setTimeout(()=>ov.remove(), 380);
+}
+
+/* ---------- 🤔 preguntar antes de hacer algo que no se deshace ----------
+   Quedaban dos confirm() del navegador sueltos (sacar una foto de la mesa,
+   sacar un libro de la bóveda). El cuadrito gris del sistema corta el clima
+   —tipografía del SO, botones en inglés según el idioma del navegador, y en
+   el teléfono bloquea la pantalla entera— justo en el momento en que estás
+   por hacer algo que no se deshace. Esta pregunta es del club: se cierra con
+   Escape, se acepta con Enter y devuelve true/false como el confirm viejo,
+   así reemplazarlo es cambiar una línea.
+
+   tono:'peligro' pinta el botón de rojo; es para lo que destruye algo. */
+function confirmar({ titulo, texto='', si='Sí', no='No', ojo='', tono='' } = {}){
+  return new Promise(resolve=>{
+    try{ Sound.fx.click(); }catch(e){}
+    const ov = overlay(`
+      <div class="ov-pop center cf-pop">
+        ${ojo ? `<div class="eyebrow" style="color:var(--amber);">${escapeHtml(ojo)}</div>` : ''}
+        <h2 class="serif cf-t">${escapeHtml(titulo||'¿Seguro?')}</h2>
+        ${texto ? `<p class="lead cf-x">${texto}</p>` : ''}
+        <div class="row mt-m">
+          <button class="btn btn-ghost" data-esc data-cf="no">${escapeHtml(no)}</button>
+          <button class="btn ${tono==='peligro'?'btn-danger':'btn-amber'}" data-enter data-cf="si">${escapeHtml(si)}</button>
+        </div>
+      </div>`);
+    /* una sola salida para los cuatro caminos (los dos botones, Escape y el
+       clic afuera): si cada uno cerrara por su cuenta, el que llegara segundo
+       resolvería una promesa ya resuelta y dejaría el overlay colgado */
+    let listo = false;
+    const salir = v => {
+      if(listo) return; listo = true;
+      document.removeEventListener('keydown', tecla, true);
+      closeOverlay(ov);
+      resolve(v);
+    };
+    const tecla = e => {
+      if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); salir(false); }
+      if(e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); try{ Sound.fx.click(); }catch(e2){} salir(true); }
+    };
+    document.addEventListener('keydown', tecla, true);
+    ov.addEventListener('click', e => {
+      const b = e.target.closest('[data-cf]');
+      if(b){ try{ Sound.fx.click(); }catch(e2){} return salir(b.dataset.cf === 'si'); }
+      if(e.target === ov) salir(false);      // tocar el fondo es decir que no
+    });
+    /* el foco arranca en el botón seguro: si venís con el dedo no cambia nada,
+       pero con teclado el Enter no te dispara lo irreversible de entrada */
+    setTimeout(()=>{ const n = ov.querySelector('[data-cf="no"]'); if(n) n.focus(); }, 60);
+  });
 }
 
 /* ---------- barra de progreso del ritual ---------- */

@@ -22,8 +22,8 @@ Sound.PATTERNS.vasallaje = { bpm:96, play(s,t){
 
 /* ---------- entrada: sorteo de quién elige primero ---------- */
 function screenVasallaje(){
-  if(State.vault.length < VS_NEED*2){
-    toast(`El Vasallaje necesita ${VS_NEED*2} libros en la bóveda (hay ${State.vault.length})`);
+  if(bovedaEnJuego().length < VS_NEED*2){
+    toast(`El Vasallaje necesita ${VS_NEED*2} libros en juego (hay ${bovedaEnJuego().length})`);
     return;
   }
   Flow.hide();
@@ -163,10 +163,10 @@ const vsModoNombre = t => vsEntrada(t) ? t : `trope: ${t}`;
 
 function vsTropeCounts(){
   const m = new Map();
-  State.vault.forEach(b=>(b.tropes||'').split(',').map(t=>t.trim()).filter(Boolean)
+  bovedaEnJuego().forEach(b=>(b.tropes||'').split(',').map(t=>t.trim()).filter(Boolean)
     .forEach(t=>m.set(t, (m.get(t)||0)+1)));
   vsEntradas().forEach(e=>{
-    const n = State.vault.filter(e.tiene).length;
+    const n = bovedaEnJuego().filter(e.tiene).length;
     if(n) m.set(e.t, n);
   });
   // desde VS_NEED (4) entran al bombo: los gordos (8+) llenan el cuadro solos,
@@ -199,7 +199,7 @@ const vsBooksWith = (trope, usados=[]) => {
   const e = vsEntrada(trope);
   const tiene = e ? e.tiene
     : b => (b.tropes||'').split(',').map(x=>x.trim()).includes(trope);
-  return State.vault.filter(b => tiene(b) && !usados.includes(b));
+  return bovedaEnJuego().filter(b => tiene(b) && !usados.includes(b));
 };
 
 /* ---- la memoria del cuadro: en qué puesto quedó cada libro ---- */
@@ -252,7 +252,7 @@ function screenVasallajeModes(){
   const tropes = vsTropeCounts();
   const tropeOk = vsTropeViable();
   const gordos = tropes.filter(([,n])=>n >= VS_NEED*2).length;
-  const conQuote = State.vault.filter(b=>vsQuoteOf(b)).length;
+  const conQuote = bovedaEnJuego().filter(b=>vsQuoteOf(b)).length;
   show(`
     <div class="center" style="min-height:78vh;justify-content:center;">
       <div class="eyebrow" style="color:#E8C34A;">⚔️ Vasallaje</div>
@@ -286,17 +286,17 @@ function screenVasallajeModes(){
           <div class="vsm-t">Azar puro</div>
           <div class="vsm-d">La bóveda escupe ${VS_NEED*2} y nadie opina.</div>
         </div>
-        <div class="vsm-card ${State.vault.length>=32?'':'dim'}" id="vm5" style="--i:4">
-          <div class="vsm-n">MODO 05</div><div class="vsm-ico">${State.vault.length>=32?'🏟️':'🔒'}</div>
+        <div class="vsm-card ${bovedaEnJuego().length>=32?'':'dim'}" id="vm5" style="--i:4">
+          <div class="vsm-n">MODO 05</div><div class="vsm-ico">${bovedaEnJuego().length>=32?'🏟️':'🔒'}</div>
           <div class="vsm-t">Gran Vasallaje · 32</div>
           <div class="vsm-d">32 al cuadro. Lo que sobra se sortea afuera, y a pelear con alegatos.</div>
-          ${State.vault.length>=32?'':`<div class="vsm-warn">Se desbloquea con 32 — tenés ${State.vault.length}.</div>`}
+          ${bovedaEnJuego().length>=32?'':`<div class="vsm-warn">Se desbloquea con 32 — tenés ${bovedaEnJuego().length}.</div>`}
         </div>
-        <div class="vsm-card ${State.vault.length>=64?'':'dim'}" id="vm6" style="--i:5">
-          <div class="vsm-n">MODO 06</div><div class="vsm-ico">${State.vault.length>=64?'🏟️':'🔒'}</div>
+        <div class="vsm-card ${bovedaEnJuego().length>=64?'':'dim'}" id="vm6" style="--i:5">
+          <div class="vsm-n">MODO 06</div><div class="vsm-ico">${bovedaEnJuego().length>=64?'🏟️':'🔒'}</div>
           <div class="vsm-t">Gran Vasallaje · 64</div>
           <div class="vsm-d">El torneo total. Entran 64.</div>
-          ${State.vault.length>=64?'':`<div class="vsm-warn">Se desbloquea con 64 — tenés ${State.vault.length}.</div>`}
+          ${bovedaEnJuego().length>=64?'':`<div class="vsm-warn">Se desbloquea con 64 — tenés ${bovedaEnJuego().length}.</div>`}
         </div>
       </div>
       <div class="row mt-l">
@@ -461,7 +461,7 @@ async function vsModeTrope(){
 async function vsModeQuote(){
   VS.modeLabel = 'a ciegas';
   VS.blind = true;
-  const pool = shuffled(State.vault.filter(b=>vsQuoteOf(b))).slice(0, VS_NEED*2);
+  const pool = shuffled(bovedaEnJuego().filter(b=>vsQuoteOf(b))).slice(0, VS_NEED*2);
   vsSplit(pool);                       // el azar reparte: nadie elige
   VS.sideTags = ['LADO A', 'LADO B'];
   show(`
@@ -479,7 +479,7 @@ async function vsModeQuote(){
 /* ---------- MODO 04: azar puro ---------- */
 async function vsModeRandom(){
   VS.modeLabel = 'azar puro';
-  const eight = shuffled(State.vault).slice(0, VS_NEED*2);
+  const eight = shuffled(bovedaEnJuego()).slice(0, VS_NEED*2);
   await Promise.all(eight.map(b=>ensureColor(b)));
   const CRIT = { sinopsis:'por sinopsis', titulo:'por título', portada:'por portada' };
   show(`
@@ -586,7 +586,7 @@ function screenVasallajePick(who){
   const lockedIds = new Set(VS.picks[other(who)].map(b=>b.id));
   const tray = $('#vsTray');
 
-  buildCloset($('#vsCloset'), State.vault, {
+  buildCloset($('#vsCloset'), bovedaEnJuego(), {
     mode:'vasallaje',
     onPick(book, slot){
       if(lockedIds.has(book.id)) return;
@@ -600,7 +600,12 @@ function screenVasallajePick(who){
   // marcar los huecos del otro jugador
   const slots = $$('#vsCloset .vault-slot');
   const slotOf = new Map();
-  State.vault.forEach((b,i)=>slotOf.set(b.id, slots[i]));
+  /* 🚨 este mapa emparejaba los slots con State.vault POR POSICIÓN, y el
+     armario ya no se dibuja con State.vault entero sino con los que están en
+     juego: con un solo libro liberado los índices se corren y los huecos del
+     otro jugador se marcan sobre el libro equivocado. Cada slot ya sabe cuál
+     es el suyo (_vfBook): se lo preguntamos a él en vez de contar. */
+  slots.forEach(sl => { if(sl._vfBook) slotOf.set(sl._vfBook.id, sl); });
   VS.picks[other(who)].forEach(b=>{
     const s = slotOf.get(b.id);
     if(s){ s.classList.add('vs-locked','vs-taken'); s.style.setProperty('--pc', PLAYER_COLOR[other(who)]); }
@@ -1569,11 +1574,12 @@ const granPlace = n => GRAN_PLACE[n] || ('ronda de '+n);
 const granRonda = n => GRAN_RONDA[n] || ('Ronda de '+n);
 
 function startGranVasallaje(size){
-  if(State.vault.length < size){ toast(`Necesitás ${size} libros en la bóveda (tenés ${State.vault.length})`); return; }
+  const enJuego = bovedaEnJuego();
+  if(enJuego.length < size){ toast(`Necesitás ${size} libros en juego (tenés ${enJuego.length})`); return; }
   saveUndo('el Gran Vasallaje a medias');
   VS.picks={a:[],b:[]}; VS.sides=null; VS.grand=null; VS.blind=false; VS.revealed=false;
   VS.mode='gran'; VS.modeLabel=`Gran Vasallaje ${size}`; VS.sideTags=null;
-  const pool = shuffled(State.vault.slice());
+  const pool = shuffled(enJuego.slice());
   const participantes = pool.slice(0, size);
   const excluidos = pool.slice(size);
   VS.all = participantes.slice();
